@@ -17,41 +17,43 @@
       checks."biapy.programs.micro" = pkgs.testers.runNixOSTest {
         name = "biapy.programs.micro";
 
-        nodes.machine = { lib, ... }: {
-          imports = [
-            inputs.home-manager.nixosModules.home-manager
+        nodes.machine =
+          { lib, ... }:
+          {
+            imports = [
+              inputs.home-manager.nixosModules.home-manager
 
-            {
-              users.users.testbed = {
-                isNormalUser = true;
-              };
-              home-manager = {
-                useGlobalPkgs = true;
-                useUserPackages = true;
-                extraSpecialArgs = {
-                  inherit inputs;
+              {
+                users.users.testbed = {
+                  isNormalUser = true;
                 };
-                users.testbed = {
-                  home.stateVersion = "26.05";
+                home-manager = {
+                  useGlobalPkgs = true;
+                  useUserPackages = true;
+                  extraSpecialArgs = {
+                    inherit inputs;
+                  };
+                  users.testbed = {
+                    home.stateVersion = "26.05";
+                  };
                 };
-              };
-            }
-            {
-              home-manager.users.testbed = {
-                imports = [
-                  ../../../../home/_biapy/programs/micro.nix
-                  {
-                    options.biapy.console.text-editors.default = lib.options.mkOption {
-                      type = lib.types.nullOr lib.types.str;
-                      default = "micro";
-                    };
-                  }
-                ];
-                biapy.programs.micro.enable = true;
-              };
-            }
-          ];
-        };
+              }
+              {
+                home-manager.users.testbed = {
+                  imports = [
+                    ../../../../home/_biapy/programs/micro.nix
+                    {
+                      options.biapy.console.text-editors.default = lib.options.mkOption {
+                        type = lib.types.nullOr lib.types.str;
+                        default = "micro";
+                      };
+                    }
+                  ];
+                  biapy.programs.micro.enable = true;
+                };
+              }
+            ];
+          };
 
         testScript = ''
           machine.succeed("su -- testbed -c 'which micro'")

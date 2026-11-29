@@ -17,41 +17,43 @@
       checks."biapy.programs.ne" = pkgs.testers.runNixOSTest {
         name = "biapy.programs.ne";
 
-        nodes.machine = { lib, ... }: {
-          imports = [
-            inputs.home-manager.nixosModules.home-manager
+        nodes.machine =
+          { lib, ... }:
+          {
+            imports = [
+              inputs.home-manager.nixosModules.home-manager
 
-            {
-              users.users.testbed = {
-                isNormalUser = true;
-              };
-              home-manager = {
-                useGlobalPkgs = true;
-                useUserPackages = true;
-                extraSpecialArgs = {
-                  inherit inputs;
+              {
+                users.users.testbed = {
+                  isNormalUser = true;
                 };
-                users.testbed = {
-                  home.stateVersion = "26.05";
+                home-manager = {
+                  useGlobalPkgs = true;
+                  useUserPackages = true;
+                  extraSpecialArgs = {
+                    inherit inputs;
+                  };
+                  users.testbed = {
+                    home.stateVersion = "26.05";
+                  };
                 };
-              };
-            }
-            {
-              home-manager.users.testbed = {
-                imports = [
-                  {
-                    options.biapy.console.text-editors.default = lib.options.mkOption {
-                      type = lib.types.nullOr lib.types.str;
-                      default = "ne";
-                    };
-                  }
-                  ../../../../home/_biapy/programs/ne.nix
-                ];
-                biapy.programs.ne.enable = true;
-              };
-            }
-          ];
-        };
+              }
+              {
+                home-manager.users.testbed = {
+                  imports = [
+                    {
+                      options.biapy.console.text-editors.default = lib.options.mkOption {
+                        type = lib.types.nullOr lib.types.str;
+                        default = "ne";
+                      };
+                    }
+                    ../../../../home/_biapy/programs/ne.nix
+                  ];
+                  biapy.programs.ne.enable = true;
+                };
+              }
+            ];
+          };
 
         testScript = ''
           machine.succeed("su -- testbed -c 'which ne'")

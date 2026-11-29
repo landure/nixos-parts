@@ -13,25 +13,27 @@ _: {
       checks."biapy.boot.zswap" = pkgs.testers.runNixOSTest {
         name = "biapy.boot.zswap";
 
-        nodes.machine = { config, ... }: {
-          imports = [
-            ../../../../nixos/_biapy/boot/zswap.nix
-          ];
+        nodes.machine =
+          { config, ... }:
+          {
+            imports = [
+              ../../../../nixos/_biapy/boot/zswap.nix
+            ];
 
-          biapy.boot.zswap = {
-            enable = true;
-            accept_threshold_percent = 90;
-            exclusive_loads = false;
-            compressor = "zstd";
-            max_pool_percent = 50;
-            shrinker_enabled = true;
-            zpool = "zsmalloc";
+            biapy.boot.zswap = {
+              enable = true;
+              accept_threshold_percent = 90;
+              exclusive_loads = false;
+              compressor = "zstd";
+              max_pool_percent = 50;
+              shrinker_enabled = true;
+              zpool = "zsmalloc";
+            };
+
+            # the VM kernel command line is not built from boot.kernelParams,
+            # so expose the evaluated value for the test to assert on
+            environment.etc."zswap-params".text = builtins.concatStringsSep "\n" config.boot.kernelParams;
           };
-
-          # the VM kernel command line is not built from boot.kernelParams,
-          # so expose the evaluated value for the test to assert on
-          environment.etc."zswap-params".text = builtins.concatStringsSep "\n" config.boot.kernelParams;
-        };
 
         testScript = ''
           machine.wait_for_unit("default.target")
