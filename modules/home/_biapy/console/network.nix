@@ -86,6 +86,8 @@ in
         ))
         unstable.cloudflare-speed-cli
 
+        biapy-parts.nmdefib
+
         biapy-parts.quien
 
         biapy-parts.pktz

@@ -35,24 +35,29 @@ Options:
   --max-backoff SEC      max backoff seconds (default 300)
   --device DEV           target device (default first active Wi-Fi)
   --lock PATH            lock file path
-  --log PATH             append log to file (default stderr only)
   --once                 run one cycle then exit
-  --dry-run              print actions, do not touch nmcli
   -h, --help             display this message
   -V, --version          display version
 EOF
 }
 
-error() {
-	if command -v gum >/dev/null 2>&1; then
-		gum log --level=error "${*}"
-	else
-		printf 'Error: %s\n' "${*}" >&2
+log() {
+	local level=info
+	if [[ ${1:-} == "--warn" || ${1:-} == "--error" || ${1:-} == "--fatal" ]]; then
+		level="${1#--}"
+		shift
 	fi
+
+	if command -v gum >/dev/null 2>&1; then
+		gum log --time=DateTime --level="${level}" "${@}" >&2
+		return 0
+	fi
+
+	printf '%s %s %s\n' "$(date '+%Y-%m-%d %H:%M:%S')" "${level^^}" "${@}" >&2
 }
 
 die() {
-	error "${@}"
+	log --fatal "${@}"
 	exit 1
 }
 
@@ -75,67 +80,57 @@ FAIL_THRESHOLD="${NMDEFIB_FAIL_THRESHOLD:-3}"
 MAX_BACKOFF="${NMDEFIB_MAX_BACKOFF:-300}"
 DEVICE="${NMDEFIB_DEVICE:-}"
 LOCK="${NMDEFIB_LOCK:-/run/lock/nmdefib.lock}"
-LOG_FILE="${NMDEFIB_LOG:-}"
 ONCE=0
-DRY_RUN=0
 
 parse_args() {
 	while [[ $# -gt 0 ]]; do
-		case "$1" in
+		case "${1}" in
 		--ping-host)
-			PING_HOST="$2"
+			PING_HOST="${2}"
 			shift 2
 			;;
 		--dns-host)
-			DNS_HOST="$2"
+			DNS_HOST="${2}"
 			shift 2
 			;;
 		--dns-name)
-			DNS_NAME="$2"
+			DNS_NAME="${2}"
 			shift 2
 			;;
 		--timeout)
-			TIMEOUT="$2"
+			TIMEOUT="${2}"
 			shift 2
 			;;
 		--ping-timeout)
-			PING_TIMEOUT="$2"
+			PING_TIMEOUT="${2}"
 			shift 2
 			;;
 		--dns-timeout)
-			DNS_TIMEOUT="$2"
+			DNS_TIMEOUT="${2}"
 			shift 2
 			;;
 		--interval)
-			INTERVAL="$2"
+			INTERVAL="${2}"
 			shift 2
 			;;
 		--fail-threshold)
-			FAIL_THRESHOLD="$2"
+			FAIL_THRESHOLD="${2}"
 			shift 2
 			;;
 		--max-backoff)
-			MAX_BACKOFF="$2"
+			MAX_BACKOFF="${2}"
 			shift 2
 			;;
 		--device)
-			DEVICE="$2"
+			DEVICE="${2}"
 			shift 2
 			;;
 		--lock)
-			LOCK="$2"
-			shift 2
-			;;
-		--log)
-			LOG_FILE="$2"
+			LOCK="${2}"
 			shift 2
 			;;
 		--once)
 			ONCE=1
-			shift
-			;;
-		--dry-run)
-			DRY_RUN=1
 			shift
 			;;
 		-h | --help)
@@ -151,83 +146,60 @@ parse_args() {
 	done
 }
 
-log() {
-	local level=info
-	if [[ ${1:-} == "--warning" ]]; then
-		level=warning
-		shift
-	elif [[ ${1:-} == "--error" ]]; then
-		level=error
-		shift
-	fi
-	local msg
-	msg="$(date '+%Y-%m-%dT%H:%M:%S') $*"
-	if command -v gum >/dev/null 2>&1; then
-		gum log --level="$level" "$msg"
-	else
-		printf '%s\n' "$msg" >&2
-	fi
-	if [[ -n $LOG_FILE ]]; then
-		printf '%s\n' "$msg" >>"$LOG_FILE"
-	fi
-}
-
 require-commands nmcli ping flock
 
-FAIL_REASON=""
-
 check_ping() {
-	FAIL_REASON=""
 	if command -v fping >/dev/null 2>&1; then
-		if ! fping --timeout="$PING_TO" --count=1 "$PING_HOST" >/dev/null 2>&1; then
-			FAIL_REASON="fping $PING_HOST failed"
-			return 1
-		fi
-	else
-		local seconds
-		seconds=$(awk "BEGIN{print $PING_TO/1000}")
-		if ! ping -c 1 -W "$seconds" "$PING_HOST" >/dev/null 2>&1; then
-			FAIL_REASON="ping $PING_HOST failed"
-			return 1
-		fi
+		fping --timeout="${PING_TIMEOUT}" --count=1 "${PING_HOST}" >/dev/null 2>&1 &&
+			return 0
+
+		log --warn "fping ${PING_HOST} failed"
+		return 1
 	fi
-	return 0
+
+	local seconds
+	seconds=$(awk "BEGIN{print $PING_TIMEOUT/1000}")
+	ping -c 1 -W "${seconds}" "${PING_HOST}" >/dev/null 2>&1 &&
+		return 0
+
+	log --warn "ping ${PING_HOST} failed"
+	return 1
 }
 
 check_dns() {
-	[[ -z $DNS_HOST ]] && return 0
-	FAIL_REASON=""
-	if getent hosts "$DNS_NAME" >/dev/null 2>&1; then
+	[[ -z ${DNS_HOST} ]] && return 0
+	if getent hosts "${DNS_NAME}" >/dev/null 2>&1; then
 		return 0
 	fi
-	local dns_ok=0
+
 	if command -v doggo >/dev/null 2>&1; then
-		doggo "$DNS_NAME" "@$DNS_HOST" >/dev/null 2>&1 && dns_ok=1
-	elif command -v dig >/dev/null 2>&1; then
-		dig +time="$((DNS_TO / 1000 + 1))" +tries=1 "@$DNS_HOST" "$DNS_NAME" >/dev/null 2>&1 && dns_ok=1
+		doggo "${DNS_NAME}" "@${DNS_HOST}" >/dev/null 2>&1 &&
+			return 0
 	fi
-	if [[ $dns_ok -ne 1 ]]; then
-		FAIL_REASON="DNS resolution of $DNS_NAME failed"
-		return 1
+
+	if command -v dig >/dev/null 2>&1; then
+		dig +time="$((DNS_TIMEOUT / 1000 + 1))" +tries=1 "@${DNS_HOST}" "${DNS_NAME}" >/dev/null 2>&1 &&
+			return 0
 	fi
-	return 0
+
+	log --warn "DNS resolution of ${DNS_NAME} failed"
+	return 1
 }
 
 check_connectivity() {
-	check_ping || return 1
-	check_dns || return 1
-	return 0
+	check_ping && check_dns && return 0
+	return 1
 }
 
 resolve_connection() {
 	local uuid name ctype dev state
 	while IFS=: read -r uuid name ctype dev state; do
-		[[ $ctype == *wireless* || $ctype == "wifi" ]] || continue
-		if [[ -n $DEVICE && $dev != "$DEVICE" ]]; then
+		[[ ${ctype} == *wireless* || ${ctype} == "wifi" ]] || continue
+		if [[ -n ${DEVICE} && ${dev} != "${DEVICE}" ]]; then
 			continue
 		fi
-		if [[ $state == "activated" || -z $state ]]; then
-			printf '%s|%s|%s\n' "$uuid" "$name" "$dev"
+		if [[ ${state} == "activated" || -z ${state} ]]; then
+			printf '%s|%s|%s\n' "${uuid}" "${name}" "${dev}"
 			return 0
 		fi
 	done < <(nmcli -t -f UUID,NAME,TYPE,DEVICE,STATE connection show --active 2>/dev/null || true)
@@ -237,15 +209,11 @@ resolve_connection() {
 reconnect() {
 	local info uuid name dev attempt
 	info="$(resolve_connection)" || {
-		log --warning "no active Wi-Fi connection found"
+		log --warn "no active Wi-Fi connection found"
 		return 1
 	}
 	IFS='|' read -r uuid name dev <<<"$info"
 	log "Restarting Wi-Fi connection '$name' ($uuid) on $dev"
-	if [[ $DRY_RUN -eq 1 ]]; then
-		log "dry-run: would reconnect $uuid"
-		return 0
-	fi
 	for attempt in 1 2 3; do
 		nmcli connection down "$uuid" >/dev/null 2>&1 || true
 		sleep 2
@@ -264,8 +232,8 @@ reconnect() {
 
 main() {
 	parse_args "$@"
-	PING_TO="${PING_TIMEOUT:-$TIMEOUT}"
-	DNS_TO="${DNS_TIMEOUT:-$TIMEOUT}"
+	PING_TIMEOUT="${PING_TIMEOUT:-$TIMEOUT}"
+	DNS_TIMEOUT="${DNS_TIMEOUT:-$TIMEOUT}"
 
 	exec 9>"$LOCK"
 	if ! flock -n 9; then
@@ -273,9 +241,9 @@ main() {
 		exit 0
 	fi
 
-	trap 'log "Signal received, exiting"; exit 0' INT TERM HUP
+	trap 'log --warn "Signal received, exiting"; exit 0' INT TERM HUP
 
-	log "Starting nmdefib: watching connectivity to $PING_HOST (Wi-Fi device: ${DEVICE:-auto})"
+	log "Starting nmdefib: watching connectivity to ${PING_HOST} (Wi-Fi device: ${DEVICE:-auto})"
 	if info="$(resolve_connection 2>/dev/null)"; then
 		IFS='|' read -r _uuid conn_name _dev <<<"$info"
 		log "Monitoring connection '$conn_name'"
@@ -297,32 +265,31 @@ main() {
 		fi
 
 		failures=$((failures + 1))
-		log --warning "$FAIL_REASON (failure $failures/$FAIL_THRESHOLD)"
-		if [[ $failures -lt $FAIL_THRESHOLD ]]; then
-			sleep "$INTERVAL"
+		if [[ ${failures} -lt ${FAIL_THRESHOLD} ]]; then
+			sleep "${INTERVAL}"
 			continue
 		fi
 
 		if ! reconnect; then
 			backoff=$((backoff == 0 ? 10 : backoff * 2))
-			if [[ $backoff -gt $MAX_BACKOFF ]]; then
-				backoff="$MAX_BACKOFF"
+			if [[ ${backoff} -gt ${MAX_BACKOFF} ]]; then
+				backoff="${MAX_BACKOFF}"
 			fi
-			log "Reconnect failed; backing off ${backoff}s"
-			sleep "$backoff"
+			log --warn "Reconnect failed; backing off ${backoff}s"
+			sleep "${backoff}"
 			failures=0
-			if [[ $ONCE -eq 1 ]]; then
-				exit 1
-			fi
+
+			[[ ${ONCE} -eq 1 ]] && exit 1
+
 			continue
 		fi
 
 		failures=0
 		backoff=0
-		if [[ $ONCE -eq 1 ]]; then
+		if [[ ${ONCE} -eq 1 ]]; then
 			exit 0
 		fi
-		sleep "$INTERVAL"
+		sleep "${INTERVAL}"
 	done
 }
 
