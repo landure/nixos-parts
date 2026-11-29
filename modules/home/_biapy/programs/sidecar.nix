@@ -6,6 +6,7 @@
   ## 🛠️ Tech Stack
 
   - [sidecar @ GitHub](https://github.com/marcus/sidecar).
+  - [td @ GitHub](https://github.com/marcus/td).
 */
 {
   config,
@@ -14,7 +15,7 @@
   ...
 }:
 let
-  inherit (lib.modules) mkIf;
+  inherit (lib.modules) mkIf mkDefault;
   inherit (lib.options) mkEnableOption mkOption mkPackageOption;
   inherit (lib.types) attrs;
 
@@ -37,7 +38,14 @@ in
   };
 
   config = mkIf cfg.enable {
-    home.packages = [ cfg.package ];
+    home.packages = [
+      cfg.package
+      pkgs.llm-agents.td
+    ];
+
+    programs.tmux.enable = mkDefault true;
+
+    biapy.skills.sidecar-skills.enable = mkDefault true;
 
     xdg.configFile."sidecar/config.json" = mkIf (cfg.settings != { }) {
       text = builtins.toJSON cfg.settings;
