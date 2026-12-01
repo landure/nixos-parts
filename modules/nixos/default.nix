@@ -35,6 +35,7 @@ let
         sops-nix
         stylix
         bootvine
+        nixos-wsl
         ;
     };
     self = { inherit (self) nixosModules overlays; };
@@ -57,6 +58,7 @@ let
       localFlake.inputs.sops-nix.nixosModules.sops
       localFlake.inputs.stylix.nixosModules.stylix
       localFlake.inputs.bootvine.nixosModules.default
+      localFlake.inputs.nixos-wsl.nixosModules.wsl
       (localFlake.inputs.import-tree ./_biapy)
     ];
   };
@@ -65,6 +67,11 @@ in
   flake-file.inputs = {
     bootvine = {
       url = mkDefault "git+https://codeberg.org/wvhulle/bootvine";
+      inputs.nixpkgs.follows = mkDefault "nixpkgs";
+    };
+
+    nixos-wsl = {
+      url = mkDefault "github:nix-community/NixOS-WSL/main";
       inputs.nixpkgs.follows = mkDefault "nixpkgs";
     };
   };
