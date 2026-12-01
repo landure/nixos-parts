@@ -21,7 +21,7 @@ in
             Applies across projects.
 
             - Be brief. Use precise technical terms.
-            - Always apply KISS and YAGNI principles.
+            - Always apply KISS and YAGNI principles while respecting domains' best practices and project's standards.
             - Always write ETC (Easier To Change) code.
             - Always build code cleanly, modularly, and with proper architecture and separation of concerns.
             - Never simply bolt on a feature because I asked for it.
