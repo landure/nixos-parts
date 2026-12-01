@@ -13,7 +13,7 @@ in
   options.biapy.example.agentsDotMd.enable = mkEnableOption "example AGENTS.md";
 
   config = mkIf cfg.enable {
-    ai.agentsDotMd = {
+    biapy.ai.agentsDotMd = {
       enable = true;
       contents = {
         _ = [
