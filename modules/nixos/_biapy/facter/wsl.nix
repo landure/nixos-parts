@@ -16,7 +16,7 @@ let
 in
 {
   options.biapy.facter.detected.wsl.enable = mkEnableOption "Enable the Facter wsl module" // {
-    default = "wsl" == report.virtualisation;
+    default = report ? virtualisation && "wsl" == report.virtualisation;
     defaultText = "hardware dependent";
   };
 
