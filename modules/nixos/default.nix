@@ -58,7 +58,7 @@ let
       localFlake.inputs.sops-nix.nixosModules.sops
       localFlake.inputs.spicetify-nix.nixosModules.spicetify
       localFlake.inputs.stylix.nixosModules.stylix
-      localFlake.bootvine.nixosModules.default
+      localFlake.inputs.bootvine.nixosModules.default
       (localFlake.inputs.import-tree ./_biapy)
     ];
   };
