@@ -33,7 +33,6 @@ let
         home-manager
         nix-index-database
         sops-nix
-        spicetify-nix
         stylix
         bootvine
         ;
@@ -56,7 +55,6 @@ let
       localFlake.inputs.home-manager.nixosModules.home-manager
       localFlake.inputs.nix-index-database.nixosModules.default
       localFlake.inputs.sops-nix.nixosModules.sops
-      localFlake.inputs.spicetify-nix.nixosModules.spicetify
       localFlake.inputs.stylix.nixosModules.stylix
       localFlake.inputs.bootvine.nixosModules.default
       (localFlake.inputs.import-tree ./_biapy)
