@@ -50,6 +50,7 @@
           # The default skills are installed in ~/.agents/skills
           machine.succeed("su -- testbed -c 'test -e ~/.agents/skills/code-review-and-quality/SKILL.md'")
           machine.succeed("su -- testbed -c 'test -e ~/.agents/skills/debugging-and-error-recovery/SKILL.md'")
+          machine.succeed("su -- testbed -c 'test -e ~/.agents/skills/git-workflow-and-versioning/SKILL.md'")
           machine.succeed("su -- testbed -c 'test -e ~/.agents/skills/planning-and-task-breakdown/SKILL.md'")
           machine.succeed("su -- testbed -c 'test -e ~/.agents/skills/spec-driven-development/SKILL.md'")
           machine.succeed("su -- testbed -c 'test -e ~/.agents/skills/test-driven-development/SKILL.md'")

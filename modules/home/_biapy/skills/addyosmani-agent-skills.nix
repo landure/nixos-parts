@@ -64,6 +64,7 @@ in
         "code-review-and-quality"
         "debugging-and-error-recovery"
         "documentation-and-adrs"
+        "git-workflow-and-versioning"
         "planning-and-task-breakdown"
         "spec-driven-development"
         "test-driven-development"
