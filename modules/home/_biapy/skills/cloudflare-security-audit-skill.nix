@@ -21,16 +21,19 @@
 }:
 let
   inherit (lib.modules) mkDefault mkIf;
-  inherit (lib.options) mkEnableOption;
+  inherit (lib.options) mkEnableOption mkPackageOption;
 
   cfg = config.biapy.skills.cloudflare-security-audit-skill;
 
-  package = pkgs.biapy-parts.cloudflare-security-audit-skill;
+  inherit (cfg) package;
 
 in
 {
-  options.biapy.skills.cloudflare-security-audit-skill.enable =
-    mkEnableOption "Cloudflare's security-audit skill";
+  options.biapy.skills.cloudflare-security-audit-skill = {
+    enable = mkEnableOption "Cloudflare's security-audit skill";
+
+    package = mkPackageOption pkgs.biapy-parts "cloudflare-security-audit-skill" { };
+  };
 
   config = mkIf cfg.enable {
     biapy.ai.skills.skills."security-audit" = mkDefault "${package}/skills/security-audit";
