@@ -14,7 +14,7 @@
   perSystem =
     { pkgs, ... }:
     {
-      checks."biapy.programs.skim" = pkgs.testers.runNixOSTest {
+      checks."home.biapy.programs.skim" = pkgs.testers.runNixOSTest {
         name = "biapy.programs.skim";
 
         nodes.machine = _: {

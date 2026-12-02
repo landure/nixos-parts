@@ -14,7 +14,7 @@
   perSystem =
     { pkgs, ... }:
     {
-      checks."biapy.programs.password-store" = pkgs.testers.runNixOSTest {
+      checks."home.biapy.programs.password-store" = pkgs.testers.runNixOSTest {
         name = "biapy.programs.password-store";
 
         nodes.machine = _: {

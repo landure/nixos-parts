@@ -10,7 +10,7 @@ _: {
   perSystem =
     { pkgs, ... }:
     {
-      checks."biapy.boot.zswap" = pkgs.testers.runNixOSTest {
+      checks."nixos.biapy.boot.zswap" = pkgs.testers.runNixOSTest {
         name = "biapy.boot.zswap";
 
         nodes.machine =

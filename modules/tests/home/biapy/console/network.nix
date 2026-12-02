@@ -15,7 +15,7 @@
       nixosVersion = "26.05";
     in
     {
-      checks."biapy.console.network" = inputs.nixpkgs.lib.nixos.runTest {
+      checks."home.biapy.console.network" = inputs.nixpkgs.lib.nixos.runTest {
         name = "biapy.console.network";
 
         # logLevel = "debug";

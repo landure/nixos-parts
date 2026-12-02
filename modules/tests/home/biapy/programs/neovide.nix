@@ -14,7 +14,7 @@
   perSystem =
     { pkgs, ... }:
     {
-      checks."biapy.programs.neovide" = pkgs.testers.runNixOSTest {
+      checks."home.biapy.programs.neovide" = pkgs.testers.runNixOSTest {
         name = "biapy.programs.neovide";
 
         nodes.machine =

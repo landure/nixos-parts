@@ -14,7 +14,7 @@
   perSystem =
     { pkgs, ... }:
     {
-      checks."biapy.programs.keepassxc" = pkgs.testers.runNixOSTest {
+      checks."home.biapy.programs.keepassxc" = pkgs.testers.runNixOSTest {
         name = "biapy.programs.keepassxc";
 
         nodes.machine = _: {

@@ -9,7 +9,7 @@
   perSystem =
     { pkgs, ... }:
     {
-      checks."biapy.programs.ssh" = pkgs.testers.runNixOSTest {
+      checks."home.biapy.programs.ssh" = pkgs.testers.runNixOSTest {
         name = "biapy.programs.ssh";
 
         nodes.machine = _: {

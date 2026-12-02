@@ -14,7 +14,7 @@
   perSystem =
     { pkgs, ... }:
     {
-      checks."biapy.ai.agent-skills" = pkgs.testers.runNixOSTest {
+      checks."home.biapy.ai.agent-skills" = pkgs.testers.runNixOSTest {
         name = "biapy.ai.agent-skills";
 
         nodes.machine = _: {

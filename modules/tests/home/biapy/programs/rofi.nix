@@ -14,7 +14,7 @@
   perSystem =
     { pkgs, ... }:
     {
-      checks."biapy.programs.rofi" = pkgs.testers.runNixOSTest {
+      checks."home.biapy.programs.rofi" = pkgs.testers.runNixOSTest {
         name = "biapy.programs.rofi";
 
         nodes.machine = _: {

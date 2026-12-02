@@ -14,7 +14,7 @@
   perSystem =
     { pkgs, ... }:
     {
-      checks."biapy.programs.lutris" = pkgs.testers.runNixOSTest {
+      checks."home.biapy.programs.lutris" = pkgs.testers.runNixOSTest {
         name = "biapy.programs.lutris";
 
         nodes.machine = _: {

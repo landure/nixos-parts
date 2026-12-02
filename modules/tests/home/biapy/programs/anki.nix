@@ -9,7 +9,7 @@
   perSystem =
     { pkgs, ... }:
     {
-      checks."biapy.programs.anki" = pkgs.testers.runNixOSTest {
+      checks."home.biapy.programs.anki" = pkgs.testers.runNixOSTest {
         name = "biapy.programs.anki";
         nodes.machine =
           { pkgs, ... }:

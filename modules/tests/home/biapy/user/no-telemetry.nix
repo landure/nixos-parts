@@ -14,7 +14,7 @@
   perSystem =
     { pkgs, ... }:
     {
-      checks."biapy.user.no-telemetry" = pkgs.testers.runNixOSTest {
+      checks."home.biapy.user.no-telemetry" = pkgs.testers.runNixOSTest {
         name = "biapy.user.no-telemetry";
 
         nodes.machine = _: {

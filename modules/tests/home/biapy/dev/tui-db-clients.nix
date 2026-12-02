@@ -14,7 +14,7 @@
   perSystem =
     { pkgs, ... }:
     {
-      checks."biapy.dev.tui-db-clients" = pkgs.testers.runNixOSTest {
+      checks."home.biapy.dev.tui-db-clients" = pkgs.testers.runNixOSTest {
         name = "biapy.dev.tui-db-clients";
 
         nodes.machine = _: {

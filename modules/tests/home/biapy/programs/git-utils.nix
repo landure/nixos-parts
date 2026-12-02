@@ -14,7 +14,7 @@
   perSystem =
     { pkgs, ... }:
     {
-      checks."biapy.programs.git-utils" = pkgs.testers.runNixOSTest {
+      checks."home.biapy.programs.git-utils" = pkgs.testers.runNixOSTest {
         name = "biapy.programs.git-utils";
 
         nodes.machine = _: {

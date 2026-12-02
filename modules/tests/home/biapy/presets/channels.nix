@@ -14,7 +14,7 @@
   perSystem =
     { pkgs, ... }:
     {
-      checks."biapy.presets.channels" = pkgs.testers.runNixOSTest {
+      checks."home.biapy.presets.channels" = pkgs.testers.runNixOSTest {
         name = "biapy.presets.channels";
 
         nodes.machine = _: {

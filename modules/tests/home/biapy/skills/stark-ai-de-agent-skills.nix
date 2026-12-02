@@ -9,7 +9,7 @@
   perSystem =
     { pkgs, ... }:
     {
-      checks."biapy.skills.stark-ai-de-agent-skills" = pkgs.testers.runNixOSTest {
+      checks."home.biapy.skills.stark-ai-de-agent-skills" = pkgs.testers.runNixOSTest {
         name = "biapy.skills.stark-ai-de-agent-skills";
 
         nodes.machine = _: {

@@ -14,7 +14,7 @@
   perSystem =
     { pkgs, ... }:
     {
-      checks."biapy.programs.ripgrep" = pkgs.testers.runNixOSTest {
+      checks."home.biapy.programs.ripgrep" = pkgs.testers.runNixOSTest {
         name = "biapy.programs.ripgrep";
 
         nodes.machine = _: {

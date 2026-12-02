@@ -14,7 +14,7 @@
   perSystem =
     { pkgs, ... }:
     {
-      checks."biapy.ai.cli-tools" = pkgs.testers.runNixOSTest {
+      checks."home.biapy.ai.cli-tools" = pkgs.testers.runNixOSTest {
         name = "biapy.ai.cli-tools";
 
         nodes.machine = _: {

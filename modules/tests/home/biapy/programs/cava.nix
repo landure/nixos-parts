@@ -14,7 +14,7 @@
   perSystem =
     { pkgs, ... }:
     {
-      checks."biapy.programs.cava" = pkgs.testers.runNixOSTest {
+      checks."home.biapy.programs.cava" = pkgs.testers.runNixOSTest {
         name = "biapy.programs.cava";
 
         nodes.machine = _: {

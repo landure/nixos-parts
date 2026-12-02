@@ -8,7 +8,7 @@
   perSystem =
     { pkgs, ... }:
     {
-      checks."biapy.skills.addyosmani-agent-skills" = pkgs.testers.runNixOSTest {
+      checks."home.biapy.skills.addyosmani-agent-skills" = pkgs.testers.runNixOSTest {
         name = "biapy.skills.addyosmani-agent-skills";
 
         nodes.machine = _: {

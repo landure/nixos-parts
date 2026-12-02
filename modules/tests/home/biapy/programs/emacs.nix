@@ -14,7 +14,7 @@
   perSystem =
     { pkgs, ... }:
     {
-      checks."biapy.programs.emacs" = pkgs.testers.runNixOSTest {
+      checks."home.biapy.programs.emacs" = pkgs.testers.runNixOSTest {
         name = "biapy.programs.emacs";
 
         nodes.machine = _: {

@@ -9,7 +9,7 @@
   perSystem =
     { pkgs, ... }:
     {
-      checks."biapy.skills.hypothesis-debugging" = pkgs.testers.runNixOSTest {
+      checks."home.biapy.skills.hypothesis-debugging" = pkgs.testers.runNixOSTest {
         name = "biapy.skills.hypothesis-debugging";
 
         nodes.machine =

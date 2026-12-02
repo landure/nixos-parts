@@ -9,7 +9,7 @@
   perSystem =
     { pkgs, ... }:
     {
-      checks."biapy.programs.taskwarrior" = pkgs.testers.runNixOSTest {
+      checks."home.biapy.programs.taskwarrior" = pkgs.testers.runNixOSTest {
         name = "biapy.programs.taskwarrior";
 
         nodes.machine = _: {

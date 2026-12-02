@@ -14,7 +14,7 @@
   perSystem =
     { pkgs, ... }:
     {
-      checks."biapy.programs.man" = pkgs.testers.runNixOSTest {
+      checks."home.biapy.programs.man" = pkgs.testers.runNixOSTest {
         name = "biapy.programs.man";
 
         nodes.machine = _: {

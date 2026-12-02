@@ -14,7 +14,7 @@
   perSystem =
     { pkgs, ... }:
     {
-      checks."biapy.desktop.gaming" = pkgs.testers.runNixOSTest {
+      checks."home.biapy.desktop.gaming" = pkgs.testers.runNixOSTest {
         name = "biapy.desktop.gaming";
 
         nodes.machine = _: {

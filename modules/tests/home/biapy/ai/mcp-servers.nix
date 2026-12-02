@@ -14,7 +14,7 @@
   perSystem =
     { pkgs, ... }:
     {
-      checks."biapy.ai.mcp-servers" = pkgs.testers.runNixOSTest {
+      checks."home.biapy.ai.mcp-servers" = pkgs.testers.runNixOSTest {
         name = "biapy.ai.mcp-servers";
 
         nodes.machine = _: {

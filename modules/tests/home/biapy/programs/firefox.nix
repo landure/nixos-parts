@@ -14,7 +14,7 @@
   perSystem =
     { pkgs, ... }:
     {
-      checks."biapy.programs.firefox" = pkgs.testers.runNixOSTest {
+      checks."home.biapy.programs.firefox" = pkgs.testers.runNixOSTest {
         name = "biapy.programs.firefox";
 
         nodes.machine = _: {

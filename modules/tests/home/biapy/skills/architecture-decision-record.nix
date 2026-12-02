@@ -8,7 +8,7 @@
   perSystem =
     { pkgs, ... }:
     {
-      checks."biapy.skills.architecture-decision-record" = pkgs.testers.runNixOSTest {
+      checks."home.biapy.skills.architecture-decision-record" = pkgs.testers.runNixOSTest {
         name = "biapy.skills.architecture-decision-record";
 
         nodes.machine = _: {

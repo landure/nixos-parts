@@ -14,7 +14,7 @@
   perSystem =
     { pkgs, ... }:
     {
-      checks."biapy.skills.mattpocock-skills" = pkgs.testers.runNixOSTest {
+      checks."home.biapy.skills.mattpocock-skills" = pkgs.testers.runNixOSTest {
         name = "biapy.skills.mattpocock-skills";
 
         nodes.machine = _: {

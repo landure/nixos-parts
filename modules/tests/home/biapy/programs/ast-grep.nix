@@ -9,7 +9,7 @@
   perSystem =
     { pkgs, ... }:
     {
-      checks."biapy.programs.ast-grep" = pkgs.testers.runNixOSTest {
+      checks."home.biapy.programs.ast-grep" = pkgs.testers.runNixOSTest {
         name = "biapy.programs.ast-grep";
 
         nodes.machine =

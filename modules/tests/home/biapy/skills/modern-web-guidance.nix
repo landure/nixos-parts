@@ -9,7 +9,7 @@
   perSystem =
     { pkgs, ... }:
     {
-      checks."biapy.skills.modern-web-guidance" = pkgs.testers.runNixOSTest {
+      checks."home.biapy.skills.modern-web-guidance" = pkgs.testers.runNixOSTest {
         name = "biapy.skills.modern-web-guidance";
 
         nodes.machine = _: {

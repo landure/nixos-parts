@@ -6,7 +6,7 @@
   perSystem =
     { pkgs, ... }:
     {
-      checks."biapy.programs.sidecar" = pkgs.testers.runNixOSTest {
+      checks."home.biapy.programs.sidecar" = pkgs.testers.runNixOSTest {
         name = "biapy.programs.sidecar";
 
         nodes.machine = _: {

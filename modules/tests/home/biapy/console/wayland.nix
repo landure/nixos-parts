@@ -14,7 +14,7 @@
   perSystem =
     { pkgs, ... }:
     {
-      checks."biapy.console.wayland" = pkgs.testers.runNixOSTest {
+      checks."home.biapy.console.wayland" = pkgs.testers.runNixOSTest {
         name = "biapy.console.wayland";
 
         nodes.machine = _: {

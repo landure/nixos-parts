@@ -9,7 +9,7 @@
   perSystem =
     { pkgs, ... }:
     {
-      checks."biapy.mcp.codegraph" = pkgs.testers.runNixOSTest {
+      checks."home.biapy.mcp.codegraph" = pkgs.testers.runNixOSTest {
         name = "biapy.mcp.codegraph";
 
         nodes.machine = _: {

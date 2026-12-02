@@ -14,7 +14,7 @@
   perSystem =
     { pkgs, ... }:
     {
-      checks."biapy.console.minimal-modern" = pkgs.testers.runNixOSTest {
+      checks."home.biapy.console.minimal-modern" = pkgs.testers.runNixOSTest {
         name = "biapy.console.minimal-modern";
 
         nodes.machine = _: {

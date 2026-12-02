@@ -14,7 +14,7 @@
   perSystem =
     { pkgs, ... }:
     {
-      checks."biapy.console.ux" = pkgs.testers.runNixOSTest {
+      checks."home.biapy.console.ux" = pkgs.testers.runNixOSTest {
         name = "biapy.console.ux";
 
         nodes.machine = _: {

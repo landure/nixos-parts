@@ -8,7 +8,7 @@
   perSystem =
     { pkgs, ... }:
     {
-      checks."biapy.skills.planning-with-files" = pkgs.testers.runNixOSTest {
+      checks."home.biapy.skills.planning-with-files" = pkgs.testers.runNixOSTest {
         name = "biapy.skills.planning-with-files";
 
         nodes.machine =

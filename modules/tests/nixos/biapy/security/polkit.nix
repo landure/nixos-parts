@@ -10,7 +10,7 @@ _: {
   perSystem =
     { pkgs, ... }:
     {
-      checks."biapy.security.polkit" = pkgs.testers.runNixOSTest {
+      checks."nixos.biapy.security.polkit" = pkgs.testers.runNixOSTest {
         name = "biapy.security.polkit";
 
         nodes.machine = _: {

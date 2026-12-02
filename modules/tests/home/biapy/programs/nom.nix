@@ -9,7 +9,7 @@
   perSystem =
     { pkgs, ... }:
     {
-      checks."biapy.programs.nom" = pkgs.testers.runNixOSTest {
+      checks."home.biapy.programs.nom" = pkgs.testers.runNixOSTest {
         name = "biapy.programs.nom";
 
         nodes.machine = _: {

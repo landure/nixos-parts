@@ -14,7 +14,7 @@
   perSystem =
     { pkgs, ... }:
     {
-      checks."biapy.console.media" = pkgs.testers.runNixOSTest {
+      checks."home.biapy.console.media" = pkgs.testers.runNixOSTest {
         name = "biapy.console.media";
 
         nodes.machine = _: {

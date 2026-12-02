@@ -14,7 +14,7 @@
   perSystem =
     { pkgs, ... }:
     {
-      checks."biapy.programs.opencode" = pkgs.testers.runNixOSTest {
+      checks."home.biapy.programs.opencode" = pkgs.testers.runNixOSTest {
         name = "biapy.programs.opencode";
 
         nodes.machine = _: {
