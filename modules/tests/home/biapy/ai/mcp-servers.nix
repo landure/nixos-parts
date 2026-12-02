@@ -15,7 +15,7 @@
     { pkgs, ... }:
     {
       checks."home.biapy.ai.mcp-servers" = pkgs.testers.runNixOSTest {
-        name = "biapy.ai.mcp-servers";
+        name = "home.biapy.ai.mcp-servers";
 
         nodes.machine = _: {
           imports = [
@@ -40,6 +40,7 @@
             {
               home-manager.users.testbed = {
                 imports = [
+                  ../../../../home/_biapy/ai/agentsDotMd.nix
                   ../../../../home/_biapy/ai/mcp-servers.nix
                   ../../../../home/_biapy/ai/skills.nix
                   ../../../../home/_biapy/mcp/codegraph.nix
@@ -56,6 +57,7 @@
         };
 
         testScript = ''
+          machine.wait_for_unit("default.target")
           machine.succeed("su -- testbed -c 'which mcp-nixos'")
           machine.succeed("su -- testbed -c 'which mcp-server-git'")
           machine.succeed("su -- testbed -c 'which mcp-server-fetch'")
