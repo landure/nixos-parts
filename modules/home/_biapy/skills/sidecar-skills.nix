@@ -14,43 +14,28 @@
   ...
 }:
 let
+  inherit (lib.attrsets) filterAttrs;
   inherit (lib.modules) mkDefault mkIf;
-  inherit (lib.options) mkEnableOption mkOption;
+  inherit (lib.options) mkEnableOption mkOption mkPackageOption;
   inherit (lib.types) enum listOf;
 
   cfg = config.biapy.skills.sidecar-skills;
 
-  package = pkgs.biapy-parts.sidecar-skills;
+  inherit (cfg) package;
 
-  skills = [
-    "coordinate-agents"
-    "create-adapter"
-    "create-modal"
-    "create-plugin"
-    "create-prompt"
-    "create-theme"
-    "drag-pane"
-    "feature-flags"
-    "inline-editor"
-    "keyboard-shortcuts"
-    "merge-strategy"
-    "port-herdr-integration"
-    "profile-memory"
-    "project-switching"
-    "release-sidecar"
-    "shell-integration"
-    "sidecar-website"
-    "ui-features"
-    "worktree-switching"
-  ];
+  skillNames = builtins.attrNames (
+    filterAttrs (_: type: type == "directory") (builtins.readDir "${package}/.claude/skills")
+  );
 in
 {
   options.biapy.skills.sidecar-skills = {
     enable = mkEnableOption "sidecar skills";
 
+    package = mkPackageOption pkgs.biapy-parts "sidecar-skills" { };
+
     skills = mkOption {
-      type = listOf (enum skills);
-      default = skills;
+      type = listOf (enum skillNames);
+      default = skillNames;
       description = "The sidecar skills to install.";
       example = [
         "worktree-switching"
