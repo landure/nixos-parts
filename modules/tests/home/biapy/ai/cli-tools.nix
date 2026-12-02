@@ -15,7 +15,7 @@
     { pkgs, ... }:
     {
       checks."home.biapy.ai.cli-tools" = pkgs.testers.runNixOSTest {
-        name = "biapy.ai.cli-tools";
+        name = "home.biapy.ai.cli-tools";
 
         nodes.machine = _: {
           imports = [
@@ -49,6 +49,7 @@
         };
 
         testScript = ''
+          machine.wait_for_unit("default.target")
           machine.succeed("su -- testbed -c 'which llm'")
           machine.succeed("su -- testbed -c 'which llmfit'")
           machine.succeed("su -- testbed -c 'which whichllm'")
