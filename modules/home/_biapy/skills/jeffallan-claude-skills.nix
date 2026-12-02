@@ -15,21 +15,28 @@
   ...
 }:
 let
+  inherit (lib.attrsets) filterAttrs;
   inherit (lib.modules) mkIf;
-  inherit (lib.options) mkEnableOption mkOption;
-  inherit (lib.types) listOf str;
+  inherit (lib.options) mkEnableOption mkOption mkPackageOption;
+  inherit (lib.types) enum listOf;
 
   cfg = config.biapy.skills.jeffallan-claude-skills;
 
-  package = pkgs.biapy-parts.jeffallan-claude-skills;
+  inherit (cfg) package;
+
+  skillNames = builtins.attrNames (
+    filterAttrs (_: type: type == "directory") (builtins.readDir "${package}/skills")
+  );
 
 in
 {
   options.biapy.skills.jeffallan-claude-skills = {
     enable = mkEnableOption "Jeff Allan's Claude Skills";
 
+    package = mkPackageOption pkgs.biapy-parts "jeffallan-claude-skills" { };
+
     skills = mkOption {
-      type = listOf str;
+      type = listOf (enum skillNames);
       default = [
         "api-designer"
         "architecture-designer"
