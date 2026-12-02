@@ -16,26 +16,33 @@
   ...
 }:
 let
+  inherit (lib.attrsets) filterAttrs;
   inherit (lib.modules) mkDefault mkIf;
-  inherit (lib.options) mkEnableOption;
+  inherit (lib.options) mkEnableOption mkPackageOption;
 
   cfg = config.biapy.skills.ponytail;
 
-  package = pkgs.biapy-parts.ponytail;
+  inherit (cfg) package;
+
+  skillNames = builtins.attrNames (
+    filterAttrs (_: type: type == "directory") (builtins.readDir "${package}/skills")
+  );
 
 in
 {
-  options.biapy.skills.ponytail.enable = mkEnableOption "Ponytail";
+  options.biapy.skills.ponytail = {
+    enable = mkEnableOption "Ponytail";
+
+    package = mkPackageOption pkgs.biapy-parts "ponytail" { };
+  };
 
   config = mkIf cfg.enable {
-    biapy.ai.skills.skills = {
-      "ponytail-audit" = mkDefault "${package}/skills/ponytail-audit";
-      "ponytail-debt" = mkDefault "${package}/skills/ponytail-debt";
-      "ponytail-gain" = mkDefault "${package}/skills/ponytail-gain";
-      "ponytail-help" = mkDefault "${package}/skills/ponytail-help";
-      "ponytail-review" = mkDefault "${package}/skills/ponytail-review";
-      "ponytail" = mkDefault "${package}/skills/ponytail";
-    };
+    biapy.ai.skills.skills = builtins.listToAttrs (
+      map (name: {
+        inherit name;
+        value = mkDefault "${package}/skills/${name}";
+      }) skillNames
+    );
 
     programs.opencode.settings = {
       plugins = [ "${package}/.opencode/plugins" ];
