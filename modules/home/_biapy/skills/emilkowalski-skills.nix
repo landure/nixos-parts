@@ -16,43 +16,27 @@
   ...
 }:
 let
+  inherit (lib.attrsets) filterAttrs;
   inherit (lib.modules) mkIf;
-  inherit (lib.options) mkEnableOption mkOption;
+  inherit (lib.options) mkEnableOption mkOption mkPackageOption;
   inherit (lib.types) enum listOf;
 
   cfg = config.biapy.skills.emilkowalski-skills;
 
-  package = pkgs.biapy-parts.emilkowalski-skills;
+  inherit (cfg) package;
 
-  skills = [
-    "animate"
-    "animate-expo"
-    "animation-performance"
-    "animation-vocabulary"
-    "apple-design"
-    "ask-emil"
-    "ask-sonner"
-    "break-ui"
-    "choreograph"
-    "emil-design-eng"
-    "find-animation-opportunities"
-    "gestures"
-    "improve-animations"
-    "learn-taste"
-    "mobile-native"
-    "pick-ui-library"
-    "prototype"
-    "remove-animations"
-    "review-animations"
-    "write-swift"
-  ];
+  skillNames = builtins.attrNames (
+    filterAttrs (_: type: type == "directory") (builtins.readDir "${package}/skills")
+  );
 in
 {
   options.biapy.skills.emilkowalski-skills = {
     enable = mkEnableOption "Emil Kowalski agent skills";
 
+    package = mkPackageOption pkgs.biapy-parts "emilkowalski-skills" { };
+
     skills = mkOption {
-      type = listOf (enum skills);
+      type = listOf (enum skillNames);
       default = [ ];
       description = "The Emil Kowalski agent skills to install.";
       example = [
