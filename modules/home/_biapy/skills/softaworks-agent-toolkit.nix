@@ -15,12 +15,12 @@
 }:
 let
   inherit (lib.modules) mkDefault mkIf;
-  inherit (lib.options) mkEnableOption mkOption;
+  inherit (lib.options) mkEnableOption mkOption mkPackageOption;
   inherit (lib.types) enum listOf;
 
   cfg = config.biapy.skills.softaworks-agent-toolkit;
 
-  package = pkgs.biapy-parts.softaworks-agent-toolkit;
+  inherit (cfg) package;
 
   skills = {
     agent-md-refactor = "agent-md-refactor/skills/agent-md-refactor";
@@ -71,6 +71,8 @@ in
 {
   options.biapy.skills.softaworks-agent-toolkit = {
     enable = mkEnableOption "Softaworks agent skills";
+
+    package = mkPackageOption pkgs.biapy-parts "softaworks-agent-toolkit" { };
 
     skills = mkOption {
       type = listOf (enum (builtins.attrNames skills));
