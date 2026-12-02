@@ -16,12 +16,12 @@
 }:
 let
   inherit (lib.modules) mkDefault mkIf;
-  inherit (lib.options) mkEnableOption mkOption;
+  inherit (lib.options) mkEnableOption mkOption mkPackageOption;
   inherit (lib.types) enum listOf;
 
   cfg = config.biapy.skills.mattpocock-skills;
 
-  package = pkgs.biapy-parts.mattpocock-skills;
+  inherit (cfg) package;
 
   skills = {
     ask-matt = "engineering/ask-matt";
@@ -67,6 +67,8 @@ in
 {
   options.biapy.skills.mattpocock-skills = {
     enable = mkEnableOption "Matt Pocock agent skills";
+
+    package = mkPackageOption pkgs.biapy-parts "mattpocock-skills" { };
 
     skills = mkOption {
       type = listOf (enum (builtins.attrNames skills));
