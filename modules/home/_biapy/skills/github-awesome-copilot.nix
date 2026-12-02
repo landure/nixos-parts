@@ -15,19 +15,24 @@
   ...
 }:
 let
+  inherit (lib.attrsets) filterAttrs;
   inherit (lib.modules) mkDefault mkIf;
-  inherit (lib.options) mkEnableOption mkOption;
+  inherit (lib.options) mkEnableOption mkOption mkPackageOption;
   inherit (lib.types) enum listOf;
 
   cfg = config.biapy.skills.github-awesome-copilot;
 
-  package = pkgs.biapy-parts.github-awesome-copilot;
+  inherit (cfg) package;
 
-  skillNames = builtins.attrNames (builtins.readDir "${package}/skills");
+  skillNames = builtins.attrNames (
+    filterAttrs (_: type: type == "directory") (builtins.readDir "${package}/skills")
+  );
 in
 {
   options.biapy.skills.github-awesome-copilot = {
     enable = mkEnableOption "GitHub awesome-copilot agent skills";
+
+    package = mkPackageOption pkgs.biapy-parts "github-awesome-copilot" { };
 
     skills = mkOption {
       type = listOf (enum skillNames);
