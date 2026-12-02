@@ -15,12 +15,12 @@
 }:
 let
   inherit (lib.modules) mkIf;
-  inherit (lib.options) mkEnableOption mkOption;
+  inherit (lib.options) mkEnableOption mkOption mkPackageOption;
   inherit (lib.types) enum listOf;
 
   cfg = config.biapy.skills.stark-ai-de-agent-skills;
 
-  package = pkgs.biapy-parts.stark-ai-de-agent-skills;
+  inherit (cfg) package;
 
   skills = {
     claude-memory-curator = "claude-operations/claude-memory-curator";
@@ -43,6 +43,8 @@ in
 {
   options.biapy.skills.stark-ai-de-agent-skills = {
     enable = mkEnableOption "stark-ai-de agent skills";
+
+    package = mkPackageOption pkgs.biapy-parts "stark-ai-de-agent-skills" { };
 
     skills = mkOption {
       type = listOf (enum (builtins.attrNames skills));
