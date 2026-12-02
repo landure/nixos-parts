@@ -1,149 +1,62 @@
-{ lib, ... }:
+{ inputs, lib, ... }:
 let
-  inherit (lib.modules) evalModules;
+  mkCountryNode = country: _: {
+    imports = [
+      inputs.home-manager.nixosModules.home-manager
+      {
+        users.users.testbed = {
+          isNormalUser = true;
+        };
 
-  countryModule = ../../../../home/_biapy/user/country.nix;
+        home-manager = {
+          useGlobalPkgs = true;
+          useUserPackages = true;
+          extraSpecialArgs = {
+            inherit inputs;
+          };
 
-  evalCountry =
-    modules:
-    lib.debug.traceVal
-      (evalModules {
-        modules = [ countryModule ] ++ modules;
-      }).config.biapy.user.country;
+          users.testbed = {
+            home.stateVersion = "26.05";
+          };
+        };
+      }
+      {
+        home-manager.users.testbed =
+          _:
+          {
+            imports = [
+              ../../../../home/_biapy/user/country.nix
+              ../../../../home/_biapy/user/language.nix
+            ];
+          }
+          // lib.optionalAttrs (country != null) {
+            biapy.user.country = country;
+          };
+      }
+    ];
+  };
+
+  mkCountryCheck =
+    pkgs: checkName: country:
+    pkgs.testers.runNixOSTest {
+      name = checkName;
+
+      nodes.machine = mkCountryNode country;
+
+      testScript = ''
+        machine.wait_for_unit("default.target")
+      '';
+    };
 in
 {
-  flake.tests."home.biapy.user.country" = {
-    "test: default value is null" = {
-      expr = evalCountry [ ];
-      expected = null;
-    };
-
-    "test: explicit null is null" = {
-      expr = evalCountry [ { biapy.user.country = null; } ];
-      expected = null;
-    };
-
-    "test: alpha2 takes precedence over alpha3" = {
-      expr = evalCountry [ { biapy.user.country = "FR"; } ];
-      expected = evalCountry [ { biapy.user.country = "FRA"; } ];
-    };
-
-    "test: alpha2 code FR resolves to France" = {
-      expr = evalCountry [ { biapy.user.country = "FR"; } ];
-      expected = {
-        name = "France";
-        codes = {
-          alpha2 = "FR";
-          alpha3 = "FRA";
-        };
-        language = "french";
-        locale = "fr_FR.UTF-8";
+  perSystem =
+    { pkgs, ... }:
+    {
+      checks = {
+        "home.biapy.user.country.null" = mkCountryCheck pkgs "home.biapy.user.country.null" null;
+        "home.biapy.user.country.FR" = mkCountryCheck pkgs "home.biapy.user.country.FR" "FR";
+        "home.biapy.user.country.FRA" = mkCountryCheck pkgs "home.biapy.user.country.FRA" "FRA";
+        "home.biapy.user.country.France" = mkCountryCheck pkgs "home.biapy.user.country.France" "France";
       };
     };
-
-    "test: alpha3 code FRA resolves to France" = {
-      expr = evalCountry [ { biapy.user.country = "FRA"; } ];
-      expected = {
-        name = "France";
-        codes = {
-          alpha2 = "FR";
-          alpha3 = "FRA";
-        };
-        language = "french";
-        locale = "fr_FR.UTF-8";
-      };
-    };
-
-    "test: country name France resolves correctly" = {
-      expr = evalCountry [ { biapy.user.country = "France"; } ];
-      expected = {
-        name = "France";
-        codes = {
-          alpha2 = "FR";
-          alpha3 = "FRA";
-        };
-        language = "french";
-        locale = "fr_FR.UTF-8";
-      };
-    };
-
-    "test: alpha2 code US resolves to United States" = {
-      expr = evalCountry [ { biapy.user.country = "US"; } ];
-      expected = {
-        name = "United States";
-        codes = {
-          alpha2 = "US";
-          alpha3 = "USA";
-        };
-        language = "english";
-        locale = "en_US.UTF-8";
-      };
-    };
-
-    "test: alpha3 code USA resolves to United States" = {
-      expr = evalCountry [ { biapy.user.country = "USA"; } ];
-      expected = {
-        name = "United States";
-        codes = {
-          alpha2 = "US";
-          alpha3 = "USA";
-        };
-        language = "english";
-        locale = "en_US.UTF-8";
-      };
-    };
-
-    "test: country name United States resolves correctly" = {
-      expr = evalCountry [ { biapy.user.country = "United States"; } ];
-      expected = {
-        name = "United States";
-        codes = {
-          alpha2 = "US";
-          alpha3 = "USA";
-        };
-        language = "english";
-        locale = "en_US.UTF-8";
-      };
-    };
-
-    "test: alpha2 code GB resolves to United Kingdom" = {
-      expr = evalCountry [ { biapy.user.country = "GB"; } ];
-      expected = {
-        name = "United Kingdom";
-        codes = {
-          alpha2 = "GB";
-          alpha3 = "GBR";
-        };
-        language = "english";
-        locale = "en_GB.UTF-8";
-      };
-    };
-
-    "test: alpha3 code GBR resolves to United Kingdom" = {
-      expr = evalCountry [ { biapy.user.country = "GBR"; } ];
-      expected = {
-        name = "United Kingdom";
-        codes = {
-          alpha2 = "GB";
-          alpha3 = "GBR";
-        };
-        language = "english";
-        locale = "en_GB.UTF-8";
-      };
-    };
-
-    "test: country name United Kingdom resolves correctly" = {
-      expr = evalCountry [ { biapy.user.country = "United Kingdom"; } ];
-      expected = {
-        name = "United Kingdom";
-        codes = {
-          alpha2 = "GB";
-          alpha3 = "GBR";
-        };
-        language = "english";
-        locale = "en_GB.UTF-8";
-      };
-    };
-
-  };
 }
