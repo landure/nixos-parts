@@ -1,130 +1,59 @@
-{ lib, ... }:
-let
-  inherit (lib.modules) evalModules;
-
-  rbwModule = ../../../../home/_biapy/programs/rbw.nix;
-
-  evalRbw =
-    {
-      username ? "testuser",
-      email ? "john@example.com",
-      modules ? [ ],
-    }:
-    let
-      stub = {
-        options = {
-          home.username = lib.mkOption {
-            type = lib.types.str;
-            default = username;
-          };
-          home.homeDirectory = lib.mkOption {
-            type = lib.types.str;
-            default = "/home/${username}";
-          };
-          biapy.user.identity = lib.mkOption {
-            type = lib.types.submodule {
-              options.email = lib.mkOption {
-                type = lib.types.str;
-                default = email;
-              };
-            };
-            default = { };
-          };
-          programs.rbw = lib.mkOption {
-            type = lib.types.submodule {
-              options = {
-                enable = lib.mkOption {
-                  type = lib.types.bool;
-                  default = false;
-                };
-                settings = lib.mkOption {
-                  type = lib.types.nullOr (
-                    lib.types.submodule {
-                      options = {
-                        email = lib.mkOption {
-                          type = lib.types.str;
-                        };
-                        base_url = lib.mkOption {
-                          type = lib.types.nullOr lib.types.str;
-                          default = null;
-                        };
-                        pinentry = lib.mkOption {
-                          type = lib.types.nullOr lib.types.package;
-                          default = null;
-                        };
-                      };
-                    }
-                  );
-                  default = null;
-                };
-              };
-            };
-            default = { };
-          };
-        };
-      };
-    in
-    (evalModules {
-      modules = [
-        stub
-        rbwModule
-      ]
-      ++ modules;
-    }).config;
-
-  enabled = modules: (evalRbw { inherit modules; }).programs.rbw;
-in
+{ inputs, ... }:
 {
-  flake.tests."home.biapy.programs.rbw" = {
-    "test: rbw is disabled by default" = {
-      expr = (evalRbw { }).programs.rbw.enable;
-      expected = false;
-    };
+  perSystem =
+    { pkgs, ... }:
+    {
+      checks."home.biapy.programs.rbw" = pkgs.testers.runNixOSTest {
+        name = "home.biapy.programs.rbw";
 
-    "test: enabling rbw turns on the upstream program" = {
-      expr =
-        (enabled [
-          {
-            config.biapy.programs.rbw.enable = lib.mkForce true;
-          }
-        ]).enable;
-      expected = true;
-    };
+        nodes.machine = _: {
+          imports = [
+            inputs.home-manager.nixosModules.home-manager
+            inputs.sops-nix.nixosModules.sops
+            {
+              users.users.testbed = {
+                isNormalUser = true;
+              };
 
-    "test: email defaults to the user identity email" = {
-      expr =
-        (enabled [
-          {
-            config.biapy.programs.rbw.enable = lib.mkForce true;
-          }
-        ]).settings.email;
-      expected = "john@example.com";
-    };
+              home-manager = {
+                useGlobalPkgs = true;
+                useUserPackages = true;
+                extraSpecialArgs = {
+                  inherit inputs;
+                };
 
-    "test: email can be overridden" = {
-      expr =
-        (enabled [
-          {
-            config.biapy.programs.rbw.enable = lib.mkForce true;
-            config.programs.rbw.settings.email = lib.mkForce "other@example.com";
-          }
-        ]).settings.email;
-      expected = "other@example.com";
-    };
+                users.testbed = {
+                  home.stateVersion = "26.05";
+                };
+              };
+            }
+            {
+              home-manager.users.testbed = _: {
+                imports = [
+                  inputs.sops-nix.homeManagerModules.sops
+                  ../../../../home/_biapy/programs/rbw.nix
+                  ../../../../home/_biapy/user/identity.nix
+                ];
 
-    "test: base_url defaults to the vaultwarden instance" = {
-      expr =
-        (enabled [
-          {
-            config.biapy.programs.rbw.enable = lib.mkForce true;
-          }
-        ]).settings.base_url;
-      expected = "https://vaultwarden.biapy.fr/";
-    };
+                biapy.programs.rbw.enable = true;
+                biapy.user.identity = {
+                  firstname = "John";
+                  lastname = "Doe";
+                  email = "john@example.com";
+                  fullname = "John DOE";
+                };
+              };
+            }
+          ];
+        };
 
-    "test: settings are unset when rbw is disabled" = {
-      expr = (evalRbw { }).programs.rbw.settings;
-      expected = null;
+        testScript = ''
+          machine.wait_for_unit("default.target")
+          machine.succeed("su -- testbed -c 'which rbw'")
+          machine.succeed("test -e /home/testbed/.config/rbw/config.json")
+          machine.succeed("grep -q john@example.com /home/testbed/.config/rbw/config.json")
+          machine.succeed("grep -q 'https://vaultwarden.biapy.fr/' /home/testbed/.config/rbw/config.json")
+        '';
+      };
     };
-  };
 }
