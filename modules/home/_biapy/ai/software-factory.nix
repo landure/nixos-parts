@@ -30,6 +30,7 @@ in
         addyosmani-agent-skills.enable = mkDefault true;
         architecture-decision-record.enable = mkDefault true;
         cloudflare-security-audit-skill.enable = mkDefault true;
+        github-awesome-copilot.enable = mkDefault true;
         guard-skills.enable = mkDefault true;
         hypothesis-debugging.enable = mkDefault true;
         jeffallan-claude-skills.enable = mkDefault true;
