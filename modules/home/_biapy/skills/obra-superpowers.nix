@@ -16,38 +16,27 @@
   ...
 }:
 let
+  inherit (lib.attrsets) filterAttrs;
   inherit (lib.modules) mkIf;
-  inherit (lib.options) mkEnableOption mkOption;
+  inherit (lib.options) mkEnableOption mkOption mkPackageOption;
   inherit (lib.types) enum listOf;
 
   cfg = config.biapy.skills.obra-superpowers;
 
-  package = pkgs.biapy-parts.obra-superpowers;
+  inherit (cfg) package;
 
-  skills = [
-    "brainstorming"
-    "diagnosing-superpowers"
-    "dispatching-parallel-agents"
-    "executing-plans"
-    "finishing-a-development-branch"
-    "receiving-code-review"
-    "requesting-code-review"
-    "subagent-driven-development"
-    "systematic-debugging"
-    "test-driven-development"
-    "using-git-worktrees"
-    "using-superpowers"
-    "verification-before-completion"
-    "writing-plans"
-    "writing-skills"
-  ];
+  skillNames = builtins.attrNames (
+    filterAttrs (_: type: type == "directory") (builtins.readDir "${package}/skills")
+  );
 in
 {
   options.biapy.skills.obra-superpowers = {
     enable = mkEnableOption "Superpowers agent skills";
 
+    package = mkPackageOption pkgs.biapy-parts "obra-superpowers" { };
+
     skills = mkOption {
-      type = listOf (enum skills);
+      type = listOf (enum skillNames);
       default = [
         "using-git-worktrees"
         "writing-plans"
