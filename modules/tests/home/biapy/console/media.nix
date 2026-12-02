@@ -53,6 +53,7 @@
                   base16Scheme = "${pkgs.base16-schemes}/share/themes/catppuccin-latte.yaml";
                 };
                 biapy.console.media.enable = true;
+                biapy.user.country = "FR";
               };
             }
           ];
