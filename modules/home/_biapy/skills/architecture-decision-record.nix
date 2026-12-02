@@ -18,25 +18,27 @@
   ...
 }:
 let
+  inherit (lib.attrsets) filterAttrs;
   inherit (lib.modules) mkIf;
-  inherit (lib.options) mkEnableOption mkOption;
+  inherit (lib.options) mkEnableOption mkOption mkPackageOption;
   inherit (lib.types) enum listOf;
 
   cfg = config.biapy.skills.architecture-decision-record;
 
-  package = pkgs.biapy-parts.architecture-decision-record;
+  inherit (cfg) package;
 
-  skills = [
-    "architecture-decision-record-skill"
-    "architecture-decision-record-maintainer-skill"
-  ];
+  skillNames = builtins.attrNames (
+    filterAttrs (_: type: type == "directory") (builtins.readDir "${package}/skills")
+  );
 in
 {
   options.biapy.skills.architecture-decision-record = {
     enable = mkEnableOption "Architecture Decision Record agent skills";
 
+    package = mkPackageOption pkgs.biapy-parts "architecture-decision-record" { };
+
     skills = mkOption {
-      type = listOf (enum skills);
+      type = listOf (enum skillNames);
       default = [
         "architecture-decision-record-skill"
       ];
