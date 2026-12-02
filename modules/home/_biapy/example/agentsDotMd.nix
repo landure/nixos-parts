@@ -30,6 +30,23 @@ in
               stop your work ahead of time and say so.
           ''
         ];
+        "Writing" = {
+          _ = [
+            ''
+              Use `@writing-clearly-and-concisely` skill.
+              Apply [SemBr specification](https://sembr.org/):
+              When writing text with a compatible markup language,
+              add a line break after each substantial unit of thought.
+              This apply to commit messages.
+            ''
+          ];
+        };
+        "Git" = {
+          _ = [
+            "When commiting, use `@git-commit` and `@commit-message-storyteller` skills."
+            "Use `@git-workflow-and-versioning` and `@using-git-worktrees` to organize your work."
+          ];
+        };
       };
     };
   };
