@@ -27,6 +27,7 @@
           config.allowUnfree = true;
           overlays = [
             inputs.self.overlays.default
+            inputs.self.overlays.biapy-parts-home
           ];
         };
 
