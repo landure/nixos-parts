@@ -15,7 +15,7 @@
     { pkgs, ... }:
     {
       checks."home.biapy.ai.agent-skills" = pkgs.testers.runNixOSTest {
-        name = "biapy.ai.agent-skills";
+        name = "home.biapy.ai.agent-skills";
 
         nodes.machine = _: {
           imports = [
@@ -42,15 +42,19 @@
                 imports = [
                   ../../../../home/_biapy/ai/agent-skills.nix
                   ../../../../home/_biapy/ai/skills.nix
+                  ../../../../home/_biapy/mcp/context7.nix
+                  ../../../../home/_biapy/programs/ctx7.nix
                   ../../../../home/_biapy/programs/skills.nix
                 ];
                 biapy.ai.agent-skills.enable = true;
+                biapy.mcp.context7.apiKey = "context7-test-key";
               };
             }
           ];
         };
 
         testScript = ''
+          machine.wait_for_unit("default.target")
           machine.succeed("su -- testbed -c 'which ctx7'")
           machine.succeed("su -- testbed -c 'which skills'")
         '';
