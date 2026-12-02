@@ -20,26 +20,28 @@
   ...
 }:
 let
+  inherit (lib.attrsets) filterAttrs;
   inherit (lib.modules) mkIf;
-  inherit (lib.options) mkEnableOption mkOption;
+  inherit (lib.options) mkEnableOption mkOption mkPackageOption;
   inherit (lib.types) enum listOf;
 
   cfg = config.biapy.skills.modern-web-guidance;
 
-  package = pkgs.biapy-parts.modern-web-guidance;
+  inherit (cfg) package;
 
-  skills = [
-    "chrome-extensions"
-    "modern-web-guidance"
-  ];
+  skillNames = builtins.attrNames (
+    filterAttrs (_: type: type == "directory") (builtins.readDir "${package}/share/skills")
+  );
 in
 {
   options.biapy.skills.modern-web-guidance = {
     enable = mkEnableOption "Modern Web Guidance";
 
+    package = mkPackageOption pkgs.biapy-parts "modern-web-guidance" { };
+
     skills = mkOption {
-      type = listOf (enum skills);
-      default = skills;
+      type = listOf (enum skillNames);
+      default = skillNames;
       description = "The Modern Web Guidance skills to install.";
       example = [
         "modern-web-guidance"
