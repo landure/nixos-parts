@@ -10,7 +10,7 @@
 
   ## 🛠️ Tech Stack
 
-  - [planning-with-files homepage](https://planningwithfiles.tech/)
+  - [planning-with-files homepage](https://web.archive.org/web/20261113204430/http://planningwithfiles.tech/)
     ([planning-with-files @ GitHub](https://github.com/OthmanAdi/planning-with-files)).
 */
 {
@@ -21,14 +21,18 @@
 }:
 let
   inherit (lib.modules) mkDefault mkIf;
-  inherit (lib.options) mkEnableOption;
+  inherit (lib.options) mkEnableOption mkPackageOption;
 
   cfg = config.biapy.skills.planning-with-files;
 
-  package = pkgs.biapy-parts.planning-with-files;
+  inherit (cfg) package;
 in
 {
-  options.biapy.skills.planning-with-files.enable = mkEnableOption "planning-with-files";
+  options.biapy.skills.planning-with-files = {
+    enable = mkEnableOption "planning-with-files";
+
+    package = mkPackageOption pkgs.biapy-parts "planning-with-files" { };
+  };
 
   config = mkIf cfg.enable {
     biapy.ai.skills.skills = {
