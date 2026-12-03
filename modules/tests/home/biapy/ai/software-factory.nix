@@ -10,7 +10,7 @@
     { pkgs, ... }:
     {
       checks."home.biapy.ai.software-factory" = pkgs.testers.runNixOSTest {
-        name = "biapy.ai.software-factory";
+        name = "home.biapy.ai.software-factory";
 
         nodes.machine =
           { pkgs, ... }:
@@ -98,6 +98,7 @@
           machine.succeed("su -- testbed -c 'test -e ~/.agents/skills/modern-web-guidance/SKILL.md'")
           machine.succeed("su -- testbed -c 'test -e ~/.agents/skills/planning-with-files/SKILL.md'")
           machine.succeed("su -- testbed -c 'test -e ~/.agents/skills/ponytail/SKILL.md'")
+          machine.succeed("su -- testbed -c 'test -e ~/.agents/skills/writing-plans/SKILL.md'")
           machine.succeed(
               "su -- testbed -c 'test -e ~/.agents/skills/architecture-decision-record-skill/SKILL.md'"
           )
