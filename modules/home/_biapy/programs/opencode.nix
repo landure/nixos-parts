@@ -50,8 +50,8 @@ in
     biapy.programs.abtop.enable = mkDefault true;
 
     home.shellAliases = {
-      opencode = mkDefault (getExe config.programs.opencode.package);
-      oc = mkDefault (getExe config.programs.opencode.package);
+      opencode = mkDefault (baseNameOf (getExe config.programs.opencode.package));
+      oc = mkDefault (baseNameOf (getExe config.programs.opencode.package));
     };
 
     programs.opencode = {

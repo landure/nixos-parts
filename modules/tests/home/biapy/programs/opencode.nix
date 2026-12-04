@@ -15,7 +15,7 @@
     { pkgs, ... }:
     {
       checks."home.biapy.programs.opencode" = pkgs.testers.runNixOSTest {
-        name = "biapy.programs.opencode";
+        name = "home.biapy.programs.opencode";
 
         nodes.machine = _: {
           imports = [
@@ -52,6 +52,10 @@
 
         testScript = ''
           machine.succeed("su -- testbed -c 'which abtop'")
+
+          # Aliases resolve to the executable basename, not a store path.
+          machine.succeed("su -- testbed -c \"bash -ic 'alias opencode' | grep -qv /nix/store\"")
+          machine.succeed("su -- testbed -c \"bash -ic 'alias oc' | grep -qv /nix/store\"")
         '';
       };
     };
