@@ -15,7 +15,7 @@
     { pkgs, ... }:
     {
       checks."home.biapy.programs.rofi" = pkgs.testers.runNixOSTest {
-        name = "biapy.programs.rofi";
+        name = "home.biapy.programs.rofi";
 
         nodes.machine = _: {
           imports = [
@@ -57,6 +57,7 @@
         };
 
         testScript = ''
+          machine.succeed("su -- testbed -c 'which rofi'")
           machine.succeed("su -- testbed -c 'which dotool'")
         '';
       };

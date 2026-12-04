@@ -97,9 +97,6 @@ in
         #}
       ];
 
-      # enable rofi integration with password-store.
-      pass.enable = mkDefault config.programs.password-store.enable;
-
       # List of rofi plugins to be installed.
       plugins = with pkgs; [
         #rofi-calc
