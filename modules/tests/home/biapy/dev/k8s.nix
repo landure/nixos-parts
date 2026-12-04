@@ -15,7 +15,7 @@
     { pkgs, ... }:
     {
       checks."home.biapy.dev.k8s" = pkgs.testers.runNixOSTest {
-        name = "biapy.dev.k8s";
+        name = "home.biapy.dev.k8s";
 
         nodes.machine = _: {
           imports = [
@@ -51,7 +51,9 @@
         };
 
         testScript = ''
+          machine.succeed("su -- testbed -c 'which kubectl'")
           machine.succeed("su -- testbed -c 'which k9s'")
+          machine.succeed("su -- testbed -c 'which ktop'")
         '';
       };
     };

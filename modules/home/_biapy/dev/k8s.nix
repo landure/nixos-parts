@@ -102,7 +102,7 @@ in
         kind
         kubectl
         krew
-        ktop
+        kubectl-ktop
         kty
         stern
         talosctl
