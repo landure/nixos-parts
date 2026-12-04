@@ -33,14 +33,14 @@ in
       flake-file.url = mkDefault "github:denful/flake-file";
       flake-utils.url = mkDefault "github:numtide/flake-utils";
       nixpkgs-unstable.url = mkDefault "nixpkgs/nixos-unstable";
-      nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
+      nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
       nixpkgs-lib.follows = mkDefault "nixpkgs";
       home-manager = {
-        url = mkDefault "github:nix-community/home-manager/release-26.05";
+        url = mkDefault "github:nix-community/home-manager/release-26.11";
         inputs.nixpkgs.follows = mkDefault "nixpkgs";
       };
       stylix = {
-        url = mkDefault "github:nix-community/stylix/release-26.05";
+        url = mkDefault "github:nix-community/stylix/release-26.11";
         inputs = {
           nixpkgs.follows = mkDefault "nixpkgs";
           flake-parts.follows = mkDefault "flake-parts";
