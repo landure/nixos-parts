@@ -13,6 +13,8 @@
   rustPlatform,
   fetchFromGitHub,
   lib,
+  pkg-config,
+  aws-lc,
 }:
 rustPlatform.buildRustPackage (final: {
   pname = "mq";
@@ -25,6 +27,9 @@ rustPlatform.buildRustPackage (final: {
   };
 
   cargoHash = "sha256-x7kXFIyumA3IhFubF5MElNAzrWYxAQp2SCoo02qF+A4=";
+
+  nativeBuildInputs = [ pkg-config ];
+  buildInputs = [ aws-lc ];
 
   cargoBuildFlags = [
     "-p"

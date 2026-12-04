@@ -10,7 +10,7 @@
     { pkgs, ... }:
     {
       checks."home.biapy.programs.mq" = pkgs.testers.runNixOSTest {
-        name = "biapy.programs.mq";
+        name = "home.biapy.programs.mq";
 
         nodes.machine = _: {
           imports = [
