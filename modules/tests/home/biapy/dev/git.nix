@@ -15,7 +15,7 @@
     { pkgs, ... }:
     {
       checks."home.biapy.dev.git" = pkgs.testers.runNixOSTest {
-        name = "biapy.dev.git";
+        name = "home.biapy.dev.git";
 
         nodes.machine = _: {
           imports = [
@@ -59,8 +59,10 @@
         };
 
         testScript = ''
+          machine.succeed("su -- testbed -c 'which git'")
           machine.succeed("su -- testbed -c 'which ghgrab'")
           machine.succeed("su -- testbed -c 'which glab'")
+          machine.succeed("su -- testbed -c 'which gitfold'")
           machine.succeed("su -- testbed -c 'which onefetch'")
         '';
       };

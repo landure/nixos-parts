@@ -147,6 +147,9 @@ in
         ghgrab
         glab
         onefetch
+
+        biapy-parts.gitfold
+
         unstable.glab-tui
       ];
 
