@@ -12,6 +12,9 @@
   - [ctop homepage](https://ctop.sh/)
     ([ctop @ GitHub](https://github.com/bcicen/ctop))
     is a Docker monitoring TUI, showing running container resources usage.
+  - [dpad homepage](https://dpad.sh/)
+    ([dpad @ GitHub](https://github.com/spar/dpad))
+    is a terminal UI and CLI for Docker and Podman.
   - [DockMate 🐳 @ GitHub](https://github.com/shubh-io/dockmate)
     is an open-source Docker TUI & Podman manager for terminal productivity.
   - [dtop homepage](https://dtop.dev/)
@@ -76,7 +79,10 @@ in
         dive
         podman-tui
         nerdctl
+
         unstable.layerx
+
+        biapy-parts.dpad
 
         (pkgs.writeShellScriptBin "dockvol" ''
           # List container volumes
