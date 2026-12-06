@@ -16,6 +16,7 @@
   pkg-config,
   fuse3,
   makeWrapper,
+  git,
 }:
 rustPlatform.buildRustPackage (final: {
   pname = "gitfold";
@@ -36,6 +37,8 @@ rustPlatform.buildRustPackage (final: {
   ];
 
   buildInputs = [ fuse3 ];
+
+  nativeCheckInputs = [ git ];
 
   postInstall = ''
     wrapProgram "$out/bin/gitfold" \
