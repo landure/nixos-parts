@@ -14,8 +14,8 @@
   perSystem =
     { pkgs, ... }:
     {
-      checks."biapy.console.web" = pkgs.testers.runNixOSTest {
-        name = "biapy.console.web";
+      checks."home.biapy.console.web" = pkgs.testers.runNixOSTest {
+        name = "home.biapy.console.web";
 
         nodes.machine = _: {
           imports = [
@@ -45,6 +45,7 @@
                   ../../../../home/_biapy/programs/ddgr.nix
                   ../../../../home/_biapy/programs/nom.nix
                 ];
+
                 biapy.console.web.enable = true;
               };
             }

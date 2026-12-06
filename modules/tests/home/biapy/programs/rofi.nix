@@ -48,6 +48,10 @@
                 ];
                 stylix = {
                   enable = true;
+                  # shortcut: overlays disabled manually because the standalone HM
+                  # stylix module does not auto-disable them with useGlobalPkgs;
+                  # switch to the NixOS stylix integration when this test needs it.
+                  overlays.enable = false;
                   base16Scheme = "${pkgs.base16-schemes}/share/themes/catppuccin-latte.yaml";
                 };
                 biapy.programs.rofi.enable = true;

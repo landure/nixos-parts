@@ -14,8 +14,8 @@
   perSystem =
     { pkgs, ... }:
     {
-      checks."biapy.console.media" = pkgs.testers.runNixOSTest {
-        name = "biapy.console.media";
+      checks."home.biapy.console.media" = pkgs.testers.runNixOSTest {
+        name = "home.biapy.console.media";
 
         nodes.machine = _: {
           imports = [
@@ -50,6 +50,11 @@
                 ];
                 stylix = {
                   enable = true;
+
+                  # stylix (imported by homeModules.default) defines nixpkgs overlays
+                  # by default, which conflicts with home-manager.useGlobalPkgs.
+                  overlays.enable = false;
+
                   base16Scheme = "${pkgs.base16-schemes}/share/themes/catppuccin-latte.yaml";
                 };
                 biapy.console.media.enable = true;

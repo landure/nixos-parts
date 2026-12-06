@@ -14,8 +14,8 @@
   perSystem =
     { pkgs, ... }:
     {
-      checks."biapy.desktop.web" = pkgs.testers.runNixOSTest {
-        name = "biapy.desktop.web";
+      checks."home.biapy.desktop.web" = pkgs.testers.runNixOSTest {
+        name = "home.biapy.desktop.web";
 
         nodes.machine = _: {
           imports = [
@@ -44,6 +44,10 @@
                   ../../../../home/_biapy/desktop/web.nix
                   ../../../../home/_biapy/programs/firefox.nix
                 ];
+                # shortcut: overlays disabled manually because the standalone HM
+                # stylix module does not auto-disable them with useGlobalPkgs;
+                # switch to the NixOS stylix integration when this test needs it.
+                stylix.overlays.enable = false;
                 biapy.desktop.web.enable = true;
               };
             }

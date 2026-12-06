@@ -1,5 +1,5 @@
 /**
-  # biapy.programs.cava tests
+  # home.biapy.programs.cava tests
 
   ## 🙇 Acknowledgements
 
@@ -15,7 +15,7 @@
     { pkgs, ... }:
     {
       checks."home.biapy.programs.cava" = pkgs.testers.runNixOSTest {
-        name = "biapy.programs.cava";
+        name = "home.biapy.programs.cava";
 
         nodes.machine = _: {
           imports = [
@@ -44,6 +44,10 @@
                 ];
                 stylix = {
                   enable = true;
+                  # shortcut: overlays disabled manually because the standalone HM
+                  # stylix module does not auto-disable them with useGlobalPkgs;
+                  # switch to the NixOS stylix integration when this test needs it.
+                  overlays.enable = false;
                   base16Scheme = "${pkgs.base16-schemes}/share/themes/catppuccin-latte.yaml";
                 };
                 biapy.programs.cava.enable = true;

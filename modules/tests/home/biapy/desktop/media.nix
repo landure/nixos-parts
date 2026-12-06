@@ -1,5 +1,5 @@
 /**
-  # biapy.desktop.media tests
+  # home.biapy.desktop.media tests
 
   ## 🙇 Acknowledgements
 
@@ -14,8 +14,8 @@
   perSystem =
     { pkgs, ... }:
     {
-      checks."biapy.desktop.media" = pkgs.testers.runNixOSTest {
-        name = "biapy.desktop.media";
+      checks."home.biapy.desktop.media" = pkgs.testers.runNixOSTest {
+        name = "home.biapy.desktop.media";
 
         nodes.machine = _: {
           imports = [
@@ -44,6 +44,7 @@
                   ../../../../home/_biapy/desktop/media.nix
                   ../../../../home/_biapy/programs/spicetify.nix
                 ];
+
                 biapy.desktop.media.enable = true;
               };
             }
