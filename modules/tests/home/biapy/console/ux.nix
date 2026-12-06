@@ -14,8 +14,8 @@
   perSystem =
     { pkgs, ... }:
     {
-      checks."biapy.console.ux" = pkgs.testers.runNixOSTest {
-        name = "biapy.console.ux";
+      checks."home.biapy.console.ux" = pkgs.testers.runNixOSTest {
+        name = "home.biapy.console.ux";
 
         nodes.machine = _: {
           imports = [
@@ -42,6 +42,7 @@
                 imports = [
                   inputs.nix-index-database.homeModules.default
                   ../../../../home/_biapy/console/ux.nix
+                  ../../../../home/_biapy/console/shell.nix
                   ../../../../home/_biapy/ai/skills.nix
                   ../../../../home/_biapy/programs/bash.nix
                   ../../../../home/_biapy/programs/bat.nix

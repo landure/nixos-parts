@@ -82,6 +82,8 @@ in
     ];
 
     biapy = {
+      console.shell.historyManager = mkDefault "mcfly";
+
       programs = {
         bash.enable = mkDefault true;
         bat.enable = mkDefault true;
@@ -90,7 +92,6 @@ in
         flyline.enable = mkDefault true;
         fzf.enable = mkDefault true;
         gum.enable = mkDefault true;
-        mcfly.enable = mkDefault true;
         mise.enable = mkDefault true;
         pay-respects.enable = mkDefault true;
         skim.enable = mkDefault true; # `sk` Fuzzy Finder in rust!
