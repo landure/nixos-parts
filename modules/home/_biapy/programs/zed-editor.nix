@@ -39,6 +39,7 @@
   ...
 }:
 let
+  inherit (lib.meta) getExe;
   inherit (lib.modules) mkDefault mkIf;
   inherit (lib.options) mkEnableOption;
 
@@ -51,7 +52,7 @@ in
   };
 
   config = mkIf cfg.enable {
-    home.shellAliases.zed = mkDefault "zeditor";
+    home.shellAliases.zed = mkDefault (baseNameOf (getExe config.programs.zed-editor.package));
 
     programs.zed-editor = {
       enable = mkDefault true;
