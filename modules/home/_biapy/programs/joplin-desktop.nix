@@ -93,10 +93,10 @@ in
 
       package = mkDefault cfg.package;
 
-      sync.target = cfg.sync.target;
-      sync.interval = cfg.sync.interval;
-      extraConfig = mkDefault (
+      settings = mkDefault (
         {
+          "sync.target" = cfg.sync.target;
+          "sync.interval" = cfg.sync.interval;
           "editor.codeView" = true;
           "locale" = "fr_FR";
           "ocr.enabled" = false;

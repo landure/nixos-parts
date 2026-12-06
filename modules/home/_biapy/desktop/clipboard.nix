@@ -153,8 +153,10 @@ in
       };
       clipse = {
         enable = mkDefault (cfg.history.tool == "clipse");
-        historySize = mkDefault cfg.history.size;
-        imageDisplay.type = mkDefault "kitty";
+        settings = {
+          maxHistory = mkDefault cfg.history.size;
+          imageDisplay.type = mkDefault "kitty";
+        };
       };
       copyq = {
         enable = mkDefault (cfg.history.tool == "copyq");

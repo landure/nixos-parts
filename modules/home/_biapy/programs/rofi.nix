@@ -42,6 +42,7 @@ let
   inherit (lib.meta) getExe;
   inherit (lib.modules) mkDefault mkIf;
   inherit (lib.options) mkEnableOption;
+  inherit (lib.strings) concatStringsSep;
 
   cfg = config.biapy.programs.rofi;
 in
@@ -62,40 +63,49 @@ in
       # cycle through the results list.
       # cycle = false
 
-      extraConfig = {
+      settings = {
         #   kb-primary-paste = "Control+V,Shift+Insert";
         #   kb-secondary-paste = "Control+v,Insert";
-        combi-modes = mkDefault "drun,run";
-      };
+        combi-modes = mkDefault (
+          concatStringsSep "," [
+            "drun"
+            "run"
+            "window"
+            "nm"
+          ]
+        );
 
-      # Modes to enable. For custom modes see man 5 rofi-script.
-      modes = mkDefault [
-        "drun"
-        "ssh"
-        "window"
-        # "windowcd"
-        "run"
-        "combi"
-        # "keys"
-        # "filebrowser"
-        # "recursivebrowser"
-        # {
-        #  name = "rbw";
-        #  path = getExe pkgs.rofi-rbw;
-        # }
-        {
-          name = "nm";
-          path = getExe pkgs.rofi-network-manager;
-        }
-        #{
-        #  name = "systemd";
-        #  path = lib.getExe pkgs.rofi-systemd;
-        #}
-        #{
-        #  name = "calc";
-        #  path = lib.getExe pkgs.rofi-calc;
-        #}
-      ];
+        # Modes to enable. For custom modes see man 5 rofi-script.
+        modes = mkDefault (
+          concatStringsSep "," [
+            "drun"
+            "ssh"
+            "window"
+            # "windowcd"
+            "run"
+            "combi"
+            # "keys"
+            # "filebrowser"
+            # "recursivebrowser"
+            # {
+            #  name = "rbw";
+            #  path = getExe pkgs.rofi-rbw;
+            # }
+            "nm:${getExe pkgs.rofi-network-manager}"
+            #{
+            #  name = "systemd";
+            #  path = lib.getExe pkgs.rofi-systemd;
+            #}
+            #{
+            #  name = "calc";
+            #  path = lib.getExe pkgs.rofi-calc;
+            #}
+          ]
+        );
+
+        # Path to the terminal which will be used to run console applications
+        terminal = mkDefault config.biapy.desktop.terminalEmulators.default;
+      };
 
       # List of rofi plugins to be installed.
       plugins = with pkgs; [
@@ -106,8 +116,6 @@ in
         # rofi-rbw
       ];
 
-      # Path to the terminal which will be used to run console applications
-      terminal = mkDefault config.biapy.desktop.terminalEmulators.default;
     };
 
     # stylix.targets.rofi.enable = config.stylix.autoEnable;
