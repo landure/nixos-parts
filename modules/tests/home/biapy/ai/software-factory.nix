@@ -44,6 +44,10 @@
                     inputs.self.homeModules.default
                   ];
 
+                  # stylix (imported by homeModules.default) defines nixpkgs overlays
+                  # by default, which conflicts with home-manager.useGlobalPkgs.
+                  stylix.overlays.enable = false;
+
                   biapy = {
                     ai.software-factory.enable = true;
                     mcp.context7.apiKey = "placeholder";
