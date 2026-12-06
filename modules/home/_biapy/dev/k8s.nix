@@ -109,7 +109,7 @@ in
         talos-pilot
         helm-ls
 
-        unstable.ku
+        ku
 
         (wrapHelm kubernetes-helm {
           plugins = with pkgs.kubernetes-helmPlugins; [

@@ -160,7 +160,7 @@ in
       unp
 
       rsync
-      unstable.lazyrsync
+      lazyrsync
 
       biapy-parts.rgsd
     ];
@@ -181,7 +181,8 @@ in
 
       fd.enable = mkDefault true;
 
-      joshuto.enable = mkDefault true;
+      # disable Joshuto due to build failure.
+      # joshuto.enable = mkDefault true;
       superfile.enable = mkDefault true;
       yazi = {
         enable = mkDefault true;

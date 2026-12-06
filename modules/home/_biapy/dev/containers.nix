@@ -80,7 +80,7 @@ in
         podman-tui
         nerdctl
 
-        unstable.layerx
+        layerx
 
         biapy-parts.dpad
 

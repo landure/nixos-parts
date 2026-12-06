@@ -150,7 +150,7 @@ in
 
         biapy-parts.gitfold
 
-        unstable.glab-tui
+        glab-tui
       ];
 
       programs = {

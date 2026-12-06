@@ -80,8 +80,8 @@ in
       tdf
 
       # unstable.leaf-markdown-viewer
-      unstable.markless
-      unstable.tuxedo
+      markless
+      tuxedo
 
       llm-agents.mercat
     ];

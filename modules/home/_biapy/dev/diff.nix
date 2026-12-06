@@ -37,7 +37,7 @@ in
 
     home.packages = with pkgs; [
       diffutils
-      unstable.hunk
+      hunk
     ];
   };
 }

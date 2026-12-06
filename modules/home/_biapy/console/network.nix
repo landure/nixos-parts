@@ -75,7 +75,7 @@ in
         ttl
         wtfis
 
-        (unstable.netwatch.overrideAttrs (
+        (netwatch.overrideAttrs (
           finalAttrs: previousAttrs: {
             cargoTestFlags = (previousAttrs.cargoTestFlags or [ ]) ++ [
               "--"
@@ -84,7 +84,7 @@ in
             ];
           }
         ))
-        unstable.cloudflare-speed-cli
+        cloudflare-speed-cli
 
         biapy-parts.nmdefib
 

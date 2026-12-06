@@ -24,7 +24,7 @@ in
 {
   options.biapy.programs.abtop = {
     enable = mkEnableOption "abtop";
-    package = mkPackageOption pkgs.unstable "abtop" { };
+    package = mkPackageOption pkgs "abtop" { };
     settings = lib.mkOption {
       inherit (settingsFormat) type;
       default = {
