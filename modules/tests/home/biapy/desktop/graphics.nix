@@ -14,39 +14,41 @@
       checks."biapy.desktop.graphics" = pkgs.testers.runNixOSTest {
         name = "biapy.desktop.graphics";
 
-        nodes.machine = { lib, ... }: {
-          imports = [
-            inputs.home-manager.nixosModules.home-manager
+        nodes.machine =
+          { lib, ... }:
+          {
+            imports = [
+              inputs.home-manager.nixosModules.home-manager
 
-            {
-              users.users.testbed = {
-                isNormalUser = true;
-              };
-
-              home-manager = {
-                useGlobalPkgs = true;
-                useUserPackages = true;
-                extraSpecialArgs = {
-                  inherit inputs;
+              {
+                users.users.testbed = {
+                  isNormalUser = true;
                 };
-                users.testbed = {
-                  home.stateVersion = "26.05";
+
+                home-manager = {
+                  useGlobalPkgs = true;
+                  useUserPackages = true;
+                  extraSpecialArgs = {
+                    inherit inputs;
+                  };
+                  users.testbed = {
+                    home.stateVersion = "26.05";
+                  };
                 };
-              };
-            }
-            {
-              home-manager.users.testbed = {
-                imports = [
-                  ../../../../home/_biapy/desktop/graphics.nix
-                ];
+              }
+              {
+                home-manager.users.testbed = {
+                  imports = [
+                    ../../../../home/_biapy/desktop/graphics.nix
+                  ];
 
-                options.biapy.services.flameshot.enable = lib.mkEnableOption "flameshot";
+                  options.biapy.services.flameshot.enable = lib.mkEnableOption "flameshot";
 
-                config.biapy.desktop.graphics.enable = true;
-              };
-            }
-          ];
-        };
+                  config.biapy.desktop.graphics.enable = true;
+                };
+              }
+            ];
+          };
 
         testScript = ''
           machine.wait_for_unit("home-manager-testbed.service")
