@@ -13,6 +13,8 @@
   rustPlatform,
   fetchFromGitHub,
   lib,
+  pkg-config,
+  sqlite,
 }:
 rustPlatform.buildRustPackage (final: {
   pname = "llm-visuals";
@@ -25,6 +27,9 @@ rustPlatform.buildRustPackage (final: {
   };
 
   cargoHash = "sha256-hf9OfbWefyff8JVPnok7kRyzBa04xsVdfY6lVbGwvbw=";
+
+  nativeBuildInputs = [ pkg-config ];
+  buildInputs = [ sqlite ];
 
   doInstallCheck = true;
   __darwinAllowLocalNetworking = true;
