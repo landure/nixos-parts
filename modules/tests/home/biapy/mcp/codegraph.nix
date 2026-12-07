@@ -1,5 +1,5 @@
 /**
-  # biapy.mcp.codegraph tests
+  # home.biapy.mcp.codegraph tests
 
   - [Testing Modules @ Nix-Book](https://ekala-project.github.io/nix-book/ch09-08-testing-modules.html).
   - [Integration testing with NixOS virtual machines @ nix.dev](https://nix.dev/tutorials/nixos/integration-testing-using-virtual-machines.html).
@@ -10,7 +10,7 @@
     { pkgs, ... }:
     {
       checks."home.biapy.mcp.codegraph" = pkgs.testers.runNixOSTest {
-        name = "biapy.mcp.codegraph";
+        name = "home.biapy.mcp.codegraph";
 
         nodes.machine = _: {
           imports = [
@@ -33,6 +33,7 @@
             {
               home-manager.users.testbed = {
                 imports = [
+                  ../../../../home/_biapy/ai/agentsDotMd.nix
                   ../../../../home/_biapy/ai/skills.nix
                   ../../../../home/_biapy/mcp/codegraph.nix
                   ../../../../home/_biapy/programs/ast-grep.nix

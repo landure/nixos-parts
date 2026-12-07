@@ -1,5 +1,5 @@
 /**
-  # biapy.programs.sidecar tests
+  # home.biapy.programs.sidecar tests
 */
 { inputs, ... }:
 {
@@ -7,7 +7,7 @@
     { pkgs, ... }:
     {
       checks."home.biapy.programs.sidecar" = pkgs.testers.runNixOSTest {
-        name = "biapy.programs.sidecar";
+        name = "home.biapy.programs.sidecar";
 
         nodes.machine = _: {
           imports = [
@@ -30,7 +30,9 @@
             {
               home-manager.users.testbed = {
                 imports = [
+                  ../../../../home/_biapy/ai/skills.nix
                   ../../../../home/_biapy/programs/sidecar.nix
+                  ../../../../home/_biapy/skills/sidecar-skills.nix
                 ];
                 biapy = {
                   programs.sidecar = {
