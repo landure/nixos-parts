@@ -1,5 +1,5 @@
 /**
-  # biapy.skills.addyosmani-agent-skills tests
+  # home.biapy.skills.addyosmani-agent-skills tests
 
   - [Testing Modules @ Nix-Book](https://ekala-project.github.io/nix-book/ch09-08-testing-modules.html).
 */
@@ -9,7 +9,7 @@
     { pkgs, ... }:
     {
       checks."home.biapy.skills.addyosmani-agent-skills" = pkgs.testers.runNixOSTest {
-        name = "biapy.skills.addyosmani-agent-skills";
+        name = "home.biapy.skills.addyosmani-agent-skills";
 
         nodes.machine = _: {
           imports = [

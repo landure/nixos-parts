@@ -1,5 +1,5 @@
 /**
-  # biapy.console.text-editors tests
+  # home.biapy.console.text-editors tests
 
   ## 🙇 Acknowledgements
 
@@ -11,8 +11,8 @@
   perSystem =
     { pkgs, ... }:
     {
-      checks."biapy.console.text-editors" = pkgs.testers.runNixOSTest {
-        name = "biapy.console.text-editors";
+      checks."home.biapy.console.text-editors" = pkgs.testers.runNixOSTest {
+        name = "home.biapy.console.text-editors";
 
         nodes.machine =
           { config, lib, ... }:

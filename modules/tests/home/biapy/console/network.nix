@@ -1,5 +1,5 @@
 /**
-  # biapy.console.network tests
+  # home.biapy.console.network tests
 
   ## 🙇 Acknowledgements
 
@@ -16,7 +16,7 @@
     in
     {
       checks."home.biapy.console.network" = inputs.nixpkgs.lib.nixos.runTest {
-        name = "biapy.console.network";
+        name = "home.biapy.console.network";
 
         # logLevel = "debug";
         # enableDebugHook = true;

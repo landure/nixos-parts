@@ -1,5 +1,5 @@
 /**
-  # biapy.programs.password-store tests
+  # home.biapy.programs.password-store tests
 
   ## 🙇 Acknowledgements
 
@@ -15,7 +15,7 @@
     { pkgs, ... }:
     {
       checks."home.biapy.programs.password-store" = pkgs.testers.runNixOSTest {
-        name = "biapy.programs.password-store";
+        name = "home.biapy.programs.password-store";
 
         nodes.machine = _: {
           imports = [

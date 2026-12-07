@@ -1,5 +1,5 @@
 /**
-  # biapy.services.handy tests
+  # home.biapy.services.handy tests
 
   - [Testing Modules @ Nix-Book](https://ekala-project.github.io/nix-book/ch09-08-testing-modules.html).
   - [Integration testing with NixOS virtual machines @ nix.dev](https://nix.dev/tutorials/nixos/integration-testing-using-virtual-machines.html).
@@ -10,7 +10,7 @@
     { pkgs, ... }:
     {
       checks."home.biapy.services.handy" = pkgs.testers.runNixOSTest {
-        name = "biapy.services.handy";
+        name = "home.biapy.services.handy";
 
         nodes.machine = _: {
           imports = [

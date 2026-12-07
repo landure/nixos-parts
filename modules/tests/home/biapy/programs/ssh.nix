@@ -1,5 +1,5 @@
 /**
-  # biapy.programs.ssh tests
+  # home.biapy.programs.ssh tests
 
   - [Testing Modules @ Nix-Book](https://ekala-project.github.io/nix-book/ch09-08-testing-modules.html).
   - [Integration testing with NixOS virtual machines @ nix.dev](https://nix.dev/tutorials/nixos/integration-testing-using-virtual-machines.html).
@@ -10,7 +10,7 @@
     { pkgs, ... }:
     {
       checks."home.biapy.programs.ssh" = pkgs.testers.runNixOSTest {
-        name = "biapy.programs.ssh";
+        name = "home.biapy.programs.ssh";
 
         nodes.machine = _: {
           imports = [

@@ -1,5 +1,5 @@
 /**
-  # biapy.console.hardware tests
+  # nixos.biapy.console.hardware tests
 
   ## 🙇 Acknowledgements
 
@@ -10,8 +10,8 @@ _: {
   perSystem =
     { pkgs, ... }:
     {
-      checks."biapy.console.hardware" = pkgs.testers.runNixOSTest {
-        name = "biapy.console.hardware";
+      checks."nixos.biapy.console.hardware" = pkgs.testers.runNixOSTest {
+        name = "nixos.biapy.console.hardware";
 
         nodes.machine = _: {
           imports = [

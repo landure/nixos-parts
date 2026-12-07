@@ -1,5 +1,5 @@
 /**
-  # biapy.desktop.gaming tests
+  # home.biapy.desktop.gaming tests
 
   ## 🙇 Acknowledgements
 
@@ -15,7 +15,7 @@
     { pkgs, ... }:
     {
       checks."home.biapy.desktop.gaming" = pkgs.testers.runNixOSTest {
-        name = "biapy.desktop.gaming";
+        name = "home.biapy.desktop.gaming";
 
         nodes.machine = _: {
           imports = [

@@ -1,5 +1,5 @@
 /**
-  # biapy.desktop.clipboard tests
+  # home.biapy.desktop.clipboard tests
 
   ## 🙇 Acknowledgements
 
@@ -11,8 +11,8 @@
   perSystem =
     { pkgs, ... }:
     {
-      checks."biapy.desktop.clipboard" = pkgs.testers.runNixOSTest {
-        name = "biapy.desktop.clipboard";
+      checks."home.biapy.desktop.clipboard" = pkgs.testers.runNixOSTest {
+        name = "home.biapy.desktop.clipboard";
 
         nodes.machine = _: {
           imports = [

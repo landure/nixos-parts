@@ -1,5 +1,5 @@
 /**
-  # biapy.programs.ne tests
+  # home.biapy.programs.ne tests
 
   ## 🙇 Acknowledgements
 
@@ -15,7 +15,7 @@
     { pkgs, ... }:
     {
       checks."home.biapy.programs.ne" = pkgs.testers.runNixOSTest {
-        name = "biapy.programs.ne";
+        name = "home.biapy.programs.ne";
 
         nodes.machine =
           { lib, ... }:

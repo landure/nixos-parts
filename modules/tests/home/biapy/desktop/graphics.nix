@@ -1,5 +1,5 @@
 /**
-  # biapy.desktop.graphics tests
+  # home.biapy.desktop.graphics tests
 
   ## 🙇 Acknowledgements
 
@@ -11,8 +11,8 @@
   perSystem =
     { pkgs, ... }:
     {
-      checks."biapy.desktop.graphics" = pkgs.testers.runNixOSTest {
-        name = "biapy.desktop.graphics";
+      checks."home.biapy.desktop.graphics" = pkgs.testers.runNixOSTest {
+        name = "home.biapy.desktop.graphics";
 
         nodes.machine =
           { lib, ... }:

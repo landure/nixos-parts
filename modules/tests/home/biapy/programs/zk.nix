@@ -1,5 +1,5 @@
 /**
-  # biapy.programs.zk tests
+  # home.biapy.programs.zk tests
 
   ## 🙇 Acknowledgements
 
@@ -15,7 +15,7 @@
     { pkgs, ... }:
     {
       checks."home.biapy.programs.zk" = pkgs.testers.runNixOSTest {
-        name = "biapy.programs.zk";
+        name = "home.biapy.programs.zk";
 
         nodes.machine = _: {
           imports = [

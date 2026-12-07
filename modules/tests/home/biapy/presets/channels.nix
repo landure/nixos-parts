@@ -1,5 +1,5 @@
 /**
-  # biapy.presets.channels tests
+  # home.biapy.presets.channels tests
 
   ## 🙇 Acknowledgements
 
@@ -15,7 +15,7 @@
     { pkgs, ... }:
     {
       checks."home.biapy.presets.channels" = pkgs.testers.runNixOSTest {
-        name = "biapy.presets.channels";
+        name = "home.biapy.presets.channels";
 
         nodes.machine = _: {
           imports = [

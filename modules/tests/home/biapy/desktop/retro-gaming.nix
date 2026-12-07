@@ -1,5 +1,5 @@
 /**
-  # biapy.desktop.retro-gaming tests
+  # home.biapy.desktop.retro-gaming tests
 
   ## 🙇 Acknowledgements
 
@@ -15,7 +15,7 @@
     { pkgs, ... }:
     {
       checks."home.biapy.desktop.retro-gaming" = pkgs.testers.runNixOSTest {
-        name = "biapy.desktop.retro-gaming";
+        name = "home.biapy.desktop.retro-gaming";
 
         nodes.machine = _: {
           imports = [

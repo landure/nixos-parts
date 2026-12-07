@@ -1,5 +1,5 @@
 /**
-  # biapy.programs.micro tests
+  # home.biapy.programs.micro tests
 
   ## 🙇 Acknowledgements
 
@@ -15,7 +15,7 @@
     { pkgs, ... }:
     {
       checks."home.biapy.programs.micro" = pkgs.testers.runNixOSTest {
-        name = "biapy.programs.micro";
+        name = "home.biapy.programs.micro";
 
         nodes.machine =
           { lib, ... }:

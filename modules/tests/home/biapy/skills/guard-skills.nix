@@ -1,5 +1,5 @@
 /**
-  # biapy.skills.guard-skills tests
+  # home.biapy.skills.guard-skills tests
 
   - [Testing Modules @ Nix-Book](https://ekala-project.github.io/nix-book/ch09-08-testing-modules.html).
 */
@@ -9,7 +9,7 @@
     { pkgs, ... }:
     {
       checks."home.biapy.skills.guard-skills" = pkgs.testers.runNixOSTest {
-        name = "biapy.skills.guard-skills";
+        name = "home.biapy.skills.guard-skills";
 
         nodes.machine = _: {
           imports = [

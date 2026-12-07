@@ -1,5 +1,5 @@
 /**
-  # biapy.console.systemd tests
+  # home.biapy.console.systemd tests
 
   ## 🙇 Acknowledgements
 
@@ -14,8 +14,8 @@
   perSystem =
     { pkgs, ... }:
     {
-      checks."biapy.console.systemd" = pkgs.testers.runNixOSTest {
-        name = "biapy.console.systemd";
+      checks."home.biapy.console.systemd" = pkgs.testers.runNixOSTest {
+        name = "home.biapy.console.systemd";
 
         nodes.machine = _: {
           imports = [

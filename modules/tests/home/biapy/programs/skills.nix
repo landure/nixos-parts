@@ -1,5 +1,5 @@
 /**
-  # biapy.programs.skills tests
+  # home.biapy.programs.skills tests
 
   ## 🙇 Acknowledgements
 
@@ -15,7 +15,7 @@
     { pkgs, ... }:
     {
       checks."home.biapy.programs.skills" = pkgs.testers.runNixOSTest {
-        name = "biapy.programs.skills";
+        name = "home.biapy.programs.skills";
 
         nodes.machine = _: {
           imports = [

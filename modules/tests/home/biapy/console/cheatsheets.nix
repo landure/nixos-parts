@@ -1,5 +1,5 @@
 /**
-  # biapy.console.cheatsheets tests
+  # home.biapy.console.cheatsheets tests
 
   ## 🙇 Acknowledgements
 
@@ -14,8 +14,8 @@
   perSystem =
     { pkgs, ... }:
     {
-      checks."biapy.console.cheatsheets" = pkgs.testers.runNixOSTest {
-        name = "biapy.console.cheatsheets";
+      checks."home.biapy.console.cheatsheets" = pkgs.testers.runNixOSTest {
+        name = "home.biapy.console.cheatsheets";
 
         nodes.machine = _: {
           imports = [

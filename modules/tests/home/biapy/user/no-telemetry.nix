@@ -1,5 +1,5 @@
 /**
-  # biapy.user.no-telemetry tests
+  # home.biapy.user.no-telemetry tests
 
   ## 🙇 Acknowledgements
 
@@ -15,7 +15,7 @@
     { pkgs, ... }:
     {
       checks."home.biapy.user.no-telemetry" = pkgs.testers.runNixOSTest {
-        name = "biapy.user.no-telemetry";
+        name = "home.biapy.user.no-telemetry";
 
         nodes.machine = _: {
           imports = [

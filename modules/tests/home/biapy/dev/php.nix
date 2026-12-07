@@ -1,5 +1,5 @@
 /**
-  # biapy.dev.php tests
+  # home.biapy.dev.php tests
 
   ## 🙇 Acknowledgements
 
@@ -15,7 +15,7 @@
     { pkgs, ... }:
     {
       checks."home.biapy.dev.php" = pkgs.testers.runNixOSTest {
-        name = "biapy.dev.php";
+        name = "home.biapy.dev.php";
 
         nodes.machine = _: {
           imports = [

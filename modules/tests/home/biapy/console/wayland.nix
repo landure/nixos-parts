@@ -1,5 +1,5 @@
 /**
-  # biapy.console.wayland tests
+  # home.biapy.console.wayland tests
 
   ## 🙇 Acknowledgements
 
@@ -14,8 +14,8 @@
   perSystem =
     { pkgs, ... }:
     {
-      checks."biapy.console.wayland" = pkgs.testers.runNixOSTest {
-        name = "biapy.console.wayland";
+      checks."home.biapy.console.wayland" = pkgs.testers.runNixOSTest {
+        name = "home.biapy.console.wayland";
 
         nodes.machine = _: {
           imports = [

@@ -1,5 +1,5 @@
 /**
-  # biapy.dev.tui-api-clients tests
+  # home.biapy.dev.tui-api-clients tests
 
   ## 🙇 Acknowledgements
 
@@ -15,7 +15,7 @@
     { pkgs, ... }:
     {
       checks."home.biapy.dev.tui-api-clients" = pkgs.testers.runNixOSTest {
-        name = "biapy.dev.tui-api-clients";
+        name = "home.biapy.dev.tui-api-clients";
 
         nodes.machine = _: {
           imports = [

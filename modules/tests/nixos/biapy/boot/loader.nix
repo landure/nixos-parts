@@ -1,5 +1,5 @@
 /**
-  # biapy.boot.loader tests
+  # nixos.biapy.boot.loader tests
 
   ## 🙇 Acknowledgements
 
@@ -11,8 +11,8 @@
   perSystem =
     { pkgs, ... }:
     {
-      checks."biapy.boot.loader" = pkgs.testers.runNixOSTest {
-        name = "biapy.boot.loader";
+      checks."nixos.biapy.boot.loader" = pkgs.testers.runNixOSTest {
+        name = "nixos.biapy.boot.loader";
 
         nodes.machine =
           { config, ... }:

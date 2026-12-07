@@ -1,5 +1,5 @@
 /**
-  # biapy.security.polkit tests
+  # nixos.biapy.security.polkit tests
 
   ## 🙇 Acknowledgements
 
@@ -11,7 +11,7 @@ _: {
     { pkgs, ... }:
     {
       checks."nixos.biapy.security.polkit" = pkgs.testers.runNixOSTest {
-        name = "biapy.security.polkit";
+        name = "nixos.biapy.security.polkit";
 
         nodes.machine = _: {
           imports = [

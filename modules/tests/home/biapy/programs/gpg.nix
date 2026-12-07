@@ -1,5 +1,5 @@
 /**
-  # biapy.programs.gpg tests
+  # home.biapy.programs.gpg tests
 
   ## 🙇 Acknowledgements
 
@@ -15,7 +15,7 @@
     { pkgs, ... }:
     {
       checks."home.biapy.programs.gpg" = pkgs.testers.runNixOSTest {
-        name = "biapy.programs.gpg";
+        name = "home.biapy.programs.gpg";
 
         nodes.machine = _: {
           imports = [

@@ -1,5 +1,5 @@
 /**
-  # biapy.dev.json tests
+  # home.biapy.dev.json tests
 
   ## 🙇 Acknowledgements
 
@@ -15,7 +15,7 @@
     { pkgs, ... }:
     {
       checks."home.biapy.dev.json" = pkgs.testers.runNixOSTest {
-        name = "biapy.dev.json";
+        name = "home.biapy.dev.json";
 
         nodes.machine = _: {
           imports = [

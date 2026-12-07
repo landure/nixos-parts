@@ -1,5 +1,5 @@
 /**
-  # biapy.programs.anki tests
+  # home.biapy.programs.anki tests
 
   - [Testing Modules @ Nix-Book](https://ekala-project.github.io/nix-book/ch09-08-testing-modules.html).
   - [Integration testing with NixOS virtual machines @ nix.dev](https://nix.dev/tutorials/nixos/integration-testing-using-virtual-machines.html).
@@ -10,7 +10,7 @@
     { pkgs, ... }:
     {
       checks."home.biapy.programs.anki" = pkgs.testers.runNixOSTest {
-        name = "biapy.programs.anki";
+        name = "home.biapy.programs.anki";
         nodes.machine =
           { pkgs, ... }:
           {

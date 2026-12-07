@@ -1,5 +1,5 @@
 /**
-  # biapy.dev.diff tests
+  # home.biapy.dev.diff tests
 
   ## 🙇 Acknowledgements
 
@@ -15,7 +15,7 @@
     { pkgs, ... }:
     {
       checks."home.biapy.dev.diff" = pkgs.testers.runNixOSTest {
-        name = "biapy.dev.diff";
+        name = "home.biapy.dev.diff";
 
         nodes.machine = _: {
           imports = [

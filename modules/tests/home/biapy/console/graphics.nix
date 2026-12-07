@@ -1,5 +1,5 @@
 /**
-  # biapy.console.graphics tests
+  # home.biapy.console.graphics tests
 
   ## 🙇 Acknowledgements
 
@@ -14,8 +14,8 @@
   perSystem =
     { pkgs, ... }:
     {
-      checks."biapy.console.graphics" = pkgs.testers.runNixOSTest {
-        name = "biapy.console.graphics";
+      checks."home.biapy.console.graphics" = pkgs.testers.runNixOSTest {
+        name = "home.biapy.console.graphics";
 
         nodes.machine = _: {
           imports = [

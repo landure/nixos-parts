@@ -1,5 +1,5 @@
 /**
-  # biapy.programs.nil tests
+  # home.biapy.programs.nil tests
 
   ## 🙇 Acknowledgements
 
@@ -15,7 +15,7 @@
     { pkgs, ... }:
     {
       checks."home.biapy.programs.nil" = pkgs.testers.runNixOSTest {
-        name = "biapy.programs.nil";
+        name = "home.biapy.programs.nil";
 
         nodes.machine = _: {
           imports = [

@@ -1,5 +1,5 @@
 /**
-  # biapy.boot.zswap tests
+  # nixos.biapy.boot.zswap tests
 
   ## 🙇 Acknowledgements
 
@@ -11,7 +11,7 @@ _: {
     { pkgs, ... }:
     {
       checks."nixos.biapy.boot.zswap" = pkgs.testers.runNixOSTest {
-        name = "biapy.boot.zswap";
+        name = "nixos.biapy.boot.zswap";
 
         nodes.machine =
           { config, ... }:

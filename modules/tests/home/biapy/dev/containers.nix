@@ -1,5 +1,5 @@
 /**
-  # biapy.dev.containers tests
+  # home.biapy.dev.containers tests
 
   ## 🙇 Acknowledgements
 
@@ -15,7 +15,7 @@
     { pkgs, ... }:
     {
       checks."home.biapy.dev.containers" = pkgs.testers.runNixOSTest {
-        name = "biapy.dev.containers";
+        name = "home.biapy.dev.containers";
 
         nodes.machine = _: {
           imports = [

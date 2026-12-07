@@ -1,5 +1,5 @@
 /**
-  # biapy.programs.msedit tests
+  # home.biapy.programs.msedit tests
 
   ## 🙇 Acknowledgements
 
@@ -15,7 +15,7 @@
     { pkgs, ... }:
     {
       checks."home.biapy.programs.msedit" = pkgs.testers.runNixOSTest {
-        name = "biapy.programs.msedit";
+        name = "home.biapy.programs.msedit";
 
         nodes.machine =
           { lib, ... }:

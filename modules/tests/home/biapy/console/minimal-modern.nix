@@ -1,5 +1,5 @@
 /**
-  # biapy.console.minimal-modern tests
+  # home.biapy.console.minimal-modern tests
 
   ## 🙇 Acknowledgements
 
@@ -14,8 +14,8 @@
   perSystem =
     { pkgs, ... }:
     {
-      checks."biapy.console.minimal-modern" = pkgs.testers.runNixOSTest {
-        name = "biapy.console.minimal-modern";
+      checks."home.biapy.console.minimal-modern" = pkgs.testers.runNixOSTest {
+        name = "home.biapy.console.minimal-modern";
 
         nodes.machine = _: {
           imports = [

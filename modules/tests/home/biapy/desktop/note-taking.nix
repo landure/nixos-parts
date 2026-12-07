@@ -1,5 +1,5 @@
 /**
-  # biapy.desktop.note-taking tests
+  # home.biapy.desktop.note-taking tests
 
   ## 🙇 Acknowledgements
 
@@ -14,8 +14,8 @@
   perSystem =
     { pkgs, ... }:
     {
-      checks."biapy.desktop.note-taking" = pkgs.testers.runNixOSTest {
-        name = "biapy.desktop.note-taking";
+      checks."home.biapy.desktop.note-taking" = pkgs.testers.runNixOSTest {
+        name = "home.biapy.desktop.note-taking";
 
         nodes.machine = _: {
           imports = [

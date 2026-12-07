@@ -1,5 +1,5 @@
 /**
-  # biapy.console.docs tests
+  # nixos.biapy.console.docs tests
 
   ## 🙇 Acknowledgements
 
@@ -10,8 +10,8 @@ _: {
   perSystem =
     { pkgs, ... }:
     {
-      checks."biapy.console.docs" = pkgs.testers.runNixOSTest {
-        name = "biapy.console.docs";
+      checks."nixos.biapy.console.docs" = pkgs.testers.runNixOSTest {
+        name = "nixos.biapy.console.docs";
 
         nodes.machine =
           { config, ... }:

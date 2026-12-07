@@ -1,5 +1,5 @@
 /**
-  # biapy.dev.yaml tests
+  # home.biapy.dev.yaml tests
 
   ## 🙇 Acknowledgements
 
@@ -15,7 +15,7 @@
     { pkgs, ... }:
     {
       checks."home.biapy.dev.yaml" = pkgs.testers.runNixOSTest {
-        name = "biapy.dev.yaml";
+        name = "home.biapy.dev.yaml";
 
         nodes.machine = _: {
           imports = [

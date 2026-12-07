@@ -1,5 +1,5 @@
 /**
-  # biapy.skills.github-awesome-copilot tests
+  # home.biapy.skills.github-awesome-copilot tests
 
   - [NixOS VM tests @ Official NixOS Wiki](https://wiki.nixos.org/wiki/NixOS_VM_tests).
   - [Testing Modules @ Nix-Book](https://ekala-project.github.io/nix-book/ch09-08-testing-modules.html).

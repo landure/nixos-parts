@@ -1,5 +1,5 @@
 /**
-  # biapy.desktop.terminalEmulators tests
+  # home.biapy.desktop.terminalEmulators tests
 
   ## 🙇 Acknowledgements
 
@@ -11,8 +11,8 @@
   perSystem =
     { pkgs, ... }:
     {
-      checks."biapy.desktop.terminalEmulators" = pkgs.testers.runNixOSTest {
-        name = "biapy.desktop.terminalEmulators";
+      checks."home.biapy.desktop.terminalEmulators" = pkgs.testers.runNixOSTest {
+        name = "home.biapy.desktop.terminalEmulators";
 
         nodes.machine = _: {
           imports = [

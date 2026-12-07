@@ -1,5 +1,5 @@
 /**
-  # biapy.programs.rofi tests
+  # home.biapy.programs.rofi tests
 
   ## 🙇 Acknowledgements
 

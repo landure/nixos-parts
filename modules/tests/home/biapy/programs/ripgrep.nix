@@ -1,5 +1,5 @@
 /**
-  # biapy.programs.ripgrep tests
+  # home.biapy.programs.ripgrep tests
 
   ## 🙇 Acknowledgements
 
@@ -15,7 +15,7 @@
     { pkgs, ... }:
     {
       checks."home.biapy.programs.ripgrep" = pkgs.testers.runNixOSTest {
-        name = "biapy.programs.ripgrep";
+        name = "home.biapy.programs.ripgrep";
 
         nodes.machine = _: {
           imports = [

@@ -1,5 +1,5 @@
 /**
-  # biapy.programs.skim tests
+  # home.biapy.programs.skim tests
 
   ## 🙇 Acknowledgements
 
@@ -15,7 +15,7 @@
     { pkgs, ... }:
     {
       checks."home.biapy.programs.skim" = pkgs.testers.runNixOSTest {
-        name = "biapy.programs.skim";
+        name = "home.biapy.programs.skim";
 
         nodes.machine = _: {
           imports = [

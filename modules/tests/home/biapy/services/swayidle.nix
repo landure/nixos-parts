@@ -1,5 +1,5 @@
 /**
-  # biapy.services.swayidle tests
+  # home.biapy.services.swayidle tests
 
   ## 🙇 Acknowledgements
 
@@ -15,7 +15,7 @@
     { pkgs, ... }:
     {
       checks."home.biapy.services.swayidle" = pkgs.testers.runNixOSTest {
-        name = "biapy.services.swayidle";
+        name = "home.biapy.services.swayidle";
 
         nodes.machine = _: {
           imports = [

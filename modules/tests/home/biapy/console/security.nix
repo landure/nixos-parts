@@ -1,5 +1,5 @@
 /**
-  # biapy.console.security tests
+  # home.biapy.console.security tests
 
   ## 🙇 Acknowledgements
 
@@ -14,8 +14,8 @@
   perSystem =
     { pkgs, ... }:
     {
-      checks."biapy.console.security" = pkgs.testers.runNixOSTest {
-        name = "biapy.console.security";
+      checks."home.biapy.console.security" = pkgs.testers.runNixOSTest {
+        name = "home.biapy.console.security";
 
         nodes.machine = _: {
           imports = [

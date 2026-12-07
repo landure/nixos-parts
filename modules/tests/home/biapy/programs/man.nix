@@ -1,5 +1,5 @@
 /**
-  # biapy.programs.man tests
+  # home.biapy.programs.man tests
 
   ## 🙇 Acknowledgements
 
@@ -15,7 +15,7 @@
     { pkgs, ... }:
     {
       checks."home.biapy.programs.man" = pkgs.testers.runNixOSTest {
-        name = "biapy.programs.man";
+        name = "home.biapy.programs.man";
 
         nodes.machine = _: {
           imports = [

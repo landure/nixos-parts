@@ -1,5 +1,5 @@
 /**
-  # biapy.programs.emacs tests
+  # home.biapy.programs.emacs tests
 
   ## 🙇 Acknowledgements
 
@@ -15,7 +15,7 @@
     { pkgs, ... }:
     {
       checks."home.biapy.programs.emacs" = pkgs.testers.runNixOSTest {
-        name = "biapy.programs.emacs";
+        name = "home.biapy.programs.emacs";
 
         nodes.machine = _: {
           imports = [

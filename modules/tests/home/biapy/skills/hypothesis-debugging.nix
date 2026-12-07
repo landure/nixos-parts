@@ -1,5 +1,5 @@
 /**
-  # biapy.skills.hypothesis-debugging tests
+  # home.biapy.skills.hypothesis-debugging tests
 
   - [Testing Modules @ Nix-Book](https://ekala-project.github.io/nix-book/ch09-08-testing-modules.html).
   - [Integration testing with NixOS virtual machines @ nix.dev](https://nix.dev/tutorials/nixos/integration-testing-using-virtual-machines.html).
@@ -10,7 +10,7 @@
     { pkgs, ... }:
     {
       checks."home.biapy.skills.hypothesis-debugging" = pkgs.testers.runNixOSTest {
-        name = "biapy.skills.hypothesis-debugging";
+        name = "home.biapy.skills.hypothesis-debugging";
 
         nodes.machine =
           { pkgs, ... }:

@@ -1,5 +1,5 @@
 /**
-  # biapy.programs.lutris tests
+  # home.biapy.programs.lutris tests
 
   ## 🙇 Acknowledgements
 
@@ -15,7 +15,7 @@
     { pkgs, ... }:
     {
       checks."home.biapy.programs.lutris" = pkgs.testers.runNixOSTest {
-        name = "biapy.programs.lutris";
+        name = "home.biapy.programs.lutris";
 
         nodes.machine = _: {
           imports = [

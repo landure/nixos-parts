@@ -1,5 +1,5 @@
 /**
-  # biapy.skills.architecture-decision-record tests
+  # home.biapy.skills.architecture-decision-record tests
 
   - [Testing Modules @ Nix-Book](https://ekala-project.github.io/nix-book/ch09-08-testing-modules.html).
 */
@@ -9,7 +9,7 @@
     { pkgs, ... }:
     {
       checks."home.biapy.skills.architecture-decision-record" = pkgs.testers.runNixOSTest {
-        name = "biapy.skills.architecture-decision-record";
+        name = "home.biapy.skills.architecture-decision-record";
 
         nodes.machine = _: {
           imports = [

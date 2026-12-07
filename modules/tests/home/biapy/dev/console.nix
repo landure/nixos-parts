@@ -1,5 +1,5 @@
 /**
-  # biapy.dev.console tests
+  # home.biapy.dev.console tests
 
   ## 🙇 Acknowledgements
 
@@ -14,8 +14,8 @@
   perSystem =
     { pkgs, ... }:
     {
-      checks."biapy.dev.console" = pkgs.testers.runNixOSTest {
-        name = "biapy.dev.console";
+      checks."home.biapy.dev.console" = pkgs.testers.runNixOSTest {
+        name = "home.biapy.dev.console";
 
         nodes.machine = _: {
           imports = [

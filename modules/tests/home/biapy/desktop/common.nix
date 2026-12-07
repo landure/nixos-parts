@@ -1,5 +1,5 @@
 /**
-  # biapy.desktop.common tests
+  # home.biapy.desktop.common tests
 
   ## 🙇 Acknowledgements
 
@@ -11,8 +11,8 @@
   perSystem =
     { pkgs, ... }:
     {
-      checks."biapy.desktop.common" = pkgs.testers.runNixOSTest {
-        name = "biapy.desktop.common";
+      checks."home.biapy.desktop.common" = pkgs.testers.runNixOSTest {
+        name = "home.biapy.desktop.common";
 
         nodes.machine = _: {
           imports = [

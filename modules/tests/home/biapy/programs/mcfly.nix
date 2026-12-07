@@ -1,5 +1,5 @@
 /**
-  # biapy.programs.mcfly tests
+  # home.biapy.programs.mcfly tests
 
   ## 🙇 Acknowledgements
 
@@ -15,7 +15,7 @@
     { pkgs, ... }:
     {
       checks."home.biapy.programs.mcfly" = pkgs.testers.runNixOSTest {
-        name = "biapy.programs.mcfly";
+        name = "home.biapy.programs.mcfly";
 
         nodes.machine = _: {
           imports = [

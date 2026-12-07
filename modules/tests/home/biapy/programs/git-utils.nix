@@ -1,5 +1,5 @@
 /**
-  # biapy.programs.git-utils tests
+  # home.biapy.programs.git-utils tests
 
   ## 🙇 Acknowledgements
 
@@ -15,7 +15,7 @@
     { pkgs, ... }:
     {
       checks."home.biapy.programs.git-utils" = pkgs.testers.runNixOSTest {
-        name = "biapy.programs.git-utils";
+        name = "home.biapy.programs.git-utils";
 
         nodes.machine = _: {
           imports = [

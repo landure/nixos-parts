@@ -1,5 +1,5 @@
 /**
-  # biapy.skills.planning-with-files tests
+  # home.biapy.skills.planning-with-files tests
 
   - [Testing Modules @ Nix-Book](https://ekala-project.github.io/nix-book/ch09-08-testing-modules.html).
 */
@@ -9,7 +9,7 @@
     { pkgs, ... }:
     {
       checks."home.biapy.skills.planning-with-files" = pkgs.testers.runNixOSTest {
-        name = "biapy.skills.planning-with-files";
+        name = "home.biapy.skills.planning-with-files";
 
         nodes.machine =
           { pkgs, ... }:

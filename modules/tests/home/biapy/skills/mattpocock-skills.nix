@@ -1,5 +1,5 @@
 /**
-  # biapy.skills.mattpocock-skills tests
+  # home.biapy.skills.mattpocock-skills tests
 
   ## 🙇 Acknowledgements
 
@@ -15,7 +15,7 @@
     { pkgs, ... }:
     {
       checks."home.biapy.skills.mattpocock-skills" = pkgs.testers.runNixOSTest {
-        name = "biapy.skills.mattpocock-skills";
+        name = "home.biapy.skills.mattpocock-skills";
 
         nodes.machine = _: {
           imports = [

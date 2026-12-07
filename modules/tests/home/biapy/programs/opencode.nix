@@ -1,5 +1,5 @@
 /**
-  # biapy.programs.opencode tests
+  # home.biapy.programs.opencode tests
 
   ## 🙇 Acknowledgements
 

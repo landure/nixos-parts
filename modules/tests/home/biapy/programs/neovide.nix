@@ -1,5 +1,5 @@
 /**
-  # biapy.programs.neovide tests
+  # home.biapy.programs.neovide tests
 
   ## 🙇 Acknowledgements
 
@@ -15,7 +15,7 @@
     { pkgs, ... }:
     {
       checks."home.biapy.programs.neovide" = pkgs.testers.runNixOSTest {
-        name = "biapy.programs.neovide";
+        name = "home.biapy.programs.neovide";
 
         nodes.machine =
           { lib, ... }:

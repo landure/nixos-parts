@@ -1,5 +1,5 @@
 /**
-  # biapy.desktop.network tests
+  # home.biapy.desktop.network tests
 
   ## 🙇 Acknowledgements
 
@@ -14,8 +14,8 @@
   perSystem =
     { pkgs, ... }:
     {
-      checks."biapy.desktop.network" = pkgs.testers.runNixOSTest {
-        name = "biapy.desktop.network";
+      checks."home.biapy.desktop.network" = pkgs.testers.runNixOSTest {
+        name = "home.biapy.desktop.network";
 
         nodes.machine = _: {
           imports = [

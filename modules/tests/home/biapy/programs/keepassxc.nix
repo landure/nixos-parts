@@ -1,5 +1,5 @@
 /**
-  # biapy.programs.keepassxc tests
+  # home.biapy.programs.keepassxc tests
 
   ## 🙇 Acknowledgements
 
@@ -15,7 +15,7 @@
     { pkgs, ... }:
     {
       checks."home.biapy.programs.keepassxc" = pkgs.testers.runNixOSTest {
-        name = "biapy.programs.keepassxc";
+        name = "home.biapy.programs.keepassxc";
 
         nodes.machine = _: {
           imports = [

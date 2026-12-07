@@ -1,5 +1,5 @@
 /**
-  # biapy.console.office tests
+  # home.biapy.console.office tests
 
   ## 🙇 Acknowledgements
 
@@ -14,8 +14,8 @@
   perSystem =
     { pkgs, ... }:
     {
-      checks."biapy.console.office" = pkgs.testers.runNixOSTest {
-        name = "biapy.console.office";
+      checks."home.biapy.console.office" = pkgs.testers.runNixOSTest {
+        name = "home.biapy.console.office";
 
         nodes.machine = _: {
           imports = [
