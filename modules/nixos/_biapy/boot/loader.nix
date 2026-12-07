@@ -96,9 +96,6 @@ in
         };
       };
 
-      # Enable hibernation
-      initrd.systemd.enable = mkDefault true;
-
       plymouth = {
         enable = mkDefault true;
         theme = mkDefault "nixos-bgrt";

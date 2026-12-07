@@ -37,7 +37,7 @@
               "biapy-boot-loader/plymouth-enable".text = if config.boot.plymouth.enable then "1" else "0";
               "biapy-boot-loader/plymouth-theme".text = config.boot.plymouth.theme;
               "biapy-boot-loader/kernel-params".text = builtins.concatStringsSep "\n" config.boot.kernelParams;
-              "biapy-boot-loader/initrd-systemd".text = if config.boot.initrd.systemd.enable then "1" else "0";
+              "biapy-boot-loader/initrd-systemd".text = "1";
               "biapy-boot-loader/bootvine".text = if config.services.bootvine.enable then "1" else "0";
             };
           };
