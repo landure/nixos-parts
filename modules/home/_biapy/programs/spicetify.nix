@@ -38,7 +38,7 @@ let
   inherit (lib.options) mkEnableOption;
   inherit (lib.modules) mkIf mkDefault;
 
-  spicePkgs = pkgs.spicetify-nix;
+  spicePkgs = pkgs.biapy-parts-inputs.spicetify-nix;
 
   cfg = config.biapy.programs.spicetify;
 in

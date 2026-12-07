@@ -31,7 +31,7 @@ in
   options.biapy.programs.code-review-graph = {
     enable = mkEnableOption "code-review-graph";
 
-    package = mkPackageOption pkgs.llm-agents "code-review-graph" { };
+    package = mkPackageOption pkgs.biapy-parts-inputs.llm-agents "code-review-graph" { };
 
     withSkills = mkOption {
       type = bool;

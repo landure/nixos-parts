@@ -88,7 +88,7 @@ in
 
         biapy-parts.nmdefib
 
-        biapy-parts.quien
+        biapy-parts-inputs.quien.quien
 
         biapy-parts.pktz
         biapy-parts.wtfi2

@@ -65,7 +65,7 @@ in
         # disable websearch if ddgr is available.
         websearch = mkIf config.biapy.programs.ddgr.enable (mkDefault false);
       };
-      package = mkDefault pkgs.llm-agents.opencode2;
+      package = mkDefault pkgs.biapy-parts-inputs.llm-agents.opencode2;
     };
   };
 }

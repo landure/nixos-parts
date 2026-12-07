@@ -25,7 +25,7 @@ in
   options.biapy.programs.sidecar = {
     enable = mkEnableOption "sidecar";
 
-    package = mkPackageOption pkgs.llm-agents "sidecar" { };
+    package = mkPackageOption pkgs.biapy-parts-inputs.llm-agents "sidecar" { };
 
     settings = mkOption {
       type = attrs;
@@ -40,7 +40,7 @@ in
   config = mkIf cfg.enable {
     home.packages = [
       cfg.package
-      pkgs.llm-agents.td
+      pkgs.biapy-parts-inputs.llm-agents.td
     ];
 
     programs.tmux.enable = mkDefault true;

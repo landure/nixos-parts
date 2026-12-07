@@ -48,7 +48,7 @@ in
   options.biapy.programs.herdr = {
     enable = mkEnableOption "Herdr";
 
-    package = mkPackageOption pkgs.llm-agents "herdr" { nullable = true; };
+    package = mkPackageOption pkgs.biapy-parts-inputs.llm-agents "herdr" { nullable = true; };
 
     withSkill = mkOption {
       type = bool;
@@ -58,7 +58,7 @@ in
 
     app = {
       enable = mkEnableOption "Herdr desktop app";
-      package = mkPackageOption pkgs.llm-agents "herdr-app" { };
+      package = mkPackageOption pkgs.biapy-parts-inputs.llm-agents "herdr-app" { };
     };
 
     mutableSettings = mkOption {

@@ -27,7 +27,7 @@ in
 
   config = mkIf cfg.enable {
     home.packages = with pkgs; [
-      llm-agents.apm
+      biapy-parts-inputs.llm-agents.apm
     ];
 
     biapy.programs = {

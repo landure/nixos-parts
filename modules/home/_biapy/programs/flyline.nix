@@ -30,7 +30,7 @@ in
 
     package = mkOption {
       type = package;
-      default = pkgs.flyline.flyline;
+      default = pkgs.biapy-parts-inputs.flyline.flyline;
       description = "The flyline package to load into Bash.";
     };
   };

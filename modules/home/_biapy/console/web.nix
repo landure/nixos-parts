@@ -79,7 +79,7 @@ in
       wget
       wiki-tui # TUI for browsing Wikipedia
 
-      llm-agents.terminal-browser
+      biapy-parts-inputs.llm-agents.terminal-browser
     ];
 
     biapy.programs = {

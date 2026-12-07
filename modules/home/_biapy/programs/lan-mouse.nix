@@ -13,6 +13,7 @@
 {
   config,
   lib,
+  pkgs,
   ...
 }:
 let
@@ -29,6 +30,8 @@ in
     programs.lan-mouse = {
       enable = mkDefault true;
       systemd = mkDefault true;
+      # use official nixos package
+      package = mkDefault pkgs.lan-mouse;
       # package = pkgs.lan-mouse.default
       # Optional configuration in nix syntax, see config.toml for available options
       # settings = { };

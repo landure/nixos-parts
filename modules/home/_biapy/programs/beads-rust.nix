@@ -46,13 +46,13 @@ in
   options.biapy.programs.beads-rust = {
     enable = mkEnableOption "beads-rust (br)";
 
-    package = mkPackageOption pkgs.llm-agents "beads-rust" { };
+    package = mkPackageOption pkgs.biapy-parts-inputs.llm-agents "beads-rust" { };
 
     viewer = {
       enable = mkEnableOption "beads-viewer (bv)" // {
         default = true;
       };
-      package = mkPackageOption pkgs.llm-agents "beads-viewer" { };
+      package = mkPackageOption pkgs.biapy-parts-inputs.llm-agents "beads-viewer" { };
     };
 
     withSkill = mkOption {

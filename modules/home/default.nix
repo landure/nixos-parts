@@ -61,13 +61,6 @@ in
       url = mkDefault "github:HalFrgrd/flyline";
       inputs.nixpkgs.follows = mkDefault "nixpkgs";
     };
-    helix-notes = {
-      url = mkDefault "gitlab:ArkHost/HelixNotes";
-      inputs = {
-        nixpkgs.follows = mkDefault "nixpkgs";
-        flake-utils.follows = mkDefault "flake-utils";
-      };
-    };
     lan-mouse = {
       url = mkDefault "github:feschber/lan-mouse/v0.11.0";
       inputs = {
@@ -78,7 +71,7 @@ in
       url = mkDefault "github:numtide/llm-agents.nix";
     };
     quien = {
-      url = mkDefault "github:retlehs/quien";
+      url = mkDefault "github:retlehs/quien/v0.12.0";
       inputs = {
         nixpkgs.follows = mkDefault "nixpkgs";
         flake-utils.follows = mkDefault "flake-utils";
@@ -105,14 +98,15 @@ in
               nixpkgs.config = config.nixpkgs.config;
             };
             biapy-parts = localFlake.packages.${system};
-            dbdelve = localFlake.inputs.dbdelve.packages.${system};
-            flyline = localFlake.inputs.flyline.packages.${system};
-            helix-notes = localFlake.inputs.helix-notes.packages.${system};
-            lan-mouse = localFlake.inputs.lan-mouse.packages.${system};
-            llm-agents = localFlake.inputs.llm-agents.packages.${system};
-            quien = localFlake.inputs.quien.packages.${system};
-            sofka = localFlake.inputs.sofka.packages.${system};
-            spicetify-nix = localFlake.inputs.spicetify-nix.legacyPackages.${system};
+            biapy-parts-inputs = {
+              dbdelve = localFlake.inputs.dbdelve.packages.${system};
+              flyline = localFlake.inputs.flyline.packages.${system};
+              lan-mouse = localFlake.inputs.lan-mouse.packages.${system};
+              llm-agents = localFlake.inputs.llm-agents.packages.${system};
+              quien = localFlake.inputs.quien.packages.${system};
+              sofka = localFlake.inputs.sofka.packages.${system};
+              spicetify-nix = localFlake.inputs.spicetify-nix.legacyPackages.${system};
+            };
           }
         )
       )
@@ -122,7 +116,6 @@ in
               nixpkgs-unstable
               dbdelve
               flyline
-              helix-notes
               lan-mouse
               llm-agents
               quien

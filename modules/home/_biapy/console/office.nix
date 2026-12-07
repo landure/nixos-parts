@@ -83,7 +83,7 @@ in
       markless
       tuxedo
 
-      llm-agents.mercat
+      biapy-parts-inputs.llm-agents.mercat
     ];
 
     biapy.programs = {

@@ -375,29 +375,6 @@
         "type": "gitlab"
       }
     },
-    "helix-notes": {
-      "inputs": {
-        "flake-utils": [
-          "flake-utils"
-        ],
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1796335551,
-        "narHash": "sha256-kwRdCedaAt/6EnCYqoIzImz2K+7Gk7QxeTOeV0u0ITk=",
-        "owner": "ArkHost",
-        "repo": "HelixNotes",
-        "rev": "9100373030b273e710f2d12ece73daa9a6542b84",
-        "type": "gitlab"
-      },
-      "original": {
-        "owner": "ArkHost",
-        "repo": "HelixNotes",
-        "type": "gitlab"
-      }
-    },
     "home-manager": {
       "inputs": {
         "nixpkgs": [
@@ -673,15 +650,16 @@
         ]
       },
       "locked": {
-        "lastModified": 1795547774,
-        "narHash": "sha256-BDImokgQW4SkKfAXE74gvAX76S/crC/OdcHUhpTz3oU=",
+        "lastModified": 1782255591,
+        "narHash": "sha256-HTTogbcBa/dOIZAl1sNCqZODlFk50N+94jDxQrWQwb8=",
         "owner": "retlehs",
         "repo": "quien",
-        "rev": "16d4a950befce787a2530328ba1389472d4879a4",
+        "rev": "5864cb5f7f8b7a12fde20d60974a9a1a8b78884a",
         "type": "github"
       },
       "original": {
         "owner": "retlehs",
+        "ref": "v0.12.0",
         "repo": "quien",
         "type": "github"
       }
@@ -695,7 +673,6 @@
         "flake-parts": "flake-parts_2",
         "flake-utils": "flake-utils",
         "flyline": "flyline",
-        "helix-notes": "helix-notes",
         "home-manager": "home-manager",
         "import-tree": "import-tree_2",
         "lan-mouse": "lan-mouse",

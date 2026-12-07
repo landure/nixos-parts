@@ -44,7 +44,7 @@ in
   options.biapy.programs.skills = {
     enable = mkEnableOption "Vercel Labs' skills";
 
-    package = mkPackageOption pkgs.llm-agents "skills" { };
+    package = mkPackageOption pkgs.biapy-parts-inputs.llm-agents "skills" { };
 
     withSkill = mkOption {
       type = bool;

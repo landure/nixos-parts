@@ -45,7 +45,7 @@ in
       # harlequin
       # mongodb-compass
 
-      dbdelve.dbdelve
+      biapy-parts-inputs.dbdelve.dbdelve
     ];
   };
 }
