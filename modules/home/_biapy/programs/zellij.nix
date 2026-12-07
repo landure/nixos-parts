@@ -36,6 +36,7 @@ let
   inherit (lib.options) mkEnableOption;
 
   cfg = config.biapy.programs.zellij;
+  homeCfg = config.programs.zellij;
 in
 {
   options.biapy.programs.zellij.enable = mkEnableOption "Zellij terminal multiplexer";
@@ -46,7 +47,9 @@ in
       enable = mkDefault true;
 
       attachExistingSession = mkDefault false;
-      exitShellOnExit = mkDefault true;
+      exitShellOnExit = mkDefault (
+        homeCfg.enableBashIntegration || homeCfg.enableFishIntegration || homeCfg.enableZshIntegration
+      );
 
       settings = {
         # @see https://zellij.dev/documentation/options
