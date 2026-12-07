@@ -18,7 +18,7 @@
 let
   inherit (lib.attrsets) mapAttrs;
   inherit (lib.modules) mkDefault mkIf;
-  inherit (pkgs.stdenv) isDarwin;
+  inherit (pkgs.stdenv.hostPlatform) isDarwin;
 
   buildUserSettings = username: _: {
     home = mkDefault "/Users/${username}";

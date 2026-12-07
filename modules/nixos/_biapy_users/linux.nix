@@ -18,7 +18,7 @@
 let
   inherit (lib.attrsets) mapAttrs;
   inherit (lib.modules) mkDefault mkIf;
-  inherit (pkgs.stdenv) isLinux;
+  inherit (pkgs.stdenv.hostPlatform) isLinux;
 
   buildUserSettings = username: _: {
     isNormalUser = mkDefault true;
