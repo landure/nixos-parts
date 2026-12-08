@@ -44,9 +44,11 @@ that import `nixosModules.biapy` / `nixosModules.default` / `homeModules.biapy`
 - Files declare `lib` destructuring at the top of the `let` block,
   e.g. `inherit (lib.options) mkOption;` and `inherit (lib.types) listOf str;`.
   Match this style.
+
 - Options that depend on other config values use a `default`
   that reads `config.…` directly, with no `defaultText`.
   Use the existing `defaultUser.nix` / `normalUsers.nix` files as a template.
+
 - For private option defaults derived from `config.users.users`, prefer:
 
   ```nix
@@ -62,6 +64,7 @@ that import `nixosModules.biapy` / `nixosModules.default` / `homeModules.biapy`
   ```
 
   See `modules/nixos/_biapy/hardware/backlight.nix:58`.
+
 - Public user identity is configured through `biapy.users.users`,
   not through `users.users` directly.
 
