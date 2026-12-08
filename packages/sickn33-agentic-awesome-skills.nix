@@ -13,7 +13,7 @@ let
   };
 in
 stdenv.mkDerivation {
-  pname = "agentic-awesome-skills";
+  pname = "sickn33-agentic-awesome-skills";
   inherit version src;
 
   installPhase = ''
