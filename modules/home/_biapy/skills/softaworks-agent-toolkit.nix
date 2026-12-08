@@ -81,7 +81,6 @@ in
         "mermaid-diagrams"
         "naming-analyzer"
         "skill-judge"
-        "writing-clearly-and-concisely"
       ];
       description = "The Softaworks skills to install.";
       example = [
