@@ -24,12 +24,13 @@ skf is a comfortable UI for selecting a file with a content preview using bat
 
 Usage:
 
-${script_name} [ -h | -? | --help ] [ -V | --version ] [sk args] [--] [sk query]
+${script_name} [ -h | -? | --help ] [ -V | --version ] [ --pwd | -. ] [sk args] [--] [sk query]
 
 Options:
 
 * -h | -? | --help : Display this message.
 * -V | --version   : Display version.
+* --pwd | -.       : fdf arg: use current directory even inside a git repo.
 * sk args          : skim (sk) flag arguments (starting with -).
 * sk query         : initial skim (sk) filter
 
@@ -56,7 +57,7 @@ require-commands() {
 	done
 }
 
-require-commands fd sk bat
+require-commands fdf sk bat
 
 case "${1:-}" in
 '-h' | '--help' | '-?')
@@ -67,16 +68,17 @@ case "${1:-}" in
 	;;
 esac
 
+fdf_arg=''
 sk_args=()
 
 # Parse arguments using while and shift
 while [[ ${#} -gt 0 && ${1} =~ ^- && ${1} != '--' ]]; do
 	option="${1}"
 	shift
-
-	if [[ ${option} != '--' ]]; then
-		sk_args+=("${option}")
-	fi
+	case "${option}" in
+	--pwd | -.) fdf_arg='--pwd' ;;
+	*) sk_args+=("${option}") ;;
+	esac
 done
 
 [[ ${1:-} == '--' ]] && shift
@@ -85,5 +87,5 @@ exec sk --ansi --prompt='Files❯ ' --no-height \
 	--bind='ctrl-p:toggle-preview' \
 	--preview='bat --style=numbers --color=always --line-range :500 {}' \
 	--preview-window='right:60%:nowrap' \
-	--cmd="fd --type 'f' --hidden --follow --exclude '.git'" \
+	--cmd="fdf${fdf_arg:+ ${fdf_arg}}" \
 	"${sk_args[@]}" --query="${*}"
