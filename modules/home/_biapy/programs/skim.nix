@@ -72,7 +72,29 @@ in
           target="''${find_base}/''${selection}"
           cd "''${target}"
         }
+
+        skcd() {
+          local selection
+          selection="$(skd --no-multi "$@")" || return 1
+          cd -- "''${selection}"
+        }
       '';
+
+      zsh.initContent = mkIf config.programs.zsh.enable (mkAfter ''
+        skcd() {
+          local selection
+          selection="$(skd --no-multi "$@")" || return 1
+          cd -- "''${selection}"
+        }
+      '');
+
+      fish.interactiveShellInit = mkIf config.programs.fish.enable (mkAfter ''
+        function skcd
+          set -l selection (skd --no-multi $argv)
+          or return 1
+          cd -- $selection
+        end
+      '');
 
       fd.enable = mkDefault true;
       git.enable = mkDefault true;
