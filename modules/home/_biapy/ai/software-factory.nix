@@ -39,6 +39,7 @@ in
         obra-superpowers.enable = mkDefault true;
         obra-the-elements-of-style.enable = mkDefault true;
         planning-with-files.enable = mkDefault true;
+        samber-cc-skills.enable = mkDefault true;
         ponytail.enable = mkDefault true;
         softaworks-agent-toolkit.enable = mkDefault true;
         wondelai-skills.enable = mkDefault true;
