@@ -39,6 +39,58 @@ in
           #     stop your work ahead of time and say so.
           # ''
         ];
+        "Reading" = {
+          "MarkDown" = {
+            _ = ''
+              When reading markdown files, use @ripgrep to search for relevant contents.
+              If it's not sufficient, use @processing-markdown to create a table of contents,
+              and extract the relevant contents.
+            '';
+          };
+        };
+        "Software development" = {
+          "Codebase analysis" = {
+            _ = ''
+              When available, use @codegraph-ast-grep to analyse codebase,
+              or fallback to @ast-grep, @ast-grep-outline, @file-search, @ripgrep.
+            '';
+          };
+          "Conception & Planning" = {
+            _ = ''
+              When planning a new software or feature, use @design-code-architecture,
+              @architecture-designer, @create-app, @clean-architecture, @clean-code,
+              @domain-modeling, @domain-driven-design, @software-design-philosophy,
+              @feature-forge.
+
+              Write the project specifications using @spec-driven-development, @spec-miner,
+              @to-spec.
+              Follow the specification using @implement-spec.
+
+              Write ADRs in project's `doc/decisions/` using @architecture-desision-record-skill,
+              @documentation-and-adrss.
+              Create planned architecture C4 diagram using @c4-architecture.
+
+              Use a ticketing tool to manage tasks using @implement, @to-tickets, @wayfinder,
+              @planning-and-task-breakdown, @planning-with-files.
+              Follow the project preferences. If none are present, propose using @br.
+            '';
+          };
+          "Refactoring & Technical debt" = {
+            _ = ''
+              When refactoring a software, use @improve-code-quality,
+              @remove-technical-debt, @architecture-optimization, @improve-app,
+              @clean-architecture, @clean-code, @ponytail-debt, @refactoring-patterns,
+              @working-whith-legacy-code, @code-documenter.
+            '';
+          };
+          "Code review" = {
+            _ = ''
+              When reviewing code, use @ponytail-review, @code-review,
+              @code-review-and-quality, @code-reviewer.
+            '';
+          };
+        };
+
         "Writing" = {
           _ = [
             ''
