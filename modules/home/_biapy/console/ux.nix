@@ -78,6 +78,8 @@ in
     home.packages = with pkgs; [
       gawk
       sd
+      biapy-parts.fdd
+      biapy-parts.fdf
       biapy-parts.killf
     ];
 
