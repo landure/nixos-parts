@@ -110,6 +110,7 @@ in
     home.packages =
       with pkgs.biapy-parts;
       [
+        skd
         skf
         skrg
         skat
