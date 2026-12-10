@@ -103,7 +103,7 @@ in
         name:
         nameValuePair name (
           mkDefault (
-            replaceString "npx ctx7@latest" "ctx7" "${pkgs.biapy-parts.context7-skills}/skills/${name}"
+            replaceString "npx ctx7@latest" "ctx7" "${pkgs.biapy-parts.context7-skills}/share/skills/${name}"
           )
         )
       ) cfg.withSkills
