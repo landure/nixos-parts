@@ -10,8 +10,7 @@
 
   ## 🛠️ Tech Stack
 
-  - [planning-with-files homepage](https://web.archive.org/web/20261113204430/http://planningwithfiles.tech/)
-    ([planning-with-files @ GitHub](https://github.com/OthmanAdi/planning-with-files)).
+  - [planning-with-files @ GitHub](https://github.com/OthmanAdi/planning-with-files).
 */
 {
   config,
@@ -36,27 +35,27 @@ in
 
   config = mkIf cfg.enable {
     biapy.ai.skills.skills = {
-      "planning-with-files" = mkDefault "${package}/skills/planning-with-files";
+      "planning-with-files" = mkDefault "${package}/share/skills/planning-with-files";
     };
 
-    # Claude Code plugin: the package root is the plugin directory, it
+    # Claude Code plugin: the share directory is the plugin root, it
     # carries the `.claude-plugin/plugin.json` manifest, the lifecycle
     # hooks and the `/plan-*` slash commands.
     programs.claude-code.plugins = mkDefault [
-      package
+      "${package}/share"
     ];
 
     programs.opencode = {
       # OpenCode plugin: opencode loads the TypeScript entry point and
       # resolves `@opencode-ai/plugin` from its own runtime.
       settings.plugins = [
-        "${package}/.opencode/plugins"
+        "${package}/share/.opencode/plugins"
       ];
 
       # OpenCode slash commands.
       commands = mkDefault {
-        pwf = mkDefault "${package}/.opencode/commands/pwf.md";
-        pwf-status = mkDefault "${package}/.opencode/commands/pwf-status.md";
+        pwf = mkDefault "${package}/share/.opencode/commands/pwf.md";
+        pwf-status = mkDefault "${package}/share/.opencode/commands/pwf-status.md";
       };
     };
   };

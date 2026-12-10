@@ -21,17 +21,17 @@ stdenv.mkDerivation {
   dontBuild = true;
 
   installPhase = ''
-    mkdir -p "''${out}"
+    mkdir -p "''${out}/share"
     cp -r .claude-plugin .codex-plugin .codex .continue .cursor .dsh .factory \
         .gemini .hermes .kiro .mastracode .opencode .pi .qoder-plugin \
-        commands hooks scripts skills templates "''${out}/"
+        commands hooks scripts skills templates "''${out}/share/"
   '';
 
   passthru.updateScript = nix-update-script { };
 
   meta = {
     description = "Persistent file-based planning for AI coding agents, with OpenCode and Claude Code plugins";
-    homepage = "https://planningwithfiles.tech/";
+    homepage = "https://github.com/OthmanAdi/planning-with-files";
     license = lib.licenses.mit;
     platforms = lib.platforms.unix;
   };
