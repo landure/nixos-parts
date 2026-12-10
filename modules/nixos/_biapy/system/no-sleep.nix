@@ -11,7 +11,7 @@
 
   ## 🙇 Acknowledgements
 
-  - [How to disable suspend on Ubuntu 20.04 (systemd) via CLI @ serverfault](https://serverfault.com/questions/1045949/how-to-disable-suspend-on-ubuntu-20-04-systemd-via-cli).
+  - [How to disable suspend on Ubuntu 20.04 (systemd) via CLI @ serverfault](http://web.archive.org/web/20260317143356/https://serverfault.com/questions/1045949/how-to-disable-suspend-on-ubuntu-20-04-systemd-via-cli).
 */
 { config, lib, ... }:
 let
@@ -32,11 +32,11 @@ in
       HandleLidSwitchDocked = mkDefault "ignore";
     };
 
-    systemd.sleep.extraConfig = lib.strings.concatStringsSep "\n" [
-      "AllowSuspend=no"
-      "AllowHibernation=no"
-      "AllowSuspendThenHibernate=no"
-      "AllowHybridSleep=no"
-    ];
+    systemd.sleep.settings.Sleep = {
+      AllowSuspend = "no";
+      AllowHibernation = "no";
+      AllowSuspendThenHibernate = "no";
+      AllowHybridSleep = "no";
+    };
   };
 }
