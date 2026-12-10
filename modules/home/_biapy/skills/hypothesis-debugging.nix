@@ -36,6 +36,7 @@ in
   };
 
   config = mkIf cfg.enable {
-    biapy.ai.skills.skills."hypothesis-debugging" = mkDefault "${package}/skills/hypothesis-debugging";
+    biapy.ai.skills.skills."hypothesis-debugging" =
+      mkDefault "${package}/share/skills/hypothesis-debugging";
   };
 }
