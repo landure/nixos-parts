@@ -45,10 +45,12 @@ in
 
   config = mkIf cfg.enable {
     biapy.ai.skills.skills = mkIf cfg.withSkill {
-      bash-pro = mkDefault (pkgs.biapy-parts.sickn33-agentic-awesome-skills + "/skills/bash-pro");
-      bash-linux = mkDefault (pkgs.biapy-parts.sickn33-agentic-awesome-skills + "/skills/bash-linux");
+      bash-pro = mkDefault (pkgs.biapy-parts.sickn33-agentic-awesome-skills + "/share/skills/bash-pro");
+      bash-linux = mkDefault (
+        pkgs.biapy-parts.sickn33-agentic-awesome-skills + "/share/skills/bash-linux"
+      );
       bash-defensive-patterns = mkDefault (
-        pkgs.biapy-parts.sickn33-agentic-awesome-skills + "/skills/bash-defensive-patterns"
+        pkgs.biapy-parts.sickn33-agentic-awesome-skills + "/share/skills/bash-defensive-patterns"
       );
     };
 
