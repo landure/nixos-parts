@@ -76,6 +76,8 @@ in
 
     home.packages = [
       pkgs.biapy-parts.killf
+      pkgs.biapy-parts.ff
+      pkgs.biapy-parts.fzd
       (pkgs.writeShellScriptBin "fzrg" ''
         # Live grep
         ${getExe config.programs.ripgrep.package} --line-number --no-heading --color=always "" |
