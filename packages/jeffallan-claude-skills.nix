@@ -21,10 +21,11 @@ stdenv.mkDerivation {
   dontConfigure = true;
   dontBuild = true;
   installPhase = ''
-    mkdir -p "''${out}"
-    cp -r 'plugin/.claude-plugin' 'plugin/agents' 'plugin/commands' \
-        'plugin/hooks' 'plugin/references' 'plugin/runtime' 'plugin/skills' \
-        "''${out}"
+    mkdir -p "''${out}/share"
+    cp -r 'plugin/.claude-plugin' "''${out}/share/.claude-plugin"
+    cp -r 'plugin/agents' 'plugin/commands' 'plugin/hooks' \
+        'plugin/references' 'plugin/runtime' 'plugin/skills' \
+        "''${out}/share/"
   '';
 
   meta = {
