@@ -25,7 +25,7 @@ let
   inherit (cfg) package;
 
   skillNames = builtins.attrNames (
-    filterAttrs (_: type: type == "directory") (builtins.readDir "${package}/skills")
+    filterAttrs (_: type: type == "directory") (builtins.readDir "${package}/share/skills")
   );
 in
 {
@@ -52,7 +52,7 @@ in
     biapy.ai.skills.skills = builtins.listToAttrs (
       map (name: {
         inherit name;
-        value = mkDefault "${package}/skills/${name}";
+        value = mkDefault "${package}/share/skills/${name}";
       }) cfg.skills
     );
   };

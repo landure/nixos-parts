@@ -23,8 +23,8 @@ stdenv.mkDerivation {
   dontFixup = true;
 
   installPhase = ''
-    mkdir -p "$out"
-    cp -r agents cookbook extensions hooks instructions plugins skills "$out/"
+    mkdir -p "$out/share"
+    cp -r agents cookbook extensions hooks instructions plugins skills "$out/share/"
   '';
 
   meta = {
