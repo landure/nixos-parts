@@ -19,10 +19,10 @@ stdenv.mkDerivation {
   dontConfigure = true;
   dontBuild = true;
   installPhase = ''
-    mkdir -p "''${out}/skills"
+    mkdir -p "''${out}/share/skills"
     for d in */; do
       if [ -f "$d/SKILL.md" ]; then
-        cp -r "$d" "''${out}/skills/"
+        cp -r "$d" "''${out}/share/skills/"
       fi
     done
   '';
