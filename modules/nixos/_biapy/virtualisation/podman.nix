@@ -55,14 +55,16 @@ in
   };
 
   config = mkIf cfg.enable {
-    users.groups.podman.members = attrNames config.home-manager.users;
+    users.groups.podman.members = attrNames (
+      if (config ? home-manager) then config.home-manager.users else { }
+    );
 
     hardware.nvidia-container-toolkit.enable = mkDefault (
       config.hardware.facter.detected.graphics.nvidia.enable or false
     );
 
     virtualisation = {
-      containers.registries.search = [ "docker.io" ];
+      containers.registries.settings.unqualified-search-registries = [ "docker.io" ];
 
       oci-containers.backend = mkDefault "podman";
 
