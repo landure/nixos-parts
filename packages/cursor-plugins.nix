@@ -17,13 +17,12 @@ stdenv.mkDerivation {
   inherit version src;
 
   installPhase = ''
-    mkdir -p "''${out}"
-    cp -r ./ "''${out}"
-    rm -rf "''${out}/.claude-plugin" \
-      "''${out}/.cursor-plugin" \
-      "''${out}/.github" \
-      "''${out}/.gitignore" \
-      "''${out}/.gitattributes"
+    mkdir -p "''${out}/share/skills"
+    for skill in */skills/*; do
+      if [ -d "$skill" ]; then
+        cp -r "$skill" "''${out}/share/skills/"
+      fi
+    done
   '';
 
   meta = {
