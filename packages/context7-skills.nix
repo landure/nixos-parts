@@ -19,8 +19,10 @@ stdenv.mkDerivation {
   dontConfigure = true;
   dontBuild = true;
   installPhase = ''
-    mkdir -p "''${out}"
-    cp -r 'plugins' 'rules' 'skills' "''${out}"
+    mkdir -p "''${out}/share"
+    cp -r 'plugins' "''${out}/share/plugins"
+    cp -r 'rules' "''${out}/share/rules"
+    cp -r 'skills' "''${out}/share/skills"
   '';
 
   meta = {

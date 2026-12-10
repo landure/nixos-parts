@@ -94,7 +94,7 @@ in
 
     biapy.ai.skills.skills = builtins.listToAttrs (
       map (
-        name: nameValuePair name (mkDefault "${pkgs.biapy-parts.context7-skills}/skills/${name}")
+        name: nameValuePair name (mkDefault "${pkgs.biapy-parts.context7-skills}/share/skills/${name}")
       ) cfg.withSkills
     );
   };
