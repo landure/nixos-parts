@@ -36,6 +36,6 @@ in
   };
 
   config = mkIf cfg.enable {
-    biapy.ai.skills.skills."security-audit" = mkDefault "${package}/skills/security-audit";
+    biapy.ai.skills.skills."security-audit" = mkDefault "${package}/share/skills/security-audit";
   };
 }
