@@ -61,7 +61,7 @@ in
       kmscon = {
         # Use kmscon as the virtual console instead of gettys
         enable = mkDefault true;
-        package = mkDefault pkgs.unstable.kmscon;
+        package = mkDefault pkgs.kmscon;
 
         # Configure keymap from xserver keyboard settings (not needed)
         useXkbConfig = mkDefault true;
