@@ -17,10 +17,10 @@ stdenv.mkDerivation {
   inherit version src;
 
   installPhase = ''
-    mkdir -p "''${out}"
+    mkdir -p "''${out}/share"
     cp -r .antigravity-plugin .claude-plugin .codex-plugin .cursor-plugin \
         .devin-plugin .hermes-plugin .kimi-plugin .muse-plugin .opencode .pi \
-        hooks skills gemini-extension.json "''${out}"
+        hooks skills gemini-extension.json "''${out}/share/"
   '';
 
   meta = {
