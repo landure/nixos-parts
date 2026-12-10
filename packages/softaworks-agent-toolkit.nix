@@ -17,8 +17,10 @@ stdenv.mkDerivation {
   inherit version src;
 
   installPhase = ''
-    mkdir -p "''${out}"
-    cp -r "dist/plugins/"* "''${out}"
+    mkdir -p "''${out}/share/skills"
+    for skill in dist/plugins/*/skills/*; do
+      cp -r "$skill" "''${out}/share/skills/"
+    done
   '';
 
   meta = {
