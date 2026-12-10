@@ -171,7 +171,7 @@ in
     biapy.ai.skills.skills = builtins.listToAttrs (
       map (name: {
         inherit name;
-        value = "${package}/${skills.${name}}";
+        value = "${package}/share/skills/${name}";
       }) cfg.skills
     );
   };
