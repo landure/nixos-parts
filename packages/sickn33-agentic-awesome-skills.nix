@@ -17,10 +17,10 @@ stdenv.mkDerivation {
   inherit version src;
 
   installPhase = ''
-    mkdir -p "''${out}"
-    cp -r "skills/" "''${out}"
+    mkdir -p "''${out}/share"
+    cp -r "skills" "''${out}/share/skills"
     # remove symbolic links.
-    rm "''${out}/skills/pdf" "''${out}/skills/xlsx"
+    rm "''${out}/share/skills/pdf" "''${out}/share/skills/xlsx"
   '';
 
   meta = {
