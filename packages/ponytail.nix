@@ -17,18 +17,18 @@ stdenv.mkDerivation {
   inherit version src;
 
   installPhase = ''
-    mkdir -p "''${out}"
-    cp -r ./ "''${out}"
+    mkdir -p "''${out}/share"
+    cp -r ./ "''${out}/share/"
     # remove unwanted content
-    rm -r "''${out}/.github"
-    rm -r "''${out}/assets"
-    rm -r "''${out}/benchmarks"
-    rm -r "''${out}/docs"
-    rm -r "''${out}/examples"
-    rm -r "''${out}/i18n"
-    rm -r "''${out}/scripts"
-    rm -r "''${out}/tests"
-    rm '.gitignore' 'INSTALL.md' 'LICENSE' 'README.md'
+    rm -r "''${out}/share/.github"
+    rm -r "''${out}/share/assets"
+    rm -r "''${out}/share/benchmarks"
+    rm -r "''${out}/share/docs"
+    rm -r "''${out}/share/examples"
+    rm -r "''${out}/share/i18n"
+    rm -r "''${out}/share/scripts"
+    rm -r "''${out}/share/tests"
+    rm "''${out}/share/.gitignore" "''${out}/share/INSTALL.md" "''${out}/share/LICENSE" "''${out}/share/README.md"
   '';
 
   meta = {
