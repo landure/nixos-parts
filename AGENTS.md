@@ -2,6 +2,9 @@
 
 Notes for AI agents working on the `nixos-parts` repository.
 
+Prefer invoking relevant skills with `@skill-name`
+(global or project) instead of growing this file with task-specific procedure.
+
 ## Repository overview
 
 `nixos-parts` is a reusable dendritic `flake-parts` flake that exposes NixOS
@@ -70,13 +73,29 @@ that import `nixosModules.biapy` / `nixosModules.default` / `homeModules.biapy`
 
 ## Adding a package + module
 
-Recipe used for third-party skill packs
-(e.g. `guard-skills`, `ponytail`, `mattpocock-skills`,
-`stark-ai-de-agent-skills`):
+### Package layout convention
+
+Packages can provide anything (CLI tools, skills, plugins, assets).
+Install content under standard `$out` paths:
+
+- binaries -> `$out/bin/`
+- skills -> `$out/share/skills/<skill>/...`
+- plugin manifests/assets -> `$out/share/`
+  (e.g. `$out/share/.claude-plugin/`, `$out/share/.opencode/...`)
+- other shared assets -> `$out/share/<name>/...`
+
+A plain CLI package usually only needs `$out/bin/`.
+
+### Third-party skill pack recipe
+
+Example skill packs: `guard-skills`, `ponytail`, `mattpocock-skills`,
+`stark-ai-de-agent-skills`.
 
 1. `packages/<name>.nix` —
    a `stdenv.mkDerivation` that fetches the upstream repo
-   and copies its content into `$out`.
+   and installs skills under `$out/share/skills/`
+   (plus any plugin assets under `$out/share/`).
+
    Use `nurl` to get the `fetchFromGitHub` args instead of hand-writing them:
 
    ```console
@@ -103,10 +122,19 @@ Recipe used for third-party skill packs
    (see `modules/home/_biapy/ai/skills.nix`),
    which installs them under `~/.agents/skills`
    and propagates them to the supported agents.
+   Point skill paths at `${package}/share/skills/<name>`
+   (or the selected skill subpath).
 
 3. `modules/tests/home/biapy/skills/<name>.nix` —
    a `runNixOSTest` VM test asserting the skills land in
    `~/.agents/skills/<name>/SKILL.md` and that non-selected skills are absent.
+
+Verification:
+
+- `rg -n "<name>" modules packages` to catch stale in-repo refs.
+- `git add` new files, then `nix build .#packages.x86_64-linux.<name>`.
+- Build the module/test check when relevant
+  (e.g. `nix build '.#checks.x86_64-linux."home.biapy.skills.<name>"'`).
 
 Gotchas:
 
@@ -125,6 +153,14 @@ Gotchas:
   When a preset like `biapy.ai.software-factory` turns on a new submodule,
   add the matching `<name>.enable` option to the stub attrset in the preset's
   test file, otherwise the test fails to evaluate.
+- **Package layout changes must be atomic.**
+  When changing a package's install layout, update the package, its module,
+  its tests, and every in-repo reference in the same commit.
+- **Pre-commit hooks may reformat staged files.**
+  If `nixfmt`/`shfmt` reformats during commit,
+  re-`git add` the changed files and retry the commit.
+  `lychee` can fail on flaky external URLs in touched files; prefer stable URLs
+  (e.g. GitHub) in package metadata/docs.
 
 ## Tooling
 
@@ -181,8 +217,8 @@ Layout:
 
 ### Gotchas
 
-- **New files must be git-tracked for the flake to see them.**
-  `git add` the test file before `nix build`.
+- **New files must be git-tracked before `nix build`.**
+  (same flake rule as above.)
 - **Relative import depth.**
   From `modules/tests/home/biapy/<a>/<b>.nix` the module under test is
   `../../../../home/_biapy/<a>/<b>.nix` (four `..` levels up to `modules/`, then
@@ -244,20 +280,13 @@ Layout:
 
 ## Beads Workflow Integration
 
-This project uses a Beads tracker—either the Go `bd` CLI
-or the Rust `br` CLI—for issue tracking,
+This project uses the Rust `br` CLI (beads_rust) for issue tracking,
 plus [beads_viewer](https://github.com/Dicklesworthstone/beads_viewer) (`bv`)
 for graph-aware triage.
 Issues are stored in `.beads/`.
-`bv` auto-discovers supported JSONL exports,
-including `.beads/issues.jsonl` and legacy `.beads/beads.jsonl`.
+`bv` auto-discovers supported JSONL exports (e.g. `.beads/issues.jsonl`).
 
-**Choose the tracker CLI from this repository's instructions and
-configuration.**
-Use `bd` commands in a Go Beads workspace
-and `br` commands in a beads_rust workspace.
-Do not run both trackers against the same workspace
-or infer the tracker solely from the JSONL filename.
+Use `br` only; do not use `bd` in this workspace.
 
 ### Using bv as an AI sidecar
 
@@ -268,8 +297,7 @@ dependency-aware outputs with precomputed metrics
 (PageRank, betweenness, critical path, cycles, HITS, eigenvector, k-core).
 
 **Scope boundary:** bv handles *what to work on* (triage, priority, planning).
-The selected tracker CLI
-(`bd` or `br`) handles creating, claiming, modifying, and closing beads.
+`br` handles creating, claiming, modifying, and closing beads.
 
 **CRITICAL: Use ONLY --robot-* flags.
 Bare bv launches an interactive TUI that blocks your session.**
@@ -342,17 +370,11 @@ bv --recipe actionable --robot-plan          # Pre-filter: ready to work (no blo
 bv --recipe high-impact --robot-triage       # Pre-filter: top PageRank scores
 ```
 
-### Tracker Commands for Issue Management
-
-Use exactly one command family,
-matching the tracker configured for the repository.
-
-#### Rust beads_rust (`br`)
+### Tracker Commands for Issue Management (`br`)
 
 Use `br` 0.6.0 or newer when executing saved claim commands.
 It rechecks deferred status and future `defer_until` values when the claim runs,
 so a recommendation captured before a deferral cannot bypass it.
-This requirement applies to executing tracker claims.
 
 ```bash
 br ready --json                       # Show issues ready to work (no blockers)
@@ -365,40 +387,24 @@ br close <id1> <id2> --reason="Completed" --json
 br sync --flush-only                  # Export DB to JSONL after Beads mutations
 ```
 
-#### Go Beads (`bd`)
-
-```bash
-bd ready --json                       # Show issues ready to work
-bd show <id> --json                   # Full issue details
-bd create "..." -t task -p 2 --json
-bd update <id> --claim --json         # Atomically claim work
-bd close <id> --json
-bd dep add <issue> <depends-on>
-bd export -o .beads/issues.jsonl        # Refresh the compatibility export read by bv
-```
-
 ### Workflow Pattern
 
 1. **Triage**: Run `bv --robot-triage` to find the highest-impact actionable
-   work
-2. **Verify**: Check the selected tracker's `show`/`ready` output
-   before claiming
-3. **Claim**: Use `br update <id> --claim --json`
-   or `bd update <id> --claim --json`
-4. **Work**: Implement the task
-5. **Complete**: Use the selected tracker's `close` command
-6. **Refresh for bv**: Run `br sync --flush-only`
-   or the `bd export` command above so the JSONL export is current
+   work.
+2. **Verify**: Check `br show <id> --json` / `br ready --json` before claiming.
+3. **Claim**: `br update <id> --claim --json`.
+4. **Work**: Implement the task.
+5. **Complete**: `br close <id> --reason "Completed" --json`.
+6. **Refresh for bv**: `br sync --flush-only`.
 
 ### Key Concepts
 
 - **Dependencies**: Issues can block other issues.
-  `br ready --json` and `bd ready --json` show unblocked work.
+  `br ready --json` shows unblocked work.
 - **Priority**: P0=critical, P1=high, P2=medium, P3=low, P4=backlog
-  (use numbers 0-4, not words)
-- **Types**: task, bug, feature, epic, chore, docs, question
-- **Blocking**: Use `br dep add <issue> <depends-on>`
-  or `bd dep add <issue> <depends-on>` to add dependencies
+  (use numbers 0-4).
+- **Types**: task, bug, feature, epic, chore, docs, question.
+- **Blocking**: `br dep add <issue> <depends-on>`.
 
 ### Git Policy
 
@@ -407,5 +413,8 @@ Follow this repository's own git and tracker instructions before staging,
 committing, syncing, or pushing.
 If the repository says "commit only when asked,"
 that rule overrides any generic workflow advice.
+When closing a bead issue,
+include the `.beads/issues.jsonl` tracker update in the same commit as the work
+that closes it.
 
 <!-- end-bv-agent-instructions -->
