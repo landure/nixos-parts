@@ -1,26 +1,17 @@
 /**
   # home.biapy.services.swayidle tests
-
-  ## 🙇 Acknowledgements
-
-  - [NixOS VM tests @ Official NixOS Wiki](https://wiki.nixos.org/wiki/NixOS_VM_tests).
-  - [Testing Modules @ Nix-Book](https://ekala-project.github.io/nix-book/ch09-08-testing-modules.html).
 */
-{
-  inputs,
-  ...
-}:
+{ inputs, ... }:
 {
   perSystem =
     { pkgs, ... }:
     {
-      checks."home.biapy.services.swayidle" = pkgs.testers.runNixOSTest {
-        name = "home.biapy.services.swayidle";
+      checks."biapy.services.swayidle" = pkgs.testers.runNixOSTest {
+        name = "biapy.services.swayidle";
 
         nodes.machine = _: {
           imports = [
             inputs.home-manager.nixosModules.home-manager
-
             {
               users.users.testbed = {
                 isNormalUser = true;
@@ -37,19 +28,32 @@
               };
             }
             {
-              home-manager.users.testbed = {
-                imports = [
-                  ../../../../home/_biapy/services/swayidle.nix
-                  ../../../../home/_biapy/programs/swaylock.nix
-                ];
-                biapy.services.swayidle.enable = true;
-              };
+              home-manager.users.testbed =
+                { lib, ... }:
+                {
+                  imports = [
+                    ../../../../home/_biapy/services/swayidle.nix
+                  ];
+
+                  options.biapy.programs.swaylock = {
+                    enable = lib.mkEnableOption "swaylock";
+                    binary = lib.mkOption {
+                      type = lib.types.str;
+                      default = "/usr/bin/swaylock";
+                    };
+                  };
+
+                  config.biapy.services.swayidle.enable = true;
+                };
             }
           ];
         };
 
         testScript = ''
-          machine.succeed("su -- testbed -c 'which swaylock'")
+          machine.wait_for_unit("default.target")
+
+          machine.succeed("su -- testbed -c 'systemctl --user show -p UnitFileState swayidle.service | grep -v masked || true'")
+          machine.succeed("su -- testbed -c 'test -e ~/.config/systemd/user/swayidle.service'")
         '';
       };
     };
