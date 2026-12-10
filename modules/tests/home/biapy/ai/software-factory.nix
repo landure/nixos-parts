@@ -103,6 +103,7 @@
           machine.succeed("su -- testbed -c 'test -e ~/.agents/skills/planning-with-files/SKILL.md'")
           machine.succeed("su -- testbed -c 'test -e ~/.agents/skills/ponytail/SKILL.md'")
           machine.succeed("su -- testbed -c 'test -e ~/.agents/skills/writing-plans/SKILL.md'")
+          machine.succeed("su -- testbed -c 'test -e ~/.agents/skills/bash-defensive-patterns/SKILL.md'")
           machine.succeed(
               "su -- testbed -c 'test -e ~/.agents/skills/architecture-decision-record-skill/SKILL.md'"
           )

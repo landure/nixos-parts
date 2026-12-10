@@ -43,6 +43,7 @@ in
         ponytail.enable = mkDefault true;
         softaworks-agent-toolkit.enable = mkDefault true;
         wondelai-skills.enable = mkDefault true;
+        wshobson-agents.enable = mkDefault true;
       };
     };
   };
