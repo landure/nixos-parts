@@ -50,42 +50,44 @@ let
     else
       "yaml";
 
-  gecosIdentityOptions = {
-    options = {
-      firstname = mkOption {
-        type = str;
-        description = "User firstname";
-      };
-      lastname = mkOption {
-        type = str;
-        description = "User lastname";
-      };
-      email = mkOption {
-        type = str;
-        description = "User email address";
-      };
-      fullname = mkOption {
-        type = str;
-        default = "${cfg.firstname} ${toUpper cfg.lastname}";
-        description = "User fullname";
-      };
-      roomNumber = mkOption {
-        type = str;
-        default = "";
-        description = "User room number";
-      };
-      workPhone = mkOption {
-        type = str;
-        default = "";
-        description = "User work phone";
-      };
-      homePhone = mkOption {
-        type = str;
-        default = "";
-        description = "User home phone";
+  gecosIdentityOptions =
+    { config, ... }:
+    {
+      options = {
+        firstname = mkOption {
+          type = str;
+          description = "User firstname";
+        };
+        lastname = mkOption {
+          type = str;
+          description = "User lastname";
+        };
+        email = mkOption {
+          type = str;
+          description = "User email address";
+        };
+        fullname = mkOption {
+          type = str;
+          default = "${config.firstname} ${toUpper config.lastname}";
+          description = "User fullname";
+        };
+        roomNumber = mkOption {
+          type = str;
+          default = "";
+          description = "User room number";
+        };
+        workPhone = mkOption {
+          type = str;
+          default = "";
+          description = "User work phone";
+        };
+        homePhone = mkOption {
+          type = str;
+          default = "";
+          description = "User home phone";
+        };
       };
     };
-  };
 
   userOptions =
     { name, ... }:
