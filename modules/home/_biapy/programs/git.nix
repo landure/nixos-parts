@@ -40,6 +40,7 @@
   - [Git Worktree Comme Un Chef @ Metal3d 🇫🇷](https://www.metal3d.org/blog/2026/git-worktree-comme-un-chef/).
   - [The Git Commands I Run Before Reading Any Code @ Ally Piechowski](https://piechowski.io/post/git-commands-before-reading-code/).
   - [Git Hygiene: How to Automatically Delete Stale Local Branches @ adityathebe.com](https://www.adityathebe.com/delete-stale-git-branches/).
+  - [Git Beyond the Basics: Worktrees, Cherry-Picks and Signed Commits @ Larvitz Blog](https://hofstede.it/git-beyond-the-basics-worktrees-cherry-picks-and-signed-commits/).
 */
 {
   config,
@@ -139,7 +140,7 @@ in
           init.defaultBranch = mkDefault "main";
 
           # Sort `git branch` output by commit date rather by name.
-          branch.sort = mkDefault "committerdate";
+          branch.sort = mkDefault "-committerdate";
 
           push = {
             # Automatically create remote branch on push.
@@ -161,8 +162,14 @@ in
           # Use `histogram` as `git diff` algorithm for better readability.
           diff.algorithm = mkDefault "histogram";
 
+          # Remote-tracking branches that were deleted on the server disappear locally on fetch.
+          fetch.prune = mkDefault true;
+
+          merge.conflictStyle = mkDefault "zdiff3";
+
           # Enable rebasing by default on pull requests.
-          pull.rebase = mkDefault true;
+          # pull.rebase = mkDefault true; # may trigger conflicts; prefer pull.ff=only and rebase explicitly when wanted
+          pull.ff = mkDefault "only";
 
           rebase = {
             # Use abbreviated command names in the todo list (`p` for `pick`, …)
@@ -184,13 +191,6 @@ in
             autoUpdate = mkDefault true;
           };
 
-          # Enable automatic pruning of all unreachable objects from the
-          # object database.
-          core = {
-            prune = mkDefault true;
-            pruneexpire = mkDefault "2.weeks.ago";
-          };
-
           credential.helper = mkDefault [
             # git-credential-oauth
             "cache --timeout 21600" # 6 hours
@@ -204,6 +204,7 @@ in
 
           alias = {
             co = mkDefault "checkout";
+            pushf = mkDefault "push --force-with-lease --force-if-includes";
             unstage = mkDefault "reset HEAD"; # remove all files from staging
             uncommit = mkDefault "update-ref HEAD HEAD^"; # undo last commit
             uncommithard = mkDefault "reset --hard HEAD^"; # undo last commit and its change, if not pushed to origin.
