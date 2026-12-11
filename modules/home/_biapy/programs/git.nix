@@ -207,14 +207,18 @@ in
             unstage = mkDefault "reset HEAD"; # remove all files from staging
             uncommit = mkDefault "update-ref HEAD HEAD^"; # undo last commit
             uncommithard = mkDefault "reset --hard HEAD^"; # undo last commit and its change, if not pushed to origin.
-            oups = mkDefault "commit -a --amend -C HEAD"; # add all changes to last commit
+            oups = mkDefault "commit --all --amend --reuse-message=HEAD"; # add all changes to last commit
             amend = mkDefault "commit --amend --no-edit"; # amend last commit
             undomerge = mkDefault "reset --hard ORIG_HEAD"; # undo last merge, if not pushed to origin
             # display enhanced `git` logs:
             lpg = mkDefault "log --color --graph --pretty=format:'%Cred%h%Creset -%C(yellow)%d%Creset %s %Cgreen(%cr) %C(bold blue)<%an>%Creset' --abbrev-commit";
-            logfull = mkDefault "log --pretty=fuller --graph --stat -p"; # display full git logs
+            logfull = mkDefault "log --pretty=fuller --graph --stat --patch"; # display full git logs
             pickaxe = mkDefault "!f() { git lpg -- \"-S\${1}\"; }; f"; # give you all commits that added or removed a string in a codebase.
-            clean-gone = mkDefault "!git branch -vv | rg '\\[.*gone.*\\]' | sed 's/^..//' | cut -d' ' -f1 | xargs -r git branch -D";
+            clean-gone = mkDefault "!git branch -vv | rg '\\[.*gone.*\\]' | sed 's/^..//' | cut -d' ' -f1 | xargs -r git branch --delete --force";
+
+            # recent commits touching a file (usage: git filelog <path>)
+            filelog = mkDefault "!f() { git log --oneline --follow --max-count=20 -- \"$1\"; }; f";
+            filelog-p = mkDefault "!f() { git log --patch --follow --max-count=5 -- \"$1\"; }; f";
 
             # archive git branch as tag
             # @see https://etc.octavore.com/2025/12/archiving-git-branches-as-tags/
@@ -224,7 +228,7 @@ in
                 local git_branch=''${1:-''$(git branch --show-current)}; \
                 git checkout 'main' && \
                   git tag "archive/''${git_branch}" "''${git_branch}" && \
-                  git branch -D "''${git_branch}"; \
+                  git branch --delete --force "''${git_branch}"; \
               }; f
             '';
           };
