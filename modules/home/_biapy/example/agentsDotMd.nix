@@ -22,10 +22,15 @@ in
             Project's `AGENTS.md` files add or override these rules for that project.
 
             - Be brief. Use precise technical terms.
-            - Apply KISS, YAGNI, and ETC.
+            - Minimize user cognitive load: lead with the answer, then only needed context.
+              Prefer short sections, concrete examples, and simple visuals
+              (tables, Mermaid/ASCII diagrams) when they clarify structure, flow, or data.
+            - Always focus on producing quality, not quantity (of code, text, …).
+            - Apply KISS, YAGNI, DRY, SOLID, and ETC.
               Respect domain best practices and project standards.
-            - Build cleanly, modularly, with proper architecture and clear separation of concerns.
-            - Don’t bolt on features without intent.
+            - Always build cleanly, modularly,
+              with proper architecture and clear separation of concerns.
+            - Never bolt on features without intent.
               If the clean path requires a refactor, stop and explain before proceeding.
           ''
 
@@ -102,8 +107,11 @@ in
         };
         "Git" = {
           _ = [
-            "- Committing: use `@git-commit` and `@commit-message-storyteller`."
-            "- Branching, worflow, and versioning: use `@git-workflow-and-versioning` and `@using-git-worktrees`."
+            ''
+              - Preparing commits: plan for atomic commits.
+              - Committing: inspect staging contents. use `@git-commit` and `@commit-message-storyteller`.
+              - Branching, worflow, and versioning: use `@git-workflow-and-versioning` and `@using-git-worktrees`.
+            ''
           ];
         };
       };
