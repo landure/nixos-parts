@@ -1,16 +1,28 @@
+#:schema https://mise.jdx.dev/schema/mise.json
+
+[settings]
+lockfile = true
+minimum_release_age = "7d"
+verbose = false
+
+[settings.aqua]
+cosign = true
+github_attestations = true
+slsa = true
+
 [tools]
+prek = { version = "latest", postinstall = "prek install" }
+taplo = "latest"
+cocogitto = "latest"
+betterleaks = "latest"
 "github:Mic92/nixfmt-rs" = "latest"
 gum = "latest"
 #"nix:nil" = "latest"
 #"nix:nixd" = "latest"
 "pipx:mcp-nixos" = "latest"
-prek = { version = "latest", postinstall = "prek install" }
-taplo = "latest"
 rumdl = "latest"
 shfmt = "latest"
 shellcheck = "latest"
-betterleaks = "latest"
-cocogitto = "latest"
 "aqua:Mic92/nixfmt-rs" = "latest"
 "github:agent-sh/agnix" = "latest"
 lychee = "latest"
@@ -55,8 +67,8 @@ run = [
 ]
 
 [tasks.format]
+description = "🎨 Format files"
 alias = "fmt"
-description = "Format nix, MarkDown, and TOML files"
 run = ["taplo fmt", "rumdl fmt", "nixfmt ."]
 
 [tasks.checks]

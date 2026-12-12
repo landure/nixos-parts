@@ -1,77 +1,75 @@
 {
-  "version": 1,
   "skills": {
     "agnix": {
-      "source": "agent-sh/agnix",
-      "sourceType": "github",
+      "commit": "f1176872a9796837d26f516f1a5f687ad349d989",
+      "computedHash": "33915e284e19209878c1a3582717d943e19a6628d862facd69554812d55ba022",
       "skillPath": "skills/agnix/SKILL.md",
-      "computedHash": "ec0d465389eb3c699948948a93f3924f86871aeb840c700b7c32502c0538aa5e"
+      "source": "agent-sh/agnix",
+      "sourceType": "github"
     },
     "create-nix-package": {
-      "source": "iamruinous/nix-config",
-      "sourceType": "github",
+      "commit": "8068a5bf985f1ae793997ff14e6c7476bdb368f2",
+      "computedHash": "1023f838010eb6ad042bf8afca4b8ed20db21f7dd967aafea2de77c6e318bb5a",
       "skillPath": ".opencode/skills/create-nix-package/SKILL.md",
-      "computedHash": "871b56facca25dd1e934d20a29e9e7f5bffe37e2221560bebc787300f3ee7eaf"
+      "source": "iamruinous/nix-config",
+      "sourceType": "github"
     },
     "file-search": {
-      "source": "massgen/massgen",
-      "sourceType": "github",
+      "commit": "007bd8579298d7dc3ff2a43c378e27a284902f22",
+      "computedHash": "0d5736c5e2273322390186157b9ab5afe848df8161420742e9db8852510425ed",
       "skillPath": "massgen/skills/file-search/SKILL.md",
-      "computedHash": "12c1707a6e0bbf3405f013d1bc63bfb72e323878d370be67fd56a06db52d0997"
-    },
-    "nix": {
-      "source": "knoopx/pi",
-      "sourceType": "github",
-      "skillPath": "agent/skills/tools/nix/SKILL.md",
-      "computedHash": "0dfe88424d18a341ce4158631f945bbfd4e6cd2437b841e57b2c2cf19b45a1f1"
+      "source": "massgen/massgen",
+      "sourceType": "github"
     },
     "nix-best-practices": {
-      "source": "alleneubank/claude-code",
-      "sourceType": "github",
+      "commit": "2921eb8a685a2589c4c3e6ecbc8eaa12ffadde73",
+      "computedHash": "84624e28d5cfceb7b67c44a704f7c45ac60c7a802da90094ecb5ce40ae7a0347",
       "skillPath": ".claude/skills/nix-best-practices/SKILL.md",
-      "computedHash": "f6d14bf40d4b505dd50cb389711eae74bc1459740adb27f4641cd75c21042311"
-    },
-    "nix-flake": {
-      "source": "knoopx/pi",
-      "sourceType": "github",
-      "skillPath": "agent/skills/tools/nix-flake/SKILL.md",
-      "computedHash": "9ea3bd03add953b74f5099f7d79267baf45c3affc4154a10b77119c7d1dc1e90"
+      "source": "alleneubank/claude-code",
+      "sourceType": "github"
     },
     "nix-language": {
-      "source": "olafkfreund/nix-skills",
-      "sourceType": "github",
+      "commit": "f5c8e8b3b3255e323e5b84192d0b6ed2e79ef4f4",
+      "computedHash": "4bc9e07cdf650ac416f39593f446f814c59b7eeaa5e5211b5a40fb62dfa603c4",
       "skillPath": "skills/nix-language/SKILL.md",
-      "computedHash": "cb0723b863eabef267d5d285ec04a1a35cddfa29690d10263bf04e965808e686"
+      "source": "olafkfreund/nix-skills",
+      "sourceType": "github"
     },
     "nix-workflow": {
-      "source": "olafkfreund/nix-skills",
-      "sourceType": "github",
+      "commit": "f5c8e8b3b3255e323e5b84192d0b6ed2e79ef4f4",
+      "computedHash": "874acb339fb76df8158c7606e2d264fdff675fbebe96d8d9c58b2abe8c8de05c",
       "skillPath": "skills/nix-workflow/SKILL.md",
-      "computedHash": "1b917e187799838f2ed45df6bb636176bb1a66ce6e84f32ca7beb632171232bc"
+      "source": "olafkfreund/nix-skills",
+      "sourceType": "github"
     },
     "prek": {
-      "source": "j178/prek",
-      "sourceType": "github",
+      "commit": "f154f04cf0f56790f543266d71a889e66c12bab2",
+      "computedHash": "5599eb178172bd1717e30542e4a8cbd143897542df6371e7187abef8f6bd2d26",
       "skillPath": "skills/prek/SKILL.md",
-      "computedHash": "312a2960d1fc24ccbf6dfdb28c109526becf460a6e832f2e51ee2362eb7b8a05"
+      "source": "j178/prek",
+      "sourceType": "github"
     },
     "skill-improver": {
-      "source": "trailofbits/skills",
-      "sourceType": "github",
+      "commit": "c8b882174a4a67ef0ff56ea9eb1f02fd62e764e5",
+      "computedHash": "967032928b6a0b522c6e72bb1d4c6d4a12d2b20f80a775dd3c2f16cdfd549122",
       "skillPath": "plugins/code-improver/skills/skill-improver/SKILL.md",
-      "computedHash": "afeb3688445c2cef6c429d508e7010aff572b6250a148db7e2667e66c78eba9b"
+      "source": "trailofbits/skills",
+      "sourceType": "github"
     },
     "skill-writer": {
-      "source": "getsentry/skills",
-      "sourceType": "github",
+      "commit": "c6bfe453920f579a497019f3b03e8adbf182c32d",
+      "computedHash": "2e510c33713ff7dc23122dc6dbe45f46dd53e58cfc4b90322aef6e76bc371281",
       "skillPath": "skills/skill-writer/SKILL.md",
-      "computedHash": "a716c1791f543c0b83bf6671b63b39c3b9d4cfcfa9fa6332d4bedbde32b148fb"
+      "source": "getsentry/skills",
+      "sourceType": "github"
     },
     "writing-for-agents": {
-      "source": "mattpocock/skills",
-      "sourceType": "github",
+      "commit": "8497ce434abe59d36dc159ef47d46b4f84912c4f",
+      "computedHash": "e79a2476b2417b228922453478d9505a6b9af19f3a412e560728ce62ed3555ca",
       "skillPath": "skills/productivity/writing-for-agents/SKILL.md",
-      "computedHash": "95da47fc97af998e85b7d7e6d57b3ac76727c1e290cfe9ea09005aacb826959f"
+      "source": "mattpocock/skills",
+      "sourceType": "github"
     }
-  }
+  },
+  "version": 2
 }
