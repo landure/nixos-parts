@@ -16,26 +16,42 @@ cocogitto = "latest"
 lychee = "latest"
 
 [shell_alias]
-wf = "nix run .#write-flake"
 flup = "nix flake update"
 flin = "nix flake metadata"
 fmt = "mise run format"
-run-nix = 'run-nix() { local cli="${1}"; shift; [[ -z "${cli}" ]] && return 1;  if type -p "${cli}" >/dev/null 2>&1; then "${cli}" "${@}"; return $?; fi; nix develop {{config_root | quote}}# --quiet --command -- "${cli}" "${@}"; return $? }; run-nix'
-statix = 'run-nix statix'
-statix-check = 'run-nix statix check'
-nixf-diagnose = 'run-nix nixf-diagnose'
-nil = 'run-nix nil'
-nil-diagnostics = 'run-nix nil diagnostics --deny-warnings'
-nix-unit = 'run-nix nix-unit'
+
+[tasks.run-check]
+description = "Run a flake check by name"
+usage = 'arg "name" help="Check name (e.g. statix, nixf-diagnose, nil-diagnostics)"'
+run = '''
+#!/usr/bin/env bash
+
+#
+echo "=== 🕵️ Running \"${usage_name}\" check ==="
+nix build --quiet --print-build-logs --log-format raw --no-update-lock-file --no-link \
+    ".#checks.x86_64-linux.\"${usage_name}\""
+'''
+
+[tasks."lint:statix"]
+description = "Lint nix files with statix"
+run = "mise run run-check statix"
+
+[tasks."lint:nixf-diagnose"]
+description = "Lint nix files with nixf-diagnose"
+run = "mise run run-check nixf-diagnose"
+
+[tasks."lint:nil-diagnostics"]
+description = "Lint nix files with nil"
+run = "mise run run-check nil-diagnostics"
 
 [tasks.lint]
 description = "Lint nix, MarkDown, and TOML files"
 run = [
+  { task = "lint:statix" },
+  { task = "lint:nixf-diagnose" },
+  { task = "lint:nil-diagnostics" },
   "taplo lint",
   "rumdl check",
-  "nixf-diagnose **/*.nix",
-  "statix check",
-  "nil diagnostics --deny-warnings **/*.nix",
 ]
 
 [tasks.format]
@@ -48,13 +64,6 @@ alias = "check"
 description = "Run flake checks with nix-eval-jobs to prevent OOM"
 run = [
   "nix-eval-jobs --max-memory-size 3072 --gc-roots-dir /tmp/gcroot --force-recurse --flake .#checks",
-]
-
-[tasks.tests]
-alias = "test"
-description = "Run nix-unit tests"
-run = [
-  "nix develop {{config_root | quote}}# --quiet --command --  nix-unit --flake {{config_root | quote}}#tests",
 ]
 
 # nix hash convert --hash-algo sha256 $(nix-prefetch-url https://raw.githubusercontent.com/rtk-ai/rtk/refs/tags/v1.1.0/hooks/opencode/rtk.ts)

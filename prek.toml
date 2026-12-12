@@ -40,10 +40,10 @@ types = ["nix"]
 language = "system"
 
 [[repos.hooks]]
-entry = "nix develop --quiet --command -- statix check"
+entry = "mise run run-check statix"
 id = "statix"
 name = "statix check"
-pass_filenames = 1
+pass_filenames = false
 require_serial = false
 stages = ["pre-commit"]
 types = ["nix"]
@@ -51,24 +51,26 @@ language = "system"
 always_run = true
 
 [[repos.hooks]]
-entry = "nix develop --quiet --command -- nixf-diagnose"
+entry = "mise run run-check nixf-diagnose"
 id = "nixf-diagnose"
 name = "nixf-diagnose"
-pass_filenames = true
+pass_filenames = false
 require_serial = false
 stages = ["pre-commit"]
 types = ["nix"]
 language = "system"
+always_run = true
 
 [[repos.hooks]]
-entry = "nix develop --quiet --command -- nil diagnostics --deny-warnings"
+entry = "mise run run-check nil-diagnostics"
 id = "nil-diagnostics"
 name = "nil diagnostics"
-pass_filenames = true
+pass_filenames = false
 require_serial = false
 stages = ["pre-commit"]
 types = ["nix"]
 language = "system"
+always_run = true
 
 [[repos.hooks]]
 entry = "rumdl fmt"

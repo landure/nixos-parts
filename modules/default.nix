@@ -1,70 +1,62 @@
 /**
-  # flake-file base inputs
+  # Flake base
 
   ## 🛠️ Tech Stack
 
   - [flake-parts homepage](https://flake.parts/)
     ([flake-parts @ GitHub](https://github.com/hercules-ci/flake-parts)).
-  - [flake-file homepage](https://flake-file.oeiuwq.com/)
-    ([flake-file @ GitHub](https://github.com/vic/flake-file)).
+    - [pkgs-by-name for flake.parts @ GitHub](https://github.com/drupol/pkgs-by-name-for-flake-parts).
 
   ## 📝 Documentation
 
   - [flake-parts.flakeModules @ flake-parts](https://flake.parts/options/flake-parts-flakemodules).
+  - [pkgs-by-name-for-flake-parts @ flake-parts](https://flake.parts/options/pkgs-by-name-for-flake-parts.html).
 
   ## 🙇 Acknowledgements
 
   - [Dendrix](https://dendrix.oeiuwq.com/index.html).
 */
-{ inputs, lib, ... }:
+{
+  inputs,
+  self,
+  withSystem,
+  ...
+}:
 let
-  inherit (lib) mkDefault;
+  # This overlay adds this flake packages to pkgs.
+  # When use, install this flake packages with pkgs.biapy-parts.<package>
+  biapy-parts_overlay =
+    (
+      flake': final: prev:
+      withSystem prev.stdenv.hostPlatform.system (
+        { system, ... }:
+        {
+          biapy-parts = flake'.packages.${system};
+        }
+      )
+    )
+      {
+        # this is flake'
+        inherit (self) packages;
+      };
 in
 {
+  # Add this flake path to modules arguments.
+  # This usefull for linters checks.
   _module.args.root = ../.;
 
-  flake-file = {
-    description = "Dendritic NixOS and Home Manager modules for flake-file and flake-parts.";
-
-    formatter = pkgs: pkgs.nixfmt-rs;
-    prune-lock.enable = mkDefault true;
-
-    inputs = {
-      flake-file.url = mkDefault "github:denful/flake-file";
-      flake-utils.url = mkDefault "github:numtide/flake-utils";
-      nixpkgs-unstable.url = mkDefault "nixpkgs/nixos-unstable";
-      nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
-      nixpkgs-lib.follows = mkDefault "nixpkgs";
-      home-manager = {
-        url = mkDefault "github:nix-community/home-manager/release-26.11";
-        inputs.nixpkgs.follows = mkDefault "nixpkgs";
-      };
-      stylix = {
-        url = mkDefault "github:nix-community/stylix/release-26.11";
-        inputs = {
-          nixpkgs.follows = mkDefault "nixpkgs";
-          flake-parts.follows = mkDefault "flake-parts";
-        };
-      };
-      sops-nix = {
-        url = mkDefault "github:Mic92/sops-nix";
-        inputs.nixpkgs.follows = mkDefault "nixpkgs";
-      };
-      spicetify-nix = {
-        url = mkDefault "github:Gerg-L/spicetify-nix";
-        inputs = {
-          nixpkgs.follows = mkDefault "nixpkgs";
-        };
-      };
+  flake = {
+    overlays = {
+      default = biapy-parts_overlay;
+      biapy-parts = biapy-parts_overlay;
     };
   };
 
-  imports = [
+  imports = with inputs; [
     # makes deduplication and disabledModules work
     # (inputs.flake-parts.flakeModules.flakeModules or {})
-    (inputs.flake-parts.flakeModules.modules or { })
-    # enable inside-flake and say goodbye to bootstrap
-    (inputs.flake-file.flakeModules.dendritic or { })
+    pkgs-by-name-for-flake-parts.flakeModule
+    flake-parts.flakeModules.modules
   ];
 
   systems = [
@@ -75,8 +67,21 @@ in
   ];
 
   perSystem =
-    { pkgs, ... }:
+    { pkgs, system, ... }:
     {
       formatter = pkgs.nixfmt-rs;
+
+      # Load a new pkgs for this flake, with allowUnfree set, and biapy-parts overlay loaded.
+      _module.args.pkgs = import inputs.nixpkgs {
+        inherit system;
+        config.allowUnfree = true;
+        overlays = [
+          inputs.self.overlays.biapy-parts
+          inputs.self.overlays.biapy-parts-home
+        ];
+      };
+
+      # pkgs-by-name-for-flake-parts setting
+      pkgsDirectory = ../packages;
     };
 }
