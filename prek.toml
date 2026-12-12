@@ -1,8 +1,48 @@
+#:schema https://www.schemastore.org/prek.json
 # Configuration file for `prek`, a git hook framework written in Rust.
 # See https://prek.j178.dev for more information.
-#:schema https://www.schemastore.org/prek.json
 
 default_install_hook_types = ["pre-commit", "pre-push", "commit-msg"]
+
+[update]
+cooldown_days = 7
+freeze = true
+include_tags = "v*"
+exclude_tags = ["*-{alpha,beta,rc}*"]
+
+[[repos]]
+repo = "builtin"
+hooks = [
+  { id = "check-yaml" },
+  { id = "check-json" },
+  { id = "end-of-file-fixer" },
+]
+
+[[repos]]
+repo = "https://github.com/betterleaks/betterleaks"
+rev = "39d5bdcf34db54e944facac5cf6e8b03db5e2b99"    # frozen: v1.10.1
+hooks = [{ id = "betterleaks" }]
+
+[[repos]]
+repo = "https://github.com/rvben/rumdl-pre-commit"
+rev = "10e90d8bc9f1e08f45b243a79d7340e6d8df4020" # frozen: v0.3.11
+hooks = [
+  { id = "rumdl", args = [
+    "--fix",
+  ], exclude = '^\.agents/skills' },
+  { id = "rumdl-fmt", exclude = '^\.agents/skills' },
+]
+
+[[repos]]
+repo = "https://github.com/koalaman/shellcheck-precommit"
+rev = "fa7775332effdcc0cc63c567b64307237ac8f875"          # frozen: v0.12.0
+hooks = [{ id = "shellcheck" }]
+
+[[repos]]
+repo = "https://github.com/scop/pre-commit-shfmt"
+rev = "f610ff2b04f2e83e576ee003a985cff981e338fe"             # frozen: v3.15.0-1
+hooks = [{ id = "shfmt", args = ["--write", "--simplify"] }]
+
 
 [[repos]]
 repo = "local"
@@ -18,18 +58,6 @@ stages = ["commit-msg"]
 language = "system"
 
 [[repos.hooks]]
-args = ["--staged", "--redact"]
-entry = "betterleaks 'git'"
-files = ""
-id = "betterleaks"
-name = "betterleaks"
-pass_filenames = false
-require_serial = false
-stages = ["pre-commit"]
-types = ["file"]
-language = "system"
-
-[[repos.hooks]]
 entry = "nixfmt"
 id = "nixfmt"
 name = "nixfmt"
@@ -40,7 +68,7 @@ types = ["nix"]
 language = "system"
 
 [[repos.hooks]]
-entry = "mise run run-check statix"
+entry = "mise run lint:statix"
 id = "statix"
 name = "statix check"
 pass_filenames = false
@@ -51,7 +79,7 @@ language = "system"
 always_run = true
 
 [[repos.hooks]]
-entry = "mise run run-check nixf-diagnose"
+entry = "mise run lint:nixf-diagnose"
 id = "nixf-diagnose"
 name = "nixf-diagnose"
 pass_filenames = false
@@ -62,7 +90,7 @@ language = "system"
 always_run = true
 
 [[repos.hooks]]
-entry = "mise run run-check nil-diagnostics"
+entry = "mise run lint:nil-diagnostics"
 id = "nil-diagnostics"
 name = "nil diagnostics"
 pass_filenames = false
@@ -71,39 +99,6 @@ stages = ["pre-commit"]
 types = ["nix"]
 language = "system"
 always_run = true
-
-[[repos.hooks]]
-entry = "rumdl fmt"
-id = "rumdl"
-name = "rumdl"
-pass_filenames = true
-require_serial = false
-stages = ["pre-commit"]
-types = ["markdown"]
-language = "system"
-exclude = "^\\.agents/skills/"
-
-[[repos.hooks]]
-entry = "shellcheck"
-id = "shellcheck"
-name = "shellcheck"
-pass_filenames = true
-require_serial = false
-stages = ["pre-commit"]
-types = ["shell"]
-language = "system"
-exclude = "^\\.agents/skills/"
-
-[[repos.hooks]]
-entry = "shfmt --write --simplify"
-id = "shfmt"
-name = "shfmt"
-pass_filenames = true
-require_serial = false
-stages = ["pre-commit"]
-types = ["shell"]
-language = "system"
-exclude = "^\\.agents/skills/"
 
 [[repos.hooks]]
 entry = "taplo lint"
