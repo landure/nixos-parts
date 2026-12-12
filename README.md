@@ -1,6 +1,6 @@
 # nixos-parts
 
-Reusable dendritic `flake-parts` NixOS and Home Manager modules.
+Reusable dendritic `flake-parts` NixOS and Home Manager modules.
 
 ## Scope
 
@@ -10,13 +10,11 @@ This repository currently exposes:
 - `nixosModules.default`
 - `homeModules.biapy`
 - `homeModules.default`
-- `devShells.x86_64-linux.default`
-- `checks.x86_64-linux.check-flake-file`
-- `checks.x86_64-linux.nix-unit`
+- `checks.x86_64-linux.statix`
+- `checks.x86_64-linux.nixf-diagnose`
+- `checks.x86_64-linux.nil-diagnostics`
 
-The `biapy` modules are placeholders at the moment.
-The flake also wires in `flake-file`, `nix-auto-follow`, `devshell`,
-and `nix-unit`.
+The flake also wires in `nix-auto-follow`.
 
 ## Use
 
@@ -38,24 +36,25 @@ Run checks:
 nix flake check
 ```
 
-Enter the development shell:
+Run a single lint check:
 
 ```sh
-nix develop
+mise run lint:statix
+# or: mise run run-check statix
 ```
 
-Regenerate `flake.nix` after editing module definitions:
+Run all lints (Nix checks + taplo/rumdl):
 
 ```sh
-nix run .#write-flake
+mise run lint
 ```
 
 ## Development notes
 
-- `flake.nix` is generated.
-  Do not edit it manually.
+- `flake.nix` is hand-maintained.
 - Formatting is provided by `nixfmt` and `nixfmt-tree`.
-- Tests are defined through `nix-unit`.
+- Nix lint checks are exposed as flake checks and run via `mise` tasks.
+- Tests are defined as `flake.tests` Nix expressions.
 
 ## 🛠️ Tech Stack
 
@@ -66,18 +65,12 @@ nix run .#write-flake
 
 ### ❄️ Dendritic Nix
 
-- [flake-file homepage](https://flake-file.oeiuwq.com/)
-  ([flake-file @ GitHub](https://github.com/vic/flake-file)).
 - [import-tree homepage](https://import-tree.oeiuwq.com/)
   ([import-tree @ GitHub](https://github.com/vic/import-tree)).
 
 ### Development tools
 
 - [nixfmt @ GitHub](https://github.com/NixOS/nixfmt).
-- [nix-unit homepage](https://nix-community.github.io/nix-unit/)
-  ([nix-unit @ GitHub](https://github.com/nix-community/nix-unit)).
-- [devshell homepage](https://numtide.github.io/devshell/)
-  ([devshell @ GitHub](https://github.com/numtide/devshell)).
 
 ## 📝 Documentation
 
