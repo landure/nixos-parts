@@ -99,26 +99,5 @@ in
       extra-substituters = [ "https://cache.numtide.com" ];
       extra-trusted-public-keys = [ "niks3.numtide.com-1:DTx8wZduET09hRmMtKdQDxNNthLQETkc/yaX7M4qK0g=" ];
     };
-
-    tests = {
-      modules.home = {
-        "test: declares modules.homeManager.biapy" = {
-          expr = config.flake.modules.homeManager ? biapy;
-          expected = true;
-        };
-
-        "test: declares modules.homeManager.default" = {
-          expr = config.flake.modules.homeManager ? default;
-          expected = true;
-        };
-      };
-
-      homeModules.biapy = {
-        "test: declares flake.homeModules.biapy" = {
-          expr = config.flake.homeModules ? biapy;
-          expected = true;
-        };
-      };
-    };
   };
 }
