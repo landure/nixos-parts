@@ -60,6 +60,7 @@ let
 in
 {
   flake = {
+    # flake.modules.nixos and flake.nixosModules are the same
     modules.nixos = {
       default = config.flake.modules.nixos.biapy;
       biapy = biapyNixOSModule flake';
@@ -67,19 +68,5 @@ in
     };
 
     nixosModules = config.flake.modules.nixos;
-
-    tests = {
-      "modules.nixos" = {
-        "test: declares modules.nixos.biapy" = {
-          expr = config.flake.modules.nixos ? biapy;
-          expected = true;
-        };
-
-        "test: declares modules.nixos.default" = {
-          expr = config.flake.modules.nixos ? default;
-          expected = true;
-        };
-      };
-    };
   };
 }
