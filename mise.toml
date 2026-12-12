@@ -15,7 +15,8 @@ prek = { version = "latest", postinstall = "prek install" }
 taplo = "latest"
 cocogitto = "latest"
 betterleaks = "latest"
-"github:Mic92/nixfmt-rs" = "latest"
+node = "lts"
+"npm:skills" = "latest"
 gum = "latest"
 #"nix:nil" = "latest"
 #"nix:nixd" = "latest"
@@ -23,14 +24,35 @@ gum = "latest"
 rumdl = "latest"
 shfmt = "latest"
 shellcheck = "latest"
-"aqua:Mic92/nixfmt-rs" = "latest"
 "github:agent-sh/agnix" = "latest"
 lychee = "latest"
+"aqua:Mic92/nixfmt-rs" = "latest"
 
 [shell_alias]
 flup = "nix flake update"
 flin = "nix flake metadata"
 fmt = "mise run format"
+
+
+[tasks.setup]
+description = "Setup local development environment"
+run = ["mise install", "prek install", "skills install"]
+
+[tasks.lint]
+description = "Lint nix, MarkDown, and TOML files"
+run = ["prek run --all-files --group 'lint'"]
+
+[tasks.format]
+description = "🎨 Format files"
+alias = "fmt"
+run = ["prek run --all-files --group 'format'"]
+
+[tasks.checks]
+alias = "check"
+description = "Run flake checks with nix-eval-jobs to prevent OOM"
+run = [
+  "nix-eval-jobs --max-memory-size 3072 --gc-roots-dir /tmp/gcroot --force-recurse --flake .#checks",
+]
 
 [tasks.run-check]
 description = "Run a flake check by name"
@@ -55,28 +77,6 @@ run = "mise run run-check nixf-diagnose"
 [tasks."lint:nil-diagnostics"]
 description = "Lint nix files with nil"
 run = "mise run run-check nil-diagnostics"
-
-[tasks.lint]
-description = "Lint nix, MarkDown, and TOML files"
-run = [
-  { task = "lint:statix" },
-  { task = "lint:nixf-diagnose" },
-  { task = "lint:nil-diagnostics" },
-  "taplo lint",
-  "rumdl check",
-]
-
-[tasks.format]
-description = "🎨 Format files"
-alias = "fmt"
-run = ["taplo fmt", "rumdl fmt", "nixfmt ."]
-
-[tasks.checks]
-alias = "check"
-description = "Run flake checks with nix-eval-jobs to prevent OOM"
-run = [
-  "nix-eval-jobs --max-memory-size 3072 --gc-roots-dir /tmp/gcroot --force-recurse --flake .#checks",
-]
 
 # nix hash convert --hash-algo sha256 $(nix-prefetch-url https://raw.githubusercontent.com/rtk-ai/rtk/refs/tags/v1.1.0/hooks/opencode/rtk.ts)
 # nix hash convert --hash-algo sha256 $(nix-prefetch-url --unpack https://raw.githubusercontent.com/rtk-ai/rtk/refs/tags/v1.1.0/hooks/opencode/rtk.ts)

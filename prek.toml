@@ -1,8 +1,10 @@
-#:schema https://www.schemastore.org/prek.json
+default_language_version = {} #:schema https://www.schemastore.org/prek.json
 # Configuration file for `prek`, a git hook framework written in Rust.
 # See https://prek.j178.dev for more information.
 
 default_install_hook_types = ["pre-commit", "pre-push", "commit-msg"]
+
+exclude = { glob = [".mise/locks/**", ".agent/skills/**"] }
 
 [update]
 cooldown_days = 7
@@ -25,23 +27,26 @@ hooks = [{ id = "betterleaks" }]
 
 [[repos]]
 repo = "https://github.com/rvben/rumdl-pre-commit"
-rev = "10e90d8bc9f1e08f45b243a79d7340e6d8df4020" # frozen: v0.3.11
-hooks = [
-  { id = "rumdl", args = [
-    "--fix",
-  ], exclude = '^\.agents/skills' },
-  { id = "rumdl-fmt", exclude = '^\.agents/skills' },
-]
+rev = "10e90d8bc9f1e08f45b243a79d7340e6d8df4020"                   # frozen: v0.3.11
+hooks = [{ id = "rumdl", args = ["--fix"] }, { id = "rumdl-fmt" }]
 
 [[repos]]
 repo = "https://github.com/koalaman/shellcheck-precommit"
 rev = "fa7775332effdcc0cc63c567b64307237ac8f875"          # frozen: v0.12.0
-hooks = [{ id = "shellcheck" }]
+hooks = [{ id = "shellcheck", groups = ["lint", "ci"] }]
 
 [[repos]]
 repo = "https://github.com/scop/pre-commit-shfmt"
-rev = "f610ff2b04f2e83e576ee003a985cff981e338fe"             # frozen: v3.15.0-1
-hooks = [{ id = "shfmt", args = ["--write", "--simplify"] }]
+rev = "f610ff2b04f2e83e576ee003a985cff981e338fe" # frozen: v3.15.0-1
+hooks = [
+  { id = "shfmt", args = [
+    "--write",
+    "--simplify",
+  ], groups = [
+    "format",
+    "ci",
+  ] },
+]
 
 
 [[repos]]
@@ -65,6 +70,7 @@ pass_filenames = true
 require_serial = false
 stages = ["pre-commit"]
 types = ["nix"]
+groups = ["format", "ci"]
 language = "system"
 
 [[repos.hooks]]
@@ -76,6 +82,7 @@ require_serial = false
 stages = ["pre-commit"]
 types = ["nix"]
 language = "system"
+groups = ["lint", "ci"]
 always_run = true
 
 [[repos.hooks]]
@@ -87,6 +94,7 @@ require_serial = false
 stages = ["pre-commit"]
 types = ["nix"]
 language = "system"
+groups = ["lint", "ci"]
 always_run = true
 
 [[repos.hooks]]
@@ -98,6 +106,7 @@ require_serial = false
 stages = ["pre-commit"]
 types = ["nix"]
 language = "system"
+groups = ["lint", "ci"]
 always_run = true
 
 [[repos.hooks]]
@@ -108,6 +117,7 @@ pass_filenames = true
 require_serial = false
 stages = ["pre-commit"]
 types = ["toml"]
+groups = ["lint", "ci"]
 language = "system"
 
 [[repos.hooks]]
@@ -118,6 +128,7 @@ pass_filenames = true
 require_serial = false
 stages = ["pre-commit"]
 types = ["toml"]
+groups = ["format", "ci"]
 language = "system"
 
 [[repos.hooks]]
@@ -137,5 +148,5 @@ name = "lychee (link checker)"
 pass_filenames = true
 require_serial = false
 stages = ["pre-commit"]
+types = ["nix", "markdown", "html"]
 language = "system"
-exclude = "^\\.agents/skills/"
