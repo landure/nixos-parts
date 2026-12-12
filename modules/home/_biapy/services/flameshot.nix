@@ -39,11 +39,6 @@ in
           # disabledTrayIcon = true;
           showStartupLaunchMessage = mkDefault false;
 
-          # Stops warnings for using Grim
-          disabledGrimWarning = mkDefault true;
-          # For Wayland (Install Grim seperately)
-          useGrimAdapter = mkDefault true;
-
           # Default file extension for screenshots (.png by default)
           saveAsFileExtension = mkDefault ".png";
           # Desktop notifications
