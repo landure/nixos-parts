@@ -172,8 +172,8 @@ Gotchas:
   Run one Nix check with `mise run run-check <name>`
   or `nix build .#checks.x86_64-linux.<name> --no-link --no-update-lock-file`.
 - Full checks: `nix flake check`.
-- Tests are defined inline as `flake.tests` Nix expressions; see
-  `modules/nixos/default.nix` for an example.
+- Tests are defined inline as `flake.tests` Nix expressions;
+  see `modules/nixos/default.nix` for an example.
 - LSP for `.nix`: `nil` (configured in `opencode.jsonc`).
 - `nurl` — generate `fetchFromGitHub` / `fetchgit` / … calls with the right hash
   from a repo URL.
