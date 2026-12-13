@@ -28,18 +28,34 @@
 {
   config,
   lib,
-  pkgs,
   ...
 }:
 let
   inherit (lib.modules) mkDefault mkIf;
-  inherit (lib.options) mkEnableOption;
+  inherit (lib.options) mkEnableOption mkOption;
+  inherit (lib.strings) concatMapStringsSep;
+  inherit (lib.types) listOf str;
 
   cfg = config.biapy.wayland.windowManager.sway;
 in
 {
   options.biapy.wayland.windowManager.sway = {
-    enable = mkEnableOption "Hyprland";
+    enable = mkEnableOption "Sway";
+    laptop = {
+      enable = mkEnableOption "laptop lid bindswitches";
+      displays = mkOption {
+        type = listOf str;
+        default = [
+          "eDP-1"
+          "DP-1"
+        ];
+        example = [
+          "eDP-1"
+          "DP-1"
+        ];
+        description = "Laptop displays to disable/enable on lid close/open.";
+      };
+    };
   };
 
   config = mkIf cfg.enable {
@@ -49,13 +65,14 @@ in
       };
 
       services = {
+        dbus.enable = mkDefault true;
         mako.enable = mkDefault true;
         swayidle.enable = mkDefault true;
       };
 
       desktop.terminalEmulators.enable = mkDefault true;
 
-      xdg.portal.enable = mkDefault true;
+      xdg.portal.sway.enable = mkDefault true;
     };
 
     services.swayosd.enable = mkDefault true;
@@ -192,6 +209,22 @@ in
           };
         };
 
+        bindswitches =
+          if cfg.laptop.enable then
+            {
+              "lid:on" = {
+                reload = true;
+                locked = true;
+                action = concatMapStringsSep "; " (d: "output ${d} disable") cfg.laptop.displays;
+              };
+              "lid:off" = {
+                reload = true;
+                locked = true;
+                action = concatMapStringsSep "; " (d: "output ${d} enable") cfg.laptop.displays;
+              };
+            }
+          else
+            { };
       };
 
       # Allows to show a warning or error message with buttons
@@ -220,23 +253,8 @@ in
       };
       wrapperFeatures = {
         gtk = mkDefault true;
+        base = mkDefault true;
       };
-    };
-
-    xdg.portal = {
-      enable = mkDefault true;
-
-      config.sway = {
-        default = mkDefault "gtk";
-
-        "org.freedesktop.impl.portal.Screenshot" = mkDefault "wlr";
-        "org.freedesktop.impl.portal.ScreenCast" = mkDefault "wlr";
-        # "org.freedesktop.impl.portal.Access" = mkDefault "gtk";
-      };
-
-      extraPortals = with pkgs; [
-        xdg-desktop-portal-wlr
-      ];
     };
   };
 }
