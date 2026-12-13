@@ -65,7 +65,6 @@ in
       };
 
       services = {
-        dbus.enable = mkDefault true;
         mako.enable = mkDefault true;
         swayidle.enable = mkDefault true;
       };
