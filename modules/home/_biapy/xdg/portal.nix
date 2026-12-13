@@ -21,10 +21,17 @@
 
   ## 📝 Documentation
 
+  - [XDG desktop portal configuration @ XDG Desktop Portal](https://flatpak.github.io/xdg-desktop-portal/docs/portals.conf.html).
+  - [xdg-desktop-portal packages @ NixOS packages](https://search.nixos.org/packages?channel=26.11&query=xdg-desktop-portal-).
+
   ### 🏠 Home Manager
 
   - [xdg.portal @ Home Manager](https://nix-community.github.io/home-manager/options.xhtml#opt-xdg.portal.enable).
   - [xdg.portal @ NixOS reference](https://search.nixos.org/options?source=home_manager&query=xdg.portal.).
+
+  ## 🙇 Acknowledgements
+
+  - [XDG Desktop Portal @ Arch Linux Wiki](https://wiki.archlinux.org/title/XDG_Desktop_Portal)
 */
 {
   config,
@@ -36,10 +43,10 @@ let
   inherit (lib.options) mkEnableOption;
   inherit (lib.modules) mkIf mkDefault;
 
-  cfg = config.biapy.desktop.xdg.portal;
+  cfg = config.biapy.xdg.portal;
 in
 {
-  options.biapy.desktop.xdg.portal.enable = mkEnableOption "XDG desktop portal";
+  options.biapy.xdg.portal.enable = mkEnableOption "XDG desktop portal";
 
   config = mkIf cfg.enable {
     xdg.portal = {
@@ -76,7 +83,6 @@ in
       extraPortals = with pkgs; [
         xdg-desktop-portal-gnome
         xdg-desktop-portal-gtk
-        xdg-desktop-portal-wlr
       ];
     };
   };
