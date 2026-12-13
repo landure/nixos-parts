@@ -14,7 +14,7 @@
 }:
 let
   inherit (lib.attrsets) attrNames;
-  inherit (lib.lists) elem;
+  inherit (lib.lists) elem unique;
   inherit (lib.modules) mkDefault mkIf;
   inherit (lib.options) mkEnableOption mkOption;
   inherit (lib.types) listOf enum;
@@ -39,10 +39,11 @@ in
       description = ''
         What terminal emulators to enable.
       '';
+      apply = terminals: unique (terminals ++ [ cfg.default ]);
     };
 
     default = mkOption {
-      type = enum cfg.terminals;
+      type = enum terminalEmulators;
       default = "ghostty";
       description = ''
         Prefered terminal emulator
