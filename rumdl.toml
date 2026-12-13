@@ -26,3 +26,29 @@ style = "dash"
 [no-inline-html]
 allowed-elements = ["a"]
 disallowed-elements = ["gfm"]
+
+[emphasis-style]
+style = "asterisk"
+
+[strong-style]
+style = "asterisk"
+
+[fenced-code-language]
+unknown-language-action = "error"
+
+[heading-style]
+style = "atx"
+
+[hr-style]
+style = "---"
+
+[reference-links-images]
+shortcut-syntax = true # Enable checking of shortcut references
+
+[link-image-style]
+collapsed = false
+shortcut = false
+url-inline = false
+
+[no-duplicate-heading]
+siblings-only = false
