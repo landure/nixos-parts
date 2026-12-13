@@ -30,7 +30,7 @@ in
   options.biapy.services.flameshot.enable = mkEnableOption "Flameshot service";
 
   config = mkIf cfg.enable {
-    biapy.desktop.xdg.portal.enable = mkDefault true;
+    biapy.xdg.portal.enable = mkDefault true;
 
     services.flameshot = {
       enable = mkDefault true;
