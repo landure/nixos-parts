@@ -29,6 +29,7 @@ in
       mcp = {
         codegraph.enable = mkDefault true;
         context7.enable = mkDefault true;
+        gitlab.enable = mkDefault true;
       };
 
       programs.rtk.enable = mkDefault false;
