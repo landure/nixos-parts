@@ -73,7 +73,7 @@ in
         ];
 
         # Whether to use 3D hardware acceleration to render the console.
-        hwRender = mkDefault config.hardware.facter.detected.graphics.enable;
+        config.hwaccel = mkDefault config.hardware.facter.detected.graphics.enable;
       };
     };
 
