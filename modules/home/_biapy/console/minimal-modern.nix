@@ -19,13 +19,22 @@ in
       sd
     ];
 
-    biapy.programs = {
-      bash.enable = mkDefault true;
-      bat.enable = mkDefault true;
-      fzf.enable = mkDefault true;
-      ripgrep.enable = mkDefault true;
-      starship.enable = mkDefault true;
-      zellij.enable = mkDefault true;
+    biapy = {
+      console.text-editors = {
+        enable = mkDefault true;
+        editors = [ "helix" ];
+        default = mkDefault "helix";
+      };
+
+      programs = {
+        bash.enable = mkDefault true;
+        bat.enable = mkDefault true;
+        fzf.enable = mkDefault true;
+        skim.enable = mkDefault true;
+        ripgrep.enable = mkDefault true;
+        starship.enable = mkDefault true;
+        zellij.enable = mkDefault true;
+      };
     };
 
     programs = {
