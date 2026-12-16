@@ -19,6 +19,7 @@
   ## 🙇 Acknowledgements
 
   - [Temporarily disable ssh public key authentication from client @ serfverfault](https://serverfault.com/questions/493213/temporarily-disable-ssh-public-key-authentication-from-client).
+  - [I Already Had OpenSSH @ IT Notes](https://it-notes.dragas.net/2026/12/14/i-already-had-openssh/).
 */
 {
   config,
