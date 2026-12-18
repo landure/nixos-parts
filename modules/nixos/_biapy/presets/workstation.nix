@@ -23,6 +23,7 @@ in
         displayManager.enable = mkDefault true;
         flatpak.enable = mkDefault true;
         udisks2.enable = mkDefault true;
+        xserver.enable = mkDefault true;
       };
     };
   };
