@@ -1,33 +1,48 @@
 /**
   # biapy-parts NixOS modules
 */
-localFlake:
-{ lib, ... }:
+{
+  config,
+  inputs,
+  lib,
+  ...
+}:
 let
   inherit (lib.modules) mkDefault;
+  inherit (lib.lists) optionals;
 in
 {
-  nixpkgs.overlays = [ localFlake.overlays.default ];
+  config = {
+    nixpkgs.overlays = [
+      inputs.biapy-parts.overlays.biapy-parts-home
+    ];
 
-  # Don't import OS-level stylix in user-level Home Manager.
-  # It conflicts with OS-level overlays.
-  stylix.homeManagerIntegration.autoImport = false;
+    # Don't import OS-level stylix in user-level Home Manager.
+    # It conflicts with OS-level overlays.
+    # stylix.homeManagerIntegration.autoImport = mkDefault false;
 
-  biapy.presets.system.enable = true;
+    biapy.presets.system.enable = mkDefault true;
 
-  home-manager = {
-    useGlobalPkgs = mkDefault true;
-    useUserPackages = mkDefault true;
+    home-manager = {
+      useGlobalPkgs = mkDefault true;
+      useUserPackages = mkDefault true;
 
-    sharedModules = [ localFlake.homeModules.default ];
+      sharedModules = [
+        inputs.biapy-parts.homeModules.default
+      ]
+      # Prevent loading stylix overlays in user-level Home Manager
+      ++ optionals (config.home-manager.useGlobalPkgs or false) [
+        { stylix.overlays.enable = false; }
+      ];
+    };
+
+    # This will automatically import SSH keys as age keys
+    sops.age.sshKeyPaths = mkDefault [
+      "/etc/ssh/ssh_host_ed25519_key"
+      # path for nixos-anywhere --extra-files option.
+      "/mnt/etc/ssh/ssh_host_ed25519_key"
+    ];
+
+    users.mutableUsers = mkDefault false;
   };
-
-  # This will automatically import SSH keys as age keys
-  sops.age.sshKeyPaths = mkDefault [
-    "/etc/ssh/ssh_host_ed25519_key"
-    # path for nixos-anywhere --extra-files option.
-    "/mnt/etc/ssh/ssh_host_ed25519_key"
-  ];
-
-  users.mutableUsers = mkDefault false;
 }
