@@ -29,8 +29,12 @@ let
     (
       flake': final: prev:
       withSystem prev.stdenv.hostPlatform.system (
-        { system, ... }:
+        { config, system, ... }:
         {
+          unstable = import flake'.inputs.nixpkgs-unstable {
+            inherit system;
+            nixpkgs.config = config.nixpkgs.config;
+          };
           biapy-parts = flake'.packages.${system};
         }
       )
