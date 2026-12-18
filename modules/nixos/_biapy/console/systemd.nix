@@ -22,7 +22,7 @@
   ...
 }:
 let
-  inherit (lib.modules) mkDefault mkIf;
+  inherit (lib.modules) mkIf;
   inherit (lib.options) mkEnableOption;
 
   cfg = config.biapy.console.systemd;
@@ -31,14 +31,11 @@ in
   options.biapy.console.systemd.enable = mkEnableOption "systemd tools";
 
   config = mkIf cfg.enable {
-    home.packages = with pkgs; [
+    environment.defaultPackages = with pkgs; [
       isd
       lazyjournal
       systeroid
 
-      biapy-parts.autoruns-for-linux
     ];
-
-    biapy.shellAliases.systemd-inhibit.enable = mkDefault true;
   };
 }
