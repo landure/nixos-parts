@@ -35,10 +35,14 @@ in
   options.biapy.programs.bat.enable = mkEnableOption "bat";
 
   config = mkIf cfg.enable {
-    environment.shellAliases = {
-      cat = mkDefault "bat --plain --paging=never";
-      bap = mkDefault "bat --plain";
-      less = mkDefault "bat --plain";
+    environment = {
+      defaultPackages = [ pkgs.biapy-parts.batline ];
+
+      shellAliases = {
+        cat = mkDefault "bat --plain --paging=never";
+        bap = mkDefault "bat --plain";
+        less = mkDefault "bat --plain";
+      };
     };
 
     programs.bat = {
@@ -48,7 +52,6 @@ in
         batman
         batgrep
         batwatch
-        pkgs.biapy-parts.batline
       ];
     };
   };
