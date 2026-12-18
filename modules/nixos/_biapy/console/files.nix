@@ -62,7 +62,7 @@
 
   ## 📝 Documentation
 
-  ### 🏠 Home Manager
+  ### ❄️ NixOS
 
   - [programs.yazi @ NixOS reference](https://search.nixos.org/options?query=programs.yazi.).
   - [programs.zoxide @ NixOS reference](https://search.nixos.org/options?squery=programs.zoxide.).
