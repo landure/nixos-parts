@@ -23,15 +23,11 @@ let
   inherit (lib.options) mkEnableOption;
   inherit (lib.modules) mkIf mkDefault;
 
-  cfg = config.biapy.nixos-unified.nixos.presets.console;
+  cfg = config.biapy.presets.console;
 
 in
 {
-  options = {
-    biapy.nixos-unified.nixos.presets.console = {
-      enable = mkEnableOption "console presets";
-    };
-  };
+  options.biapy.presets.console.enable = mkEnableOption "console presets";
 
   config = mkIf cfg.enable {
     i18n.extraLocales = [ "fr_FR.UTF-8/UTF-8" ];
