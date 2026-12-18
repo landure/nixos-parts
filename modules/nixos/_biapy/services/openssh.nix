@@ -108,6 +108,8 @@ in
     # Allow SSH Agent authentication.
     security.pam.sshAgentAuth.enable = mkDefault true;
 
+    networking.firewall.allowedTCPPorts = config.services.openssh.ports;
+
     services = {
       # userborn.enable = true;
       openssh = {
@@ -126,6 +128,10 @@ in
           {
             path = "/etc/ssh/ssh_host_ed25519_key";
             type = "ed25519";
+          }
+          {
+            path = "/etc/ssh/ssh_host_mldsa44_ed25519_key";
+            type = "mldsa44-ed25519";
           }
         ];
       };
