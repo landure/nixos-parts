@@ -121,7 +121,7 @@ in
 
     family = mkOption {
       type = enum (builtins.attrNames fonts);
-      default = "noto";
+      default = "Noto";
       description = "Font family to usee.";
     };
 
