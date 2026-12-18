@@ -12,7 +12,7 @@
 
   ## 📝 Documentation
 
-  ### 🏠 Home Manager
+  ### ❄️ NixOS
 
   - [programs.starship @ NixOS reference](https://search.nixos.org/options?query=programs.starship.).
 

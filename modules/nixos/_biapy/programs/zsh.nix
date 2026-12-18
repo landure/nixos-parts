@@ -26,7 +26,7 @@
 
   ## 📝 Documentation
 
-  ### 🏠 Home Manager
+  ### ❄️ NixOS
 
   - [programs.zsh @ NixOS reference](https://search.nixos.org/options?query=programs.zsh).
 

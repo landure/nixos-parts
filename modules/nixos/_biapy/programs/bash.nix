@@ -7,7 +7,7 @@
 
   ## 📝 Documentation
 
-  ### 🏠 Home Manager
+  ### ❄️ NixOS
 
   - [programs.bash @ NixOS reference](https://search.nixos.org/options?query=programs.bash).
 
