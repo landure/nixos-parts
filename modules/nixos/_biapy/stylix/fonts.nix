@@ -11,6 +11,8 @@
 
   - [Stylix homepage](https://nix-community.github.io/stylix/)
     ([Stylix @ GitHub](https://github.com/nix-community/stylix)).
+  - [OpenMoji homepage](https://openmoji.org/)
+    ([OpenMoji @ GitHub](https://github.com/hfg-gmuend/openmoji)).
 
   ## 📝 Documentation
 
@@ -31,13 +33,109 @@
 }:
 let
   inherit (lib.modules) mkDefault mkIf;
-  inherit (lib.options) mkEnableOption;
+  inherit (lib.options) mkEnableOption mkOption;
+  inherit (lib.types) enum;
 
   cfg = config.biapy.stylix.fonts;
+
+  fonts = {
+    DejaVu = {
+      serif = {
+        name = "DejaVu Serif";
+        package = pkgs.dejavu_fonts;
+      };
+      sansSerif = {
+        name = "DejaVu Sans";
+        package = pkgs.dejavu_fonts;
+      };
+    };
+    Liberation = {
+      serif = {
+        name = "Liberation Serif";
+        package = pkgs.liberation_ttf;
+      };
+      sansSerif = {
+        name = "Liberation Sans";
+        package = pkgs.liberation_ttf;
+      };
+    };
+    Noto = {
+      serif = {
+        name = "Noto Serif";
+        package = pkgs.noto-fonts;
+      };
+      sansSerif = {
+        name = "Noto Sans";
+        package = pkgs.noto-fonts;
+      };
+    };
+    Roboto = {
+      serif = {
+        name = "Roboto Serif";
+        package = pkgs.roboto;
+      };
+      sansSerif = {
+        name = "Roboto";
+        package = pkgs.roboto-serif;
+      };
+    };
+  };
+
+  monospaceFonts = {
+    DejaVu.monospace = {
+      name = "DejaVuSansM Nerd Font";
+      package = pkgs.nerd-fonts.dejavu-sans-mono;
+    };
+    Liberation.monospace = {
+      name = "LiterationMono Nerd Font";
+      package = pkgs.nerd-fonts.liberation;
+    };
+    Noto.monospace = {
+      name = "NotoSans NF";
+      package = pkgs.nerd-fonts.noto;
+    };
+    Roboto.monospace = {
+      name = "RobotoMono Nerd Font";
+      package = pkgs.nerd-fonts.roboto-mono;
+    };
+  };
+
+  emojiFonts = {
+    noto = {
+      name = "Noto Color Emoji";
+      package = pkgs.noto-fonts-color-emoji;
+    };
+    openmoji = {
+      package = pkgs.openmoji-color;
+      name = "OpenMoji Color";
+    };
+    twemoji = {
+      package = pkgs.twemoji-color-font;
+      name = "Twitter Color Emoji SVGinOT";
+    };
+  };
 in
 {
   options.biapy.stylix.fonts = {
     enable = mkEnableOption "stylix fonts";
+
+    family = mkOption {
+      type = enum (builtins.attrNames fonts);
+      default = "noto";
+      description = "Font family to usee.";
+    };
+
+    monospace = mkOption {
+      type = enum (builtins.attrNames monospaceFonts);
+      default = cfg.family;
+      description = "Monospace NerdFont family to use.";
+    };
+
+    emoji = mkOption {
+      type = enum (builtins.attrNames emojiFonts);
+      default = "noto";
+      description = "Emoji font to use with stylix.";
+    };
   };
 
   config = mkIf cfg.enable {
@@ -45,25 +143,12 @@ in
       enable = mkDefault true;
 
       fonts = {
-        serif = mkDefault {
-          package = pkgs.dejavu_fonts;
-          name = "DejaVu Serif";
-        };
+        serif = mkDefault fonts.${cfg.family}.serif;
+        sansSerif = mkDefault fonts.${cfg.family}.sansSerif;
 
-        sansSerif = mkDefault {
-          package = pkgs.atkinson-hyperlegible-next;
-          name = "Atkinson Hyperlegible Next";
-        };
+        monospace = mkDefault monospaceFonts.${cfg.monospace}.monospace;
 
-        monospace = mkDefault {
-          package = pkgs.nerd-fonts.fira-mono;
-          name = "FiraMono Nerd Font";
-        };
-
-        emoji = mkDefault {
-          package = pkgs.noto-fonts-color-emoji;
-          name = "Noto Color Emoji";
-        };
+        emoji = mkDefault emojiFonts.${cfg.emoji};
       };
     };
   };
