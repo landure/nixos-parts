@@ -29,7 +29,6 @@
   ...
 }:
 let
-  inherit (lib.meta) getExe;
   inherit (lib.modules) mkIf mkDefault;
   inherit (lib.options) mkEnableOption;
 
@@ -50,20 +49,9 @@ in
     biapy.programs.bat.enable = mkDefault true;
 
     programs.fzf = {
-      enable = mkDefault true;
       # Shell history and completion using fzf in OS.
       keybindings = mkDefault true;
       fuzzyCompletion = mkDefault true;
-
-      defaultCommand = "${getExe pkgs.fd} --type 'f' --hidden --follow --exclude '.git'";
-      defaultOptions = [
-        "--height=40%"
-        "--layout=reverse"
-        "--border"
-        "--info=inline"
-        "--preview='${getExe config.programs.bat.package} --style=numbers --color=always --line-range :500 {}'"
-        "--preview-window=right:60%:wrap"
-      ];
     };
   };
 }
