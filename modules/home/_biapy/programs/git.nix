@@ -132,8 +132,16 @@ in
           };
 
           url = {
-            "git@github.com:".insteadOf = mkDefault "https://github.com/";
-            "git@gitlab.com:".insteadOf = mkDefault "https://gitlab.com/";
+            "git@github.com:".insteadOf = mkDefault [
+              "https://github.com/"
+              "gh:"
+              "github:"
+            ];
+            "git@gitlab.com:".insteadOf = mkDefault [
+              "https://gitlab.com/"
+              "gl:"
+              "gitlab:"
+            ];
           };
 
           # Set main as the initial default branch name for new repositories
