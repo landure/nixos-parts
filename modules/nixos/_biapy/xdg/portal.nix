@@ -85,7 +85,7 @@ in
         };
       };
 
-      # Enable XDG Portal wayland-root integration
+      # Enable XDG Portal wayland-root integration
       wlr.enable = mkDefault true;
 
       # extraPortals = with pkgs; [
