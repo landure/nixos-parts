@@ -41,7 +41,7 @@ in
   };
 
   config = mkIf (cfg != null) {
-    home.keyboard = with keyboards [ cfg ]; {
+    home.keyboard = with keyboards.${cfg}; {
       layout = mkDefault layout;
       variant = mkDefault variant;
     };
