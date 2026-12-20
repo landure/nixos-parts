@@ -19,7 +19,7 @@ let
   inherit (lib.options) mkEnableOption mkOption;
   inherit (lib.types) listOf enum;
 
-  cfg = config.biapy.nixos-unified.home-manager.desktop.ai;
+  cfg = config.biapy.desktop.ai;
 
   tools = with pkgs; {
     "jan" = jan;
