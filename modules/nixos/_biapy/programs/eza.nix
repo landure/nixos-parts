@@ -103,16 +103,18 @@ in
           );
         in
         {
-          eza = if args == "" then "eza" else "eza ${args}";
-          ls = mkDefault "eza";
-          ll = mkDefault "eza -l";
+          eza = mkDefault (if args == "" then "eza" else "eza ${args}");
+          ls = "eza";
+          # Set by environment.shell.enable
+          # l = "eza -alh";
+          # ll = "eza -l";
           la = mkDefault "eza -a";
           lt = mkDefault "eza --tree";
           lla = mkDefault "eza -la";
-          ltd = mkDefault "ls --tree --only-dirs --level=2 --ignore-glob='cache|log|logs|node_modules|vendor'";
-          lt3d = mkDefault "ls --tree --only-dirs --level=3 --ignore-glob='cache|log|logs|node_modules|vendor'";
-          lt4d = mkDefault "ls --tree --only-dirs --level=4 --ignore-glob='cache|log|logs|node_modules|vendor'";
-          lt5d = mkDefault "ls --tree --only-dirs --level=5 --ignore-glob='cache|log|logs|node_modules|vendor'";
+          ltd = mkDefault "eza --tree --only-dirs --level=2 --ignore-glob='cache|log|logs|node_modules|vendor'";
+          lt3d = mkDefault "eza --tree --only-dirs --level=3 --ignore-glob='cache|log|logs|node_modules|vendor'";
+          lt4d = mkDefault "eza --tree --only-dirs --level=4 --ignore-glob='cache|log|logs|node_modules|vendor'";
+          lt5d = mkDefault "eza --tree --only-dirs --level=5 --ignore-glob='cache|log|logs|node_modules|vendor'";
         };
     };
   };
