@@ -5,19 +5,17 @@
 let
   inherit (lib.options) mkEnableOption;
   inherit (lib.modules) mkIf;
-  inherit (config.hardware.facter.report.smbios.system) manufacturer product;
+  inherit (config.hardware.facter) report;
 
   cfg = config.biapy.hardware.asus-eeepc-x101h;
 
-  isX101H = manufacturer == "ASUSTeK Computer INC." && product == "X101H";
+  system = (report.smbios or { }).system or { };
+  isX101H =
+    (system.manufacturer or null) == "ASUSTeK Computer INC." && (system.product or null) == "X101H";
 in
 {
-  options = {
-    biapy.hardware.asus-eeepc-x101h = {
-      enable = mkEnableOption "ASUS eeePC X101H support" // {
-        default = isX101H;
-      };
-    };
+  options.biapy.hardware.asus-eeepc-x101h.enable = mkEnableOption "ASUS eeePC X101H support" // {
+    default = isX101H;
   };
 
   config = mkIf cfg.enable {
