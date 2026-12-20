@@ -32,7 +32,7 @@ let
   };
 in
 {
-  options.biapy.keymap = mkOption {
+  options.biapy.ux.keymap = mkOption {
     type = nullOr (enum (attrNames keyboards));
     default = null;
     description = ''
