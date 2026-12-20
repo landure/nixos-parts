@@ -43,9 +43,7 @@ let
 
 in
 {
-  options = {
-    biapy.services.displayManager.tuigreet.enable = mkEnableOption "tuigreet greeter";
-  };
+  options.biapy.services.displayManager.tuigreet.enable = mkEnableOption "tuigreet greeter";
 
   config = mkIf cfg.enable {
     # Add tuigreet to the system

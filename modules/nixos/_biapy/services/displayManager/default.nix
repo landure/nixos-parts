@@ -49,26 +49,24 @@ let
   cfg = config.biapy.services.displayManager;
 in
 {
-  options = {
-    biapy.services.displayManager = {
-      enable = mkEnableOption "display manager";
+  options.biapy.services.displayManager = {
+    enable = mkEnableOption "display manager";
 
-      type = mkOption {
-        type = enum [
-          "cosmic-greeter"
-          "gdm"
-          "lemurs"
-          "lightdm"
-          "ly"
-          "regreet"
-          "sddm"
-          "tuigreet"
-        ];
-        default = "lemurs";
-        description = ''
-          What display manager to use.
-        '';
-      };
+    type = mkOption {
+      type = enum [
+        "cosmic-greeter"
+        "gdm"
+        "lemurs"
+        "lightdm"
+        "ly"
+        "regreet"
+        "sddm"
+        "tuigreet"
+      ];
+      default = "lemurs";
+      description = ''
+        What display manager to use.
+      '';
     };
   };
 

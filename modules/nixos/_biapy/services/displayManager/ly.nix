@@ -36,9 +36,7 @@ let
   brightnessctlCommand = getExe brightnessctl;
 in
 {
-  options = {
-    biapy.services.displayManager.ly.enable = mkEnableOption "ly greeter";
-  };
+  options.biapy.services.displayManager.ly.enable = mkEnableOption "ly greeter";
 
   config = mkIf cfg.enable {
     services.displayManager.ly = {

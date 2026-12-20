@@ -28,7 +28,6 @@ let
   inherit (lib.meta) getExe;
   inherit (lib.modules)
     mkBefore
-    mkDefault
     mkIf
     ;
   inherit (pkgs) writeShellScriptBin;
@@ -47,12 +46,10 @@ let
   '';
 in
 {
-  options = {
-    biapy.services.displayManager.regreet.enable = mkEnableOption "regreet greeter";
-  };
+  options.biapy.services.displayManager.regreet.enable = mkEnableOption "regreet greeter";
 
   config = mkIf cfg.enable {
-    programs.regreet.enable = mkDefault true;
+    programs.regreet.enable = true;
 
     services.greetd.settings.default_session.command =
       mkBefore "${pkgs.dbus}/bin/dbus-run-session ${getExe xkb-cage} ${lib.escapeShellArgs config.programs.regreet.cageArgs} -- ${getExe config.programs.regreet.package}";
