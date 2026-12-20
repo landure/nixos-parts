@@ -29,9 +29,6 @@ in
 
       sharedModules = [
         inputs.biapy-parts.homeModules.default
-        # Turn-off stylix import by biap-parts' default home module.
-        # prevent stylix config conflicts.
-        { disabledModules = [ inputs.stylix.homeModules.stylix ]; }
       ]
       # Prevent loading stylix overlays in user-level Home Manager
       ++ optionals (config.home-manager.useGlobalPkgs or false) [

@@ -39,7 +39,9 @@ let
       flake'.inputs.sops-nix.homeManagerModules.sops
       flake'.inputs.nix-index-database.homeModules.default
       flake'.inputs.lan-mouse.homeManagerModules.default
-      flake'.inputs.stylix.homeModules.stylix
+      # Turn-off stylix import by biapy-parts' default home module.
+      # prevent stylix config conflicts.
+      # flake'.inputs.stylix.homeModules.stylix
       flake'.inputs.spicetify-nix.homeManagerModules.spicetify
       flake'.inputs.sofka.homeManagerModules.default
       (flake'.inputs.import-tree ./_biapy)
