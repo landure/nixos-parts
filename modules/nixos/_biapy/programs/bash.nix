@@ -33,7 +33,7 @@ in
     programs = {
       bash = {
         enable = mkDefault true;
-        enableCompletion = mkDefault true;
+        completion.enable = mkDefault true;
         vteIntegration = mkDefault config.services.xserver.enable;
 
         shellAliases.tmp = mkDefault ''cd "$(mktemp -d)"'';
