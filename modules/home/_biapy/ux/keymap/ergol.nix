@@ -21,10 +21,13 @@ in
 {
   config =
     mkIf
-      (elem config.home.keyboard.variant [
-        "ergol"
-        "ergol_iso"
-      ])
+      (
+        config.home.keyboard != null
+        && elem config.home.keyboard.variant [
+          "ergol"
+          "ergol_iso"
+        ]
+      )
       {
 
         home = {
