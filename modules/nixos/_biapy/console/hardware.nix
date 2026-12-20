@@ -34,6 +34,8 @@ in
       facter
       lshw
       nixos-facter
+
+      pkgs.biapy-parts.modparams
     ];
   };
 }
