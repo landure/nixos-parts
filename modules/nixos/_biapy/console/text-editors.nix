@@ -57,14 +57,16 @@ in
 
   config = mkIf cfg.enable {
     biapy.programs = {
-      emacs.enable = mkDefault (elem "emacs" cfg.editors);
-      helix.enable = mkDefault (elem "helix" cfg.editors);
-      micro.enable = mkDefault (elem "micro" cfg.editors);
-      nano.enable = mkDefault (elem "nano" cfg.editors);
-      ne.enable = mkDefault (elem "ne" cfg.editors);
+      emacs.enable = mkDefault elem "emacs" cfg.editors;
+      helix.enable = mkDefault elem "helix" cfg.editors;
+      micro.enable = mkDefault elem "micro" cfg.editors;
+      nano.enable = elem "nano" cfg.editors;
+      ne.enable = mkDefault elem "ne" cfg.editors;
 
-      neovim.enable = mkDefault (elem "neovim" cfg.editors);
-      vim.enable = mkDefault (elem "vim" cfg.editors);
+      neovim.enable = mkDefault elem "neovim" cfg.editors;
+      vim.enable = mkDefault elem "vim" cfg.editors;
     };
+
+    programs.nano.defaultEditor = cfg.default == "nano";
   };
 }
