@@ -17,7 +17,6 @@ in
 
       desktop = {
         common.enable = mkDefault true;
-        dev.enable = mkDefault true;
         media.enable = mkDefault true;
         network.enable = mkDefault true;
         web.enable = mkDefault true;
