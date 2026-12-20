@@ -14,6 +14,7 @@ in
         cheatsheets.enable = mkDefault true;
         files.enable = mkDefault true;
         graphics.enable = mkDefault true;
+        hardware.enable = mkDefault true;
         logs.enable = mkDefault true;
         media.enable = mkDefault true;
         monitoring.enable = mkDefault true;
