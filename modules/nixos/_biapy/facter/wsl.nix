@@ -25,5 +25,8 @@ in
       enable = mkDefault true;
       defaultUser = mkDefault (config.biapy.defaultUser or "nixos");
     };
+
+    # Ensure oomd is on.
+    systemd.oomd.enable = true;
   };
 }
