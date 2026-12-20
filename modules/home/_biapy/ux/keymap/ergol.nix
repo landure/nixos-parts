@@ -13,6 +13,7 @@
 */
 { config, lib, ... }:
 let
+  inherit (lib.attrsets) mergeAttrsList;
   inherit (lib.modules) mkIf mkDefault;
   inherit (lib.lists) elem;
 
@@ -79,32 +80,31 @@ in
           up = mkDefault "t"; # Home row direction key for moving up.
           right = mkDefault "i"; # Home row direction key for moving right.
 
-          keybindings = mkDefault lib.attrsets.mergeAttrsList [
-            (lib.attrsets.mergeAttrsList (
-              map
-                (
-                  num:
-                  let
-                    ws = toString num;
-                  in
-                  {
-                    "${swayConfig.modifier}+${ws}" = "workspace ${ws}";
-                    "${swayConfig.modifier}+Shift+${ws}" = "move container to workspace ${ws}";
-                  }
-                )
-                [
-                  1
-                  2
-                  3
-                  4
-                  5
-                  6
-                  7
-                  8
-                  9
-                  0
-                ]
-            ))
+          keybindings = mkDefault (mergeAttrsList [
+            (map
+              (
+                num:
+                let
+                  ws = toString num;
+                in
+                {
+                  "${swayConfig.modifier}+${ws}" = "workspace ${ws}";
+                  "${swayConfig.modifier}+Shift+${ws}" = "move container to workspace ${ws}";
+                }
+              )
+              [
+                1
+                2
+                3
+                4
+                5
+                6
+                7
+                8
+                9
+                0
+              ]
+            )
 
             (lib.attrsets.concatMapAttrs
               (direction: key: {
@@ -158,7 +158,7 @@ in
 
               "${swayConfig.modifier}+p" = "mode resize";
             }
-          ];
+          ]);
         };
       };
 }
