@@ -37,7 +37,7 @@ in
     };
 
     # This will automatically import SSH keys as age keys
-    sops.age.sshKeyPaths = mkDefault [
+    sops.age.sshKeyPaths = [
       "/etc/ssh/ssh_host_ed25519_key"
       # path for nixos-anywhere --extra-files option.
       "/mnt/etc/ssh/ssh_host_ed25519_key"

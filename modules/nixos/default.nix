@@ -36,13 +36,6 @@ let
     self = { inherit (self) nixosModules overlays; };
   };
 
-  biapyUsersNixOSModule = flake': _: {
-    imports = [
-      flake'.inputs.sops-nix.nixosModules.sops
-      (flake'.inputs.import-tree ./_biapy_users)
-    ];
-  };
-
   biapyNixOSModule = flake': _: {
     # nixpkgs.overlays = [
     #   flake'.self.overlays.default
@@ -64,7 +57,6 @@ in
     modules.nixos = {
       default = config.flake.modules.nixos.biapy;
       biapy = biapyNixOSModule flake';
-      biapyUsers = biapyUsersNixOSModule flake';
     };
 
     nixosModules = config.flake.modules.nixos;

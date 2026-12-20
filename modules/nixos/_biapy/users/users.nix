@@ -47,8 +47,10 @@ let
       "json"
     else if hasSuffix ".ini" secretsFile then
       "ini"
+    else if ((hasSuffix ".yaml" secretsFile) || (hasSuffix ".yml" secretsFile)) then
+      "yaml"
     else
-      "yaml";
+      "raw";
 
   gecosIdentityOptions =
     { config, ... }:
@@ -110,6 +112,7 @@ let
           type = nullOr path;
           description = "Path of user secrets SOPS file";
           default = null;
+          defaultText = "<flake>/secrets/users/<username>.yaml";
           apply =
             value:
             if value == null then
@@ -127,8 +130,7 @@ let
             "ini"
           ];
           default = getUserSecretsFormat name;
-          description = "Path of user configuration is stored";
-          defaultText = "<flake>/secrets/users/<username>.yaml";
+          description = "format of the user's secrets SOPS file";
         };
       };
     };
