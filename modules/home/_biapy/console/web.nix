@@ -3,41 +3,57 @@
 
   ## 🛠️ Tech Stack
 
-  - [aerc @ sourcehut](https://sr.ht/~rjarry/aerc/)
-    is an email client for your terminal.
-  - [Chawan homepage](https://chawan.net/).
-    ([Chawan @ sourcehut](https://sr.ht/~bptato/chawan/))
-    is a TUI web browser.
   - [ddgr @ GitHub(https://github.com/jarun/ddgr)
     is 🦆 DuckDuckGo from the terminal.
   - [gomuks @ GitHub](https://github.com/gomuks/gomuks)
     is a Matrix client written in Go.
-  - [irssi homepage](https://irssi.org/)
-    is a modular text mode chat client. It comes with IRC support built in.
-  - [meli homepage](https://meli-email.org/)
-    ([meli @ GitHub](https://github.com/meli/meli))
-    is a terminal mail client.
   - [monolith @ GitHub](https://github.com/Y2Z/monolith)
     is a GUI/CLI tool and library for saving complete web pages
     as a single HTML file.
-  - [nom @ GitHub](https://github.com/guyfedwards/nom)
-    is a RSS reader for the terminal.
-    Installed as `nomrss` to avoid clashing with `nix-output-monitor`.
   - [readability-cli @ GitLab](https://gitlab.com/gardenappl/readability-cli)
     takes any HTML page and strips out unnecessary bloat
     by using Mozilla's Readability library.
-  - [russ @ GitHub](https://github.com/ckampfe/russ)
-    is a TUI RSS reader with vim-like controls and a local-first,
-    offline-first focus.
-  - [tiny @ GitHub](https://github.com/osa1/tiny)
-    is an IRC client written in Rust.
+  - [wiki-tui homepage](https://wiki-tui.net/latest/).
+
+  ### Web browsers
+
+  - [Chawan homepage](https://chawan.net/)
+    ([Chawan @ sourcehut](https://sr.ht/~bptato/chawan/))
+    is a TUI web browser.
   - [terminal-browser homepage](https://terminal-browser.com/)
     ([terminal-browser @ GitHub](https://github.com/zenbu-labs/terminal-browser))
     is a real browser that runs inside your terminal.
     It's Chromium rendered with the Kitty graphics protocol.
+
+  ### email clients
+
+  - [aerc @ sourcehut](https://sr.ht/~rjarry/aerc/)
+    is an email client for your terminal.
+  - [meli homepage](https://meli-email.org/)
+    ([meli @ GitHub](https://github.com/meli/meli))
+    is a terminal mail client.
+
+  ### IRC clients
+
+  - [irssi homepage](https://irssi.org/)
+    is a modular text mode chat client. It comes with IRC support built in.
+  - [senpai @ sourcehut](https://git.sr.ht/~delthas/senpai/).
+  - [tiny @ GitHub](https://github.com/osa1/tiny)
+    is an IRC client written in Rust.
+  - [zuse @ GitHub](https://github.com/babycommando/zuse).
+
+  ### RSS feed readers
+
+  - [eilmeldung @ GitHub](https://github.com/christo-auer/eilmeldung)
+    is a hand-made terminal RSS reader supporting many RSS providers, written in rust with love.
+  - [nom @ GitHub](https://github.com/guyfedwards/nom)
+    is a RSS reader for the terminal.
+    Installed as `nomrss` to avoid clashing with `nix-output-monitor`.
+  - [russ @ GitHub](https://github.com/ckampfe/russ)
+    is a TUI RSS reader with vim-like controls and a local-first,
+    offline-first focus.
   - [tuifeed @ GitHub](https://github.com/veeso/tuifeed)
     is a terminal feed reader with a fancy ui.
-  - [wiki-tui homepage](https://wiki-tui.net/latest/).
 
   ## 📝 Documentation
 
@@ -71,12 +87,19 @@ in
   config = mkIf cfg.enable {
     home.packages = with pkgs; [
       curl
+      wget
+
       # gomuks # Matrix client (requires insecure olm library)
       monolith # Archiving a web page in a single HTML file
-      # readability-cli
-      russ # RSS feed reader
-      tuifeed # RSS feed reader
-      wget
+      readability-cli
+
+      # RSS feed readers
+      russ
+      tuifeed
+
+      # IRC clients
+      zuse
+
       wiki-tui # TUI for browsing Wikipedia
 
       biapy-parts-inputs.llm-agents.terminal-browser
@@ -88,11 +111,26 @@ in
     };
 
     programs = {
+      # aerc is an email client for your terminal.
       aerc.enable = mkDefault true;
+      # Chawan is a TUI web browser.
       chawan.enable = mkDefault true;
-      irssi.enable = mkDefault true;
+      # meli is an TUI email client.
       meli.enable = mkDefault true;
+
+      eilmeldung.enable = mkDefault true;
+
+      # IRC clients
+      irssi.enable = mkDefault true;
       tiny.enable = mkDefault true;
+
+      senpai = {
+        enable = mkDefault true;
+        config = {
+          address = mkDefault "libera.chat:6697";
+          nickname = mkDefault "biapy";
+        };
+      };
     };
   };
 }
