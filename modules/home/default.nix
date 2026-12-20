@@ -31,7 +31,10 @@ let
     self = { inherit (self) homeModules overlays; };
   };
 
-  biapyHomeModule = flake': _: {
+  # Turn-off stylix import by biapy-parts' default home module.
+  # prevent stylix config conflicts.
+  # This module is added to shared HomeManager module by this flake nixos Module
+  _biapyHomeModuleWithoutStylix = flake': _: {
     # nixpkgs.overlays = [
     #   flake'.self.overlays.default
     # ];
@@ -39,12 +42,17 @@ let
       flake'.inputs.sops-nix.homeManagerModules.sops
       flake'.inputs.nix-index-database.homeModules.default
       flake'.inputs.lan-mouse.homeManagerModules.default
-      # Turn-off stylix import by biapy-parts' default home module.
-      # prevent stylix config conflicts.
-      # flake'.inputs.stylix.homeModules.stylix
       flake'.inputs.spicetify-nix.homeManagerModules.spicetify
       flake'.inputs.sofka.homeManagerModules.default
       (flake'.inputs.import-tree ./_biapy)
+    ];
+  };
+
+  # Home module for consumption by generic linux.
+  biapyHomeModule = flake': _: {
+    imports = [
+      flake'.self.homeModules._biapyWithoutStylix
+      flake'.inputs.stylix.homeModules.stylix
     ];
   };
 in
@@ -92,6 +100,7 @@ in
     modules.homeManager = {
       default = config.flake.modules.homeManager.biapy;
       biapy = biapyHomeModule flake';
+      _biapyWithoutStylix = _biapyHomeModuleWithoutStylix flake';
     };
 
     homeModules = config.flake.modules.homeManager;
