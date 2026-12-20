@@ -28,8 +28,9 @@ in
       useUserPackages = mkDefault true;
 
       sharedModules = [
-        inputs.biapy-parts.homeModules.default
+        inputs.biapy-parts.homeModules._biapyWithoutStylix
       ]
+
       # Prevent loading stylix overlays in user-level Home Manager
       ++ optionals (config.home-manager.useGlobalPkgs or false) [
         { stylix.overlays.enable = false; }
