@@ -43,17 +43,22 @@ in
         pkgs.kubectl
         pkgs.biapy-parts."k8-api-version"
         pkgs.biapy-parts."k8-api-resource"
+        pkgs.biapy-parts."k8-resource"
       ];
 
       shellAliases.k = mkDefault "kubectl";
     };
 
-    programs.kubecolor = {
-      enable = mkDefault true;
-      enableAlias = mkDefault true;
-      settings = {
-        kubectl = getExe pkgs.kubectl;
-        paging = "auto";
+    programs = {
+      bat.enable = mkDefault true;
+
+      kubecolor = {
+        enable = mkDefault true;
+        enableAlias = mkDefault true;
+        settings = {
+          kubectl = getExe pkgs.kubectl;
+          pager = "${getExe config.programs.bat.package} --plain";
+        };
       };
     };
   };

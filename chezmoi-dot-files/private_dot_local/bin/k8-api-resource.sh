@@ -86,9 +86,10 @@ while [[ ${#} -gt 0 ]]; do
 	shift
 done
 
-exec sk --ansi --prompt='api-resource❯ ' --no-height \
+sk --ansi --prompt='api-resource❯ ' --no-height \
 	--header-lines=1 \
 	--cmd="kubecolor ${kube_args[*]} api-resources" \
-	--preview="kubecolor ${kube_args[*]} get {1}" \
+	--preview="kubecolor --force-colors ${kube_args[*]} get {1}" \
 	--preview-window='right:60%:nowrap' \
+	--output-format='{1}' \
 	--query="${query}"

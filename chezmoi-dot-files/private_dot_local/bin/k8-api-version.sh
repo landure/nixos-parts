@@ -28,7 +28,7 @@ Options:
 
 * -h | -? | --help : Display this message.
 * -V | --version   : Display version.
-* kubectl args     : kubectl/kubecolor arguments (for example: --context=ctx).
+* kubectl args     : kubecolor/kubectl arguments (for example: --context=ctx).
 * query            : initial skim filter (first non-dash arg starts query).
 
 EOF
@@ -86,7 +86,7 @@ while [[ ${#} -gt 0 ]]; do
 	shift
 done
 
-preview_cmd="grp=\$(printf '%s' {} | sed 's|/[^/]*\$||; t; s|.*||'); kubecolor ${kube_args[*]} api-resources --api-group=\"\$grp\""
+preview_cmd="grp=\$(printf '%s' {} | sed 's|/[^/]*\$||; t; s|.*||'); kubecolor --force-colors ${kube_args[*]} api-resources --api-group=\"\$grp\""
 
 exec sk --ansi --prompt='api-version❯ ' --no-height \
 	--cmd="kubecolor ${kube_args[*]} api-versions" \
