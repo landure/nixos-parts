@@ -28,10 +28,6 @@
     is a terminal for Kubernetes.
   - [ku @ GitHub](https://github.com/bjarneo/ku)
     is a fast, keyboard-driven Kubernetes TUI.
-  - [kubecolor homepage](https://kubecolor.github.io/)
-    ([kubecolor @ GitHub](https://github.com/kubecolor/kubecolor))
-     is a `kubectl` wrapper used to add colors to its output.
-  - [kubectl @ GitHub](https://github.com/kubernetes/kubectl).
   - [sofka homepage](https://sofka.rs/)
     ([sofka @ GitHub](https://github.com/nklmilojevic/sofka))
     is a Kubernetes terminal interface inspired by `k9s`.
@@ -47,8 +43,6 @@
 
   ### 🏠 Home Manager
 
-  - [programs.kubecolor @ Home Manager documentation](https://nix-community.github.io/home-manager/options/home-manager/programs/kubecolor.html).
-  - [programs.kubecolor @ NixOS reference](https://search.nixos.org/options?source=home_manager&query=programs.kubecolor.).
   - [programs.kubeswitch @ Home Manager documentation](https://nix-community.github.io/home-manager/options/home-manager/programs/kubeswitch.html).
   - [programs.kubeswitch @ NixOS reference](https://search.nixos.org/options?source=home_manager&query=programs.kubeswitch.).
 
@@ -73,13 +67,12 @@ in
   options.biapy.dev.k8s.enable = mkEnableOption "kubernetes command-line tools";
 
   config = mkIf cfg.enable {
-    biapy.programs.k9s.enable = mkDefault true;
+    biapy.programs = {
+      k9s.enable = mkDefault true;
+      kubectl.enable = mkDefault true;
+    };
 
     programs = {
-      kubecolor = {
-        enable = mkDefault true;
-        enableAlias = mkDefault true;
-      };
       kubeswitch.enable = mkDefault true;
       sofka.enable = mkDefault true;
       zed-editor = {
@@ -103,7 +96,6 @@ in
       packages = with pkgs; [
         kail
         kind
-        kubectl
         krew
         kubectl-ktop
         kty
