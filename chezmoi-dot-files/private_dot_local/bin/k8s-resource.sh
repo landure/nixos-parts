@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: GPL-3.0-or-later
 # shellcheck shell=bash
-# Name: k8-resource
+# Name: k8s-resource
 # Version: 1.0.0
 # License: GPL-3.0-or-later
 # Author: Pierre-Yves Landuré (@landure)
@@ -11,14 +11,14 @@ set -euo pipefail
 
 version='1.0.0'
 
-script_version="k8-resource v${version}"
+script_version="k8s-resource v${version}"
 script_name="${0##*/}"
 
 function usage() {
 	cat <<EOF
 ${script_version}
 
-k8-resource lists Kubernetes resources of a given type with an interactive skim filter.
+k8s-resource lists Kubernetes resources of a given type with an interactive skim filter.
 
 Usage:
 

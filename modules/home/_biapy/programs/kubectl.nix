@@ -41,9 +41,9 @@ in
     home = {
       packages = [
         pkgs.kubectl
-        pkgs.biapy-parts."k8-api-version"
-        pkgs.biapy-parts."k8-api-resource"
-        pkgs.biapy-parts."k8-resource"
+        pkgs.biapy-parts."k8s-api-version"
+        pkgs.biapy-parts."k8s-api-resource"
+        pkgs.biapy-parts."k8s-resource"
       ];
 
       shellAliases.k = mkDefault "kubectl";

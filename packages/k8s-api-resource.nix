@@ -5,11 +5,11 @@
   writeShellApplication,
 }:
 writeShellApplication {
-  name = "k8-api-version";
+  name = "k8s-api-resource";
   runtimeInputs = [
     gum
     kubecolor
     skim
   ];
-  text = builtins.readFile ../chezmoi-dot-files/private_dot_local/bin/k8-api-version.sh;
+  text = builtins.readFile ../chezmoi-dot-files/private_dot_local/bin/k8s-api-resource.sh;
 }

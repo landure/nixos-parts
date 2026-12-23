@@ -28,6 +28,8 @@
     is a terminal for Kubernetes.
   - [ku @ GitHub](https://github.com/bjarneo/ku)
     is a fast, keyboard-driven Kubernetes TUI.
+  - [lfk @ GitHub](https://github.com/janosmiko/lfk)
+    is a terminal Kubernetes navigator.
   - [sofka homepage](https://sofka.rs/)
     ([sofka @ GitHub](https://github.com/nklmilojevic/sofka))
     is a Kubernetes terminal interface inspired by `k9s`.
@@ -99,6 +101,7 @@ in
         krew
         kubectl-ktop
         kty
+        lfk
         stern
         talosctl
         talos-pilot
