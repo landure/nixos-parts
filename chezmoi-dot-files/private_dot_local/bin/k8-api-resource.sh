@@ -1,24 +1,24 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: GPL-3.0-or-later
 # shellcheck shell=bash
-# Name: k8-api-versions
+# Name: k8-api-resource
 # Version: 1.0.0
 # License: GPL-3.0-or-later
 # Author: Pierre-Yves Landuré (@landure)
-# Description: Interactive Kubernetes API versions picker with skim.
+# Description: Interactive Kubernetes API resource picker with skim.
 
 set -euo pipefail
 
 version='1.0.0'
 
-script_version="k8-api-versions v${version}"
+script_version="k8-api-resource v${version}"
 script_name="${0##*/}"
 
 function usage() {
 	cat <<EOF
 ${script_version}
 
-k8-api-versions shows Kubernetes API versions with an interactive skim filter.
+k8-api-resource shows Kubernetes API resources with an interactive skim filter.
 
 Usage:
 
@@ -28,8 +28,8 @@ Options:
 
 * -h | -? | --help : Display this message.
 * -V | --version   : Display version.
-* kubectl args     : kubectl/kubecolor arguments (for example: --context ctx).
-* query            : initial skim filter (or pass after --).
+* kubectl args     : kubectl/kubecolor arguments (for example: --api-group=apps).
+* query            : initial skim filter (first non-dash arg starts query).
 
 EOF
 }
@@ -77,24 +77,18 @@ while [[ ${#} -gt 0 ]]; do
 		;;
 	-*)
 		kube_args+=("${1}")
-		if [[ ${1} != *=* && ${#} -gt 1 && ${2} != -* && ${2} != -- ]]; then
-			case "${1}" in
-			-n | --namespace | --context | --kubeconfig | --cluster | --user | --server | -s | \
-				--request-timeout | --token | --as | --as-uid | --as-group | --cache-dir | \
-				--certificate-authority | --client-certificate | --client-key | --tls-server-name)
-				shift
-				kube_args+=("${1}")
-				;;
-			esac
-		fi
 		;;
 	*)
-		query="${query:+${query} }${1}"
+		query="${*}"
+		break
 		;;
 	esac
 	shift
 done
 
-exec sk --ansi --prompt='api-versions❯ ' --no-height \
-	--cmd="kubecolor ${kube_args[*]} api-versions" \
+exec sk --ansi --prompt='api-resource❯ ' --no-height \
+	--header-lines=1 \
+	--cmd="kubecolor ${kube_args[*]} api-resources" \
+	--preview="kubecolor ${kube_args[*]} get {1}" \
+	--preview-window='right:60%:nowrap' \
 	--query="${query}"
