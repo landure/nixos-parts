@@ -47,9 +47,9 @@
 
   ### 🏠 Home Manager
 
-  - [programs.kubecolor @ Home Manager documentation](https://nix-community.github.io/home-manager/options.xhtml#opt-programs.kubecolor.enable).
+  - [programs.kubecolor @ Home Manager documentation](https://nix-community.github.io/home-manager/options/home-manager/programs/kubecolor.html).
   - [programs.kubecolor @ NixOS reference](https://search.nixos.org/options?source=home_manager&query=programs.kubecolor.).
-  - [programs.kubeswitch @ Home Manager documentation](https://nix-community.github.io/home-manager/options.xhtml#opt-programs.kubeswitch.enable).
+  - [programs.kubeswitch @ Home Manager documentation](https://nix-community.github.io/home-manager/options/home-manager/programs/kubeswitch.html).
   - [programs.kubeswitch @ NixOS reference](https://search.nixos.org/options?source=home_manager&query=programs.kubeswitch.).
 
   ## 🙇 Acknowledgements
@@ -76,7 +76,10 @@ in
     biapy.programs.k9s.enable = mkDefault true;
 
     programs = {
-      kubecolor.enable = mkDefault true;
+      kubecolor = {
+        enable = mkDefault true;
+        enableAlias = mkDefault true;
+      };
       kubeswitch.enable = mkDefault true;
       sofka.enable = mkDefault true;
       zed-editor = {
