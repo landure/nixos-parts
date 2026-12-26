@@ -14,6 +14,7 @@
   - [services.openssh @ NixOS reference](https://search.nixos.org/options?show=services.openssh.).
   - [services.fail2ban @ NixOS reference](https://search.nixos.org/options?show=services.fail2ban.).
   - [environment.etc @ NixOS reference](https://search.nixos.org/options?show=environment.etc).
+  - [environment.enableAllTerminfo @ NixOS reference](https://search.nixos.org/options?show=environment.enableAllTerminfo).
   - [users.groups @ NixOS reference](https://search.nixos.org/options?show=users.groups.).
   - [security.pam.sshAgentAuth @ NixOS reference](https://search.nixos.org/options?query=security.pam.sshAgentAuth.).
 */
@@ -72,6 +73,8 @@ in
 
   config = mkIf cfg.enable {
     users.groups.${cfg.allowedGroup}.members = mkDefault (attrNames config.home-manager.users);
+
+    environment.enableAllTerminfo = mkDefault true;
 
     # sops.secrets = {
     #   "openssh/private_key" = {
