@@ -568,6 +568,27 @@
         "type": "github"
       }
     },
+    "nyala": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797336729,
+        "narHash": "sha256-Kd1/OPsMQIWSj3G5NrkTv3Bnuz3fLaQEo+S86BjM4PE=",
+        "owner": "wimpysworld",
+        "repo": "nyala",
+        "rev": "f7bc2ec23ffc9bccde4840b227bd4a4e33c7a680",
+        "type": "github"
+      },
+      "original": {
+        "owner": "wimpysworld",
+        "ref": "v0.3.1",
+        "repo": "nyala",
+        "type": "github"
+      }
+    },
     "pkgs-by-name-for-flake-parts": {
       "locked": {
         "lastModified": 1789628227,
@@ -622,6 +643,7 @@
           "nixpkgs"
         ],
         "nixpkgs-unstable": "nixpkgs-unstable",
+        "nyala": "nyala",
         "pkgs-by-name-for-flake-parts": "pkgs-by-name-for-flake-parts",
         "quien": "quien",
         "sofka": "sofka",

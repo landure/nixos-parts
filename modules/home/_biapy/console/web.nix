@@ -20,6 +20,9 @@
   - [Chawan homepage](https://chawan.net/)
     ([Chawan @ sourcehut](https://sr.ht/~bptato/chawan/))
     is a TUI web browser.
+  - [Nyala homepage](https://nyala.wimpys.world/)
+    ([Nyala @ GitHub](https://github.com/wimpysworld/nyala))
+    is Chromium rendered with Kitty graphics protocol.
   - [terminal-browser homepage](https://terminal-browser.com/)
     ([terminal-browser @ GitHub](https://github.com/zenbu-labs/terminal-browser))
     is a real browser that runs inside your terminal.
@@ -103,6 +106,7 @@ in
       wiki-tui # TUI for browsing Wikipedia
 
       biapy-parts-inputs.llm-agents.terminal-browser
+      biapy-parts-inputs.nyala.nyala
     ];
 
     biapy.programs = {

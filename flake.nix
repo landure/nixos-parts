@@ -53,6 +53,10 @@
       url = "github:nix-community/nix-index-database";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    nyala = {
+      url = "github:wimpysworld/nyala/v0.3.1";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     quien = {
       url = "github:retlehs/quien/v0.12.0";
       inputs = {

@@ -74,6 +74,7 @@ in
               flyline = flake'.inputs.flyline.packages.${system};
               lan-mouse = flake'.inputs.lan-mouse.packages.${system};
               llm-agents = flake'.inputs.llm-agents.packages.${system};
+              nyala = flake'.inputs.nyala.packages.${system};
               quien = flake'.inputs.quien.packages.${system};
               sofka = flake'.inputs.sofka.packages.${system};
               spicetify-nix = flake'.inputs.spicetify-nix.legacyPackages.${system};
@@ -89,6 +90,7 @@ in
               flyline
               lan-mouse
               llm-agents
+              nyala
               quien
               sofka
               spicetify-nix
