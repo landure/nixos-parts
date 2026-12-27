@@ -39,7 +39,7 @@ in
 
     home.packages = with pkgs; [
       mcp-nixos
-      unstable.mcp-server-git
+      mcp-server-git
       mcp-server-fetch
       mcp-server-filesystem
       mcp-language-server
