@@ -44,6 +44,10 @@
       url = "github:HalFrgrd/flyline";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    hyperbox = {
+      url = "github:daedlock/hyperbox/v0.1.84";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     lan-mouse = {
       url = "github:feschber/lan-mouse/v0.11.0";
       inputs.nixpkgs.follows = "nixpkgs";

@@ -72,6 +72,7 @@ in
             biapy-parts-inputs = {
               dbdelve = flake'.inputs.dbdelve.packages.${system};
               flyline = flake'.inputs.flyline.packages.${system};
+              hyperbox = flake'.inputs.hyperbox.packages.${system};
               lan-mouse = flake'.inputs.lan-mouse.packages.${system};
               llm-agents = flake'.inputs.llm-agents.packages.${system};
               nyala = flake'.inputs.nyala.packages.${system};
@@ -88,6 +89,7 @@ in
               nixpkgs-unstable
               dbdelve
               flyline
+              hyperbox
               lan-mouse
               llm-agents
               nyala

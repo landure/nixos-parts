@@ -18,6 +18,7 @@ in
       desktop = {
         common.enable = mkDefault true;
         design.enable = mkDefault true;
+        email.enable = mkDefault true;
         graphics.enable = mkDefault true;
         media.enable = mkDefault true;
         network.enable = mkDefault true;
