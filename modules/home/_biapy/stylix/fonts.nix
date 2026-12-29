@@ -13,6 +13,10 @@
     ([Stylix @ GitHub](https://github.com/nix-community/stylix)).
   - [OpenMoji homepage](https://openmoji.org/)
     ([OpenMoji @ GitHub](https://github.com/hfg-gmuend/openmoji)).
+  - [The Fira Project homepage](https://carrois.com/en/fira/).
+  - [PT Serif @ Paratype](https://www.paratype.ru/catalog/font/pt/pt-serif).
+  - [Merriweather @ GitHub](https://github.com/SorkinType/Merriweather).
+  - [Geist homepage](https://vercel.com/font).
 
   ## 📝 Documentation
 
@@ -24,6 +28,7 @@
 
   - [Fonts @ Official NixOS Wiki](https://wiki.nixos.org/wiki/Fonts).
   - [Theming @ vlaci's nix knowledge base](https://vlaci.github.io/nix.org/posts/theming).
+  - [What Fonts Go With Fira Sans? @ bonfx](https://bonfx.com/what-fonts-go-with-fira-sans/).
 */
 {
   config,
@@ -47,6 +52,20 @@ let
       sansSerif = {
         name = "DejaVu Sans";
         package = pkgs.dejavu_fonts;
+      };
+    };
+    Fira = {
+      serif = {
+        name = "PT Serif";
+        package = pkgs.paratype-pt-serif;
+      };
+      # serif = {
+      #   name = "Merriweather";
+      #   packgage = pkgs.merriweather;
+      # }
+      sansSerif = {
+        name = "Fira Sans";
+        package = pkgs.fira-sans;
       };
     };
     Geist = {
@@ -105,6 +124,10 @@ let
     DejaVu = {
       name = "DejaVuSansM Nerd Font";
       package = pkgs.nerd-fonts.dejavu-sans-mono;
+    };
+    Fira = {
+      name = "FiraCode Nerd Font";
+      package = pkgs.nerd-fonts.fira-code;
     };
     Geist = {
       name = "GeistMono NF";
