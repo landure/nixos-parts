@@ -52,8 +52,6 @@ in
   };
 
   config = mkIf cfg.enable {
-    environment.systemPackages = with pkgs; [ tinty ];
-
     biapy.stylix = {
       fonts.enable = mkDefault true;
       icons.enable = mkDefault true;
