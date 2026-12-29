@@ -49,6 +49,16 @@ let
         package = pkgs.dejavu_fonts;
       };
     };
+    Geist = {
+      serif = {
+        name = "Geist Serif";
+        package = pkgs.geist-font;
+      };
+      sansSerif = {
+        name = "Geist";
+        package = pkgs.geist-font;
+      };
+    };
     Liberation = {
       serif = {
         name = "Liberation Serif";
@@ -69,6 +79,16 @@ let
         package = pkgs.noto-fonts;
       };
     };
+    SourcePro = {
+      serif = {
+        name = "Source Serif Pro";
+        package = pkgs.source-serif-pro;
+      };
+      sansSerif = {
+        name = "Source Sans Pro";
+        package = pkgs.source-sans-pro;
+      };
+    };
     Roboto = {
       serif = {
         name = "Roboto Serif";
@@ -82,19 +102,27 @@ let
   };
 
   monospaceFonts = {
-    DejaVu.monospace = {
+    DejaVu = {
       name = "DejaVuSansM Nerd Font";
       package = pkgs.nerd-fonts.dejavu-sans-mono;
     };
-    Liberation.monospace = {
+    Geist = {
+      name = "GeistMono NF";
+      package = pkgs.nerd-fonts.geist-mono;
+    };
+    Liberation = {
       name = "LiterationMono Nerd Font";
       package = pkgs.nerd-fonts.liberation;
     };
-    Noto.monospace = {
+    Noto = {
       name = "NotoSans NF";
       package = pkgs.nerd-fonts.noto;
     };
-    Roboto.monospace = {
+    SourcePro = {
+      name = "SauceCodePro NF";
+      package = pkgs.nerd-fonts.sauce-code-pro;
+    };
+    Roboto = {
       name = "RobotoMono Nerd Font";
       package = pkgs.nerd-fonts.roboto-mono;
     };
@@ -146,7 +174,7 @@ in
         serif = mkDefault fonts.${cfg.family}.serif;
         sansSerif = mkDefault fonts.${cfg.family}.sansSerif;
 
-        monospace = mkDefault monospaceFonts.${cfg.monospace}.monospace;
+        monospace = mkDefault monospaceFonts.${cfg.monospace};
 
         emoji = mkDefault emojiFonts.${cfg.emoji};
       };
