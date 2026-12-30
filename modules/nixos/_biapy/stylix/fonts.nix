@@ -190,6 +190,8 @@ in
   };
 
   config = mkIf cfg.enable {
+    fonts.fontconfig.enable = mkDefault true;
+
     stylix = {
       enable = mkDefault true;
 
